@@ -1,6 +1,6 @@
 {%- assign console = site.data.decompilations[include.console].consoles[include.console] -%}
 {%- comment -%}File Lab uses COEP require-corp site-wide. External artwork must support anonymous CORS.{%- endcomment -%}
-<table class="rr-decomp-table">
+{% capture decomp_table_html %}<table class="rr-decomp-table">
   <thead>
     <tr>
       {% for column in console.columns %}<th>{{ column | escape }}</th>{% endfor %}
@@ -42,4 +42,5 @@
       {% endunless %}
     {% endfor %}
   </tbody>
-</table>
+</table>{% endcapture %}
+{{ decomp_table_html | replace: '<a ', '<a target="_blank" rel="noopener noreferrer" ' }}
