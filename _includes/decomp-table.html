@@ -7,15 +7,39 @@
     </tr>
   </thead>
   <tbody>
+    {% assign seen_games = '|' %}
     {% for row in console.rows %}
+      {% assign game_title = row.game | default: row.name_markdown | split: '](' | first | remove_first: '[' | split: ' (' | first | strip %}
+      {% assign game_key = game_title | downcase | replace: 'é', 'e' | remove: '.' | strip %}
+      {% capture seen_key %}|{{ game_key }}|{% endcapture %}
+      {% unless seen_games contains seen_key %}
+        {% assign seen_games = seen_games | append: game_key | append: '|' %}
+        {% assign game_count = 0 %}
+        {% for candidate in console.rows %}
+          {% assign candidate_title = candidate.game | default: candidate.name_markdown | split: '](' | first | remove_first: '[' | split: ' (' | first | strip %}
+          {% assign candidate_key = candidate_title | downcase | replace: 'é', 'e' | remove: '.' | strip %}
+          {% if candidate_key == game_key %}{% assign game_count = game_count | plus: 1 %}{% endif %}
+        {% endfor %}
     <tr>
-      <td>{% if row.images.size > 0 %}<div class="rr-decomp-artwork">{% for image in row.images %}<img crossorigin="anonymous" loading="lazy" decoding="async" src="{{ image.url | escape }}" alt="{{ image.alt | escape }}" width="{{ image.width | escape }}">{% endfor %}</div>{% endif %}<div class="rr-decomp-name">{{ row.name_markdown | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></td>
-      <td>{% include decomp-types.html row=row %}</td>
-      {% if console.columns.size == 4 %}<td>{{ row.mapper | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td>{% endif %}
-      {% capture status %}{% include decomp-activity.html project=row.project platform=include.console %} {% if row.completion_percent != nil %}{{ row.completion_qualifier }}{{ row.completion_percent }}% {% if row.completion_metric == 'functional' %}functional{% elsif row.completion_metric == 'executable-byte-matching' %}executable byte matching{% elsif row.completion_metric == 'accuracy' %}accuracy{% else %}complete{% endif %}; {% endif %}{{ row.notes_markdown }}{% for port in row.ports %}; [{{ port.name }}]({{ port.url }}){% if port.platforms.size > 0 %} ({{ port.platforms | join: ', ' }}){% endif %}{% if port.description_markdown != empty %} - {{ port.description_markdown }}{% endif %}{% endfor %}{% endcapture %}
-      {% assign status = status | strip | replace: '; ;', ';' %}{% assign prefix = status | slice: 0, 2 %}{% if prefix == '; ' %}{% assign status = status | remove_first: '; ' %}{% endif %}
-      <td>{{ status | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td>
+      <td>{% if row.images.size > 0 %}<div class="rr-decomp-artwork">{% for image in row.images %}<img crossorigin="anonymous" loading="lazy" decoding="async" src="{{ image.url | escape }}" alt="{{ image.alt | escape }}" width="{{ image.width | escape }}">{% endfor %}</div>{% endif %}<div class="rr-decomp-name">{% if game_count > 1 %}{{ game_title | escape }}{% else %}{{ row.name_markdown | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</div>
+      </td>
+      <td>{% assign seen_type_names = '|' %}{% assign type_separator = '' %}{% for candidate in console.rows %}
+        {% assign candidate_title = candidate.game | default: candidate.name_markdown | split: '](' | first | remove_first: '[' | split: ' (' | first | strip %}
+        {% assign candidate_key = candidate_title | downcase | replace: 'é', 'e' | remove: '.' | strip %}
+        {% if candidate_key == game_key %}{% for type in candidate.project_types %}{% capture type_key %}|{{ type.name | downcase }}|{% endcapture %}{% unless seen_type_names contains type_key %}{{ type_separator }}<a href="{{ type.url | escape }}">{{ type.name | escape }}</a>{% assign type_separator = ', ' %}{% assign seen_type_names = seen_type_names | append: type.name | downcase | append: '|' %}{% endunless %}{% endfor %}{% for port in candidate.ports %}{% for type in port.project_types %}{% capture type_key %}|{{ type | downcase }}|{% endcapture %}{% unless seen_type_names contains type_key %}{{ type_separator }}<a href="{{ port.url | escape }}">{{ type | escape }}</a>{% assign type_separator = ', ' %}{% assign seen_type_names = seen_type_names | append: type | downcase | append: '|' %}{% endunless %}{% endfor %}{% endfor %}{% endif %}
+      {% endfor %}</td>
+      {% if console.columns.size == 4 %}<td>{% for candidate in console.rows %}{% assign candidate_title = candidate.game | default: candidate.name_markdown | split: '](' | first | remove_first: '[' | split: ' (' | first | strip %}{% assign candidate_key = candidate_title | downcase | replace: 'é', 'e' | remove: '.' | strip %}{% if candidate_key == game_key %}<div>{{ candidate.mapper | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endif %}{% endfor %}</td>{% endif %}
+      <td>{% for candidate in console.rows %}
+        {% assign candidate_title = candidate.game | default: candidate.name_markdown | split: '](' | first | remove_first: '[' | split: ' (' | first | strip %}
+        {% assign candidate_key = candidate_title | downcase | replace: 'é', 'e' | remove: '.' | strip %}
+        {% if candidate_key == game_key %}
+          {% capture status %}{% include decomp-activity.html project=candidate.project platform=include.console %} {% if candidate.completion_percent != nil %}{{ candidate.completion_qualifier }}{{ candidate.completion_percent }}% {% if candidate.completion_metric == 'functional' %}functional{% elsif candidate.completion_metric == 'executable-byte-matching' %}executable byte matching{% elsif candidate.completion_metric == 'accuracy' %}accuracy{% else %}complete{% endif %}; {% endif %}{{ candidate.notes_markdown }}{% for port in candidate.ports %}; [{{ port.name }}]({{ port.url }}){% if port.platforms.size > 0 %} ({{ port.platforms | join: ', ' }}){% endif %}{% if port.description_markdown != empty %} - {{ port.description_markdown }}{% endif %}{% endfor %}{% endcapture %}
+          {% assign status = status | strip | replace: '; ;', ';' %}{% assign prefix = status | slice: 0, 2 %}{% if prefix == '; ' %}{% assign status = status | remove_first: '; ' %}{% endif %}
+          <div class="rr-decomp-project">{% if game_count > 1 %}{% assign project = site.data.decompilations[include.console].projects[candidate.project] %}{% assign project_url = project.repository_url %}{% assign owner = project_url | split: '/' | slice: 3 | first %}{% assign repo_name = project_url | split: '/' | slice: 4 | first %}<div class="rr-decomp-project-heading">{% if owner and repo_name %}<a href="{{ project_url | escape }}">{{ repo_name | escape }} ({{ owner | escape }})</a>{% else %}{{ candidate.name_markdown | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}<span class="rr-decomp-project-type">{% include decomp-types.html row=candidate %}</span></div>{% endif %}<div>{{ status | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></div>
+        {% endif %}
+      {% endfor %}</td>
     </tr>
+      {% endunless %}
     {% endfor %}
   </tbody>
 </table>

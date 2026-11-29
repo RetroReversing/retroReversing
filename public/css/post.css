@@ -656,6 +656,28 @@ code.language-plaintext:hover {
 
 .rr-decomp-name {
   display: block;
+  font-weight: 600;
+}
+
+.rr-decomp-project + .rr-decomp-project {
+  border-top: 1px solid var(--rr-color-content-border-subtle);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.rr-decomp-project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rr-decomp-project-type {
+  font-size: 0.875em;
+  font-weight: 400;
 }
 
 table.dataTable {
