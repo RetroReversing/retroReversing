@@ -18,28 +18,27 @@ breadcrumbs:
     url: /gba
 tags:
  - gba
-updatedAt: '2026-10-16'
+updatedAt: '2026-11-30'
 ---
 
 # Nintendo Game Boy Advance Reverse Engineering
 <img width="721" height="414" alt="Game Boy Advance Playing Mario Kart" src="https://github.com/user-attachments/assets/29660934-30bc-49ed-ab66-2ef802e34eeb" />
-Welcome to our page dedicated to Game Boy Advance reverse engineering! The Game Boy Advance was a popular handheld gaming console that was released in 2001, and has since become a favorite of gamers around the world. 
-
-If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. On this page, we've compiled a list of links to other pages that cover various topics related to Game Boy Advance reverse engineering.
-
-Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your Game Boy Advance, and get ready to dive into the exciting world of Game Boy Advance reverse engineering!
+The Game Boy Advance launched in 2001 with an ARM7TDMI CPU and a memory map that makes code placement visible in a disassembly. A function in cartridge ROM, external work RAM or internal work RAM can have different access costs, even when the instructions are identical. The resources below connect that hardware to surviving development tools and game-specific reverse engineering.
 
 # Hardware Architecture
-**Copetti.org** has an excellent page on the hardware Architecture of the Game Boy Advance, it is also a great introduction to the system:
+Rodrigo Copetti's [Game Boy Advance architecture guide](https://www.copetti.org/writings/consoles/game-boy-advance/) traces the CPU, memory and graphics hardware together. It is a useful overview before consulting register manuals or a game's linker map:
 
 {% include link-to-other-site.html title="Game Boy Advance Architecture - A Practical Analysis" url="https://www.copetti.org/writings/consoles/game-boy-advance/" word1="GBA" word2="Architecture" color1="wisteria" color2="midnight" description="Check out this excellent introduction to the GBA hardware" %}
 
-## GBA AGS-CPU-11 Hardware Schematics
-The GameBoy Advance uses a 32-bit RISC CPU (**ARM7TDMI**) running at 16.78 MHz known as the **AGS-CPU-11**, for really low level detail for how this CPU works at a hardware level check out the Schematics:
+## GBA SP AGS-CPU-11 Hardware Schematics
+The ARM7TDMI is the CPU core; **AGS-CPU-11** names a particular Game Boy Advance SP mainboard revision, not the processor. [Gekkio's board notes](https://github.com/Gekkio/gb-schematics/blob/main/README.markdown#game-boy-advance-sp-ags-001) say the recreated schematic was traced from that revision and should not be assumed to describe every SP board [^6]. It is useful for following physical signals and components, while the programming manual describes software-visible behavior:
 
 [gb-schematics/AGS-CPU-11.pdf at master · Gekkio/gb-schematics · GitHub](https://github.com/Gekkio/gb-schematics/blob/master/AGS-CPU-11/schematic/AGS-CPU-11.pdf)
+
+## Why does a game copy code into internal RAM?
+Nintendo's [*AGB Programming Manual*](https://archive.org/download/NintendoGbaManualV1.1/Nintendo%20Gba%20Manual%20V1.1.pdf) maps 256 KB of external work RAM at `0x02000000` and 32 KB of internal work RAM at `0x03000000`. The external region uses a 16-bit bus with wait states; internal RAM has a 32-bit bus [^7]. Cartridge ROM begins at `0x08000000` and appears again in two further regions with separately configurable wait states [^7].
+
+That layout helps explain why a performance-sensitive ARM routine may be copied from ROM into internal RAM at startup. Arm's [GBA toolchain talk](https://www.llvm.org/devmtg/2023-10/slides/techtalks/Stuij-GBA-toolchain-talk.pdf) shows the linker and startup steps: define the memory regions, copy initialized data or code from ROM to RAM, clear uninitialized data, then enter the program [^8]. When tracing a retail ROM, compare an internal-RAM function's bytes with the cartridge image before treating it as code that was generated at runtime.
 
 ---
 # Development Kits (Hardware)
@@ -138,3 +137,6 @@ The magazine index collects developer interviews tagged for this system across a
 [^3]: [Arm - ARM7TDMI Technical Reference Manual, DDI 0029G](https://documentation-service.arm.com/static/5e8e1323fd977155116a3129), programmer's model and instruction summaries.
 [^4]: [Arm - Branch and call sequences explained](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/branch-and-call-sequences-explained).
 [^5]: [decomp.wtf - ARM and Thumb guide](https://github.com/i12bp8/decomp.wtf/blob/main/src/decompnet/app/guide/arm.md).
+[^6]: [Gekkio, gb-schematics README, AGS-CPU-11 board notes](https://github.com/Gekkio/gb-schematics/blob/main/README.markdown#game-boy-advance-sp-ags-001).
+[^7]: [Nintendo, *AGB Programming Manual*, sections 3.2 and 3.3](https://archive.org/download/NintendoGbaManualV1.1/Nintendo%20Gba%20Manual%20V1.1.pdf).
+[^8]: [Arm, GBA toolchain talk, memory layout and linker startup](https://www.llvm.org/devmtg/2023-10/slides/techtalks/Stuij-GBA-toolchain-talk.pdf).
