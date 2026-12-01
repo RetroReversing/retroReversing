@@ -18,46 +18,43 @@ recommend:
 - gameboy
 recommendTitle: All Tiger Game (dot) com Posts
 editlink: ../categories/consoles/Game.com.md
-updatedAt_: '2022-12-08'
+updatedAt: '2026-12-01'
 tags:
   - handhelds
 ---
 
 # Introduction
 <img class="wow slideInLeft postImage lazy-load" alt="Tiger Game.Com Handheld" data-image-full="https://github.com/user-attachments/assets/56f2f094-b159-4130-b5f0-8862087dd054" />
-Welcome to our page dedicated to Tiger Game(dot)com reverse engineering! The Tiger Game com was a handheld gaming console that was released in 1997, and was notable for being one of the first gaming consoles to feature a touchscreen interface.
-
- If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. On this page, we've compiled a list of links to other pages that cover various topics related to Game(dot)com reverse engineering. 
- 
- Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
- 
-So grab your Game(dot)com and get ready to dive into the exciting world of Game com reverse engineering!
+Tiger Electronics released the touchscreen Game.com in 1997. Its cartridge games run on a Sharp SM8521 microcontroller, while the built-in software supplies PDA features alongside the game launcher [^1]. Surviving prototypes, emulator source and scattered accounts of the development kit offer different ways into a system with little public developer documentation.
 
 ---
 # Games
 
 ## Castlevania Symphony of the Night
-One of the best games, if not THE best game for the Tiger Game com was Castlevania SotN but unfortunately it was cancelled before official retail release. 
-Luckily a prototype was dumped in 2022 and it is fully playable. If you are looking for a game to reverse for the Tiger Game(dot)com this one is probably the most interesting!
+The cancelled *Castlevania: Symphony of the Night* port is one of the most tempting Game.com targets. [Hidden Palace released a prototype in October 2022](https://hiddenpalace.org/News/Happy_Halloween_2022!_Castlevania:_Symphony_of_the_Night_for_the_Tiger_Game.com) with much of the story text present. It is playable, but Hidden Palace says how much of the game was finished is unknown [^2]. The video below shows the port in motion.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/6jwtM3EamcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ---
 # Hardware
-If you're interested in reverse engineering software for the Tiger Game(dot)com handheld console, it's important to have a strong understanding of the hardware that powers it. By comprehending the inner workings of the Game(dot)com hardware, you can better understand how the software interacts with the hardware and how you can potentially modify or enhance it.
+The memory map is the quickest way to orient a disassembly. [MAME's Game.com driver](https://github.com/mamedev/mame/blob/master/src/mame/tiger/gamecom.cpp) models the SM8521 as an SM8500-family CPU with four switchable 8 KB ROM windows at `$2000-$9FFF`; `$A000-$DFFF` is video RAM, and `$E000-$FFFF` is extended RAM and I/O [^1]. A jump into `$4000` can therefore reach different cartridge code after a bank change. The driver also models a 200 by 160 pixel LCD and two cartridge slots [^1].
 
-This section of our guide will provide you with detailed information and resources on the hardware of the Tiger Game(dot)com, including retail, prototype, and development hardware.
+MAME is useful as executable documentation, but its source flags unresolved CPU timing, sound and RS232 behavior. Treat a discrepancy between a game and the emulator as a research lead, not immediate proof that the cartridge is wrong [^1].
 
 ## Development Kit Hardware
-The only reference I can find about Tiger(dot)com development hardware is on the following page: [Tiger Game.com 101: A Beginner's Guide - RetroGaming with Racketboy](https://www.racketboy.com/retro/tiger-game-com-101-a-beginners-guide)
-It says:
+The only account of Game.com development hardware I have found is in [Racketboy's Game.com guide](https://www.racketboy.com/retro/tiger-game-com-101-a-beginners-guide). It reports:
 > Matt Scott, the owner of Byte-Size Sound, was hired as a subcontractor to create audio for specific Game(dot)com games. He later sold his development kit and software for around $700 on eBay in 2006. 
 
-The buyer was Brandon Cobb who has an excellent website on the Game com: [The end of the game.com](https://www.diskman.com/presents/gamecom/index.html).
+The buyer was Brandon Cobb, whose [*The End of the Game.com*](https://www.diskman.com/presents/gamecom/index.html) collects further material about the handheld.
 
-But sadly no images of this development kit seem to be available on the site and the eBay link will be long gone by now.
+I have not found photographs of the kit on Cobb's site, and the original eBay listing appears to be gone. The account is a lead for identifying surviving tools, rather than a description of what the hardware contained.
 
 ---
 # Magazine Interviews
 The magazine index collects developer interviews tagged for this system across all indexed magazines.
 
 {% include interview-table.html platform="Game.com" %}
+
+---
+# References
+[^1]: [MAME developers, Game.com machine driver and hardware notes](https://github.com/mamedev/mame/blob/master/src/mame/tiger/gamecom.cpp).
+[^2]: [Hidden Palace, *Castlevania: Symphony of the Night* Game.com prototype release, 31 October 2022](https://hiddenpalace.org/News/Happy_Halloween_2022!_Castlevania:_Symphony_of_the_Night_for_the_Tiger_Game.com).
