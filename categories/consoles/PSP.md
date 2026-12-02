@@ -18,26 +18,23 @@ breadcrumbs:
     url: #
 tags:
   - psp
+updatedAt: '2026-12-02'
 ---
 
 # Introduction
-Welcome to our page dedicated to PSP reverse engineering! The PlayStation Portable, or PSP, was a popular handheld gaming console released by Sony in 2004. If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. 
-
-On this page, we've compiled a list of links to other pages that cover various topics related to PSP reverse engineering. Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your PSP, and get ready to dive into the exciting world of PSP reverse engineering!
+Sony released the PlayStation Portable in Japan in 2004. Its MIPS-based Allegrex CPU, vector unit, graphics hardware and firmware give a reverser several layers to separate before game code becomes clear [^1]. This hub links hardware explanations, surviving development tools and practical guides to the files found on a PSP disc.
 
 ---
 # Hardware
-When announced the PSP was claimed to be as powerful as the PS2 and while it was certainly a very powerful system and the most impressive portable console on the market, it didn't quite reach the performance of it's home console sibling.
+The PSP was often compared with the PlayStation 2 at launch. Its design is worth studying on its own terms: game code runs on Allegrex, with a separate multimedia processor and dedicated graphics hardware [^1].
 
 The PSP was made up of:
-* Dual Core MIPS 32-bit CPU with SIMD Matrix coprocessor
-* GPU with embedded memory (Fixed Function Pipeline)
-* Sound processing on second CPU core
+* Allegrex, a 32-bit MIPS-based main CPU with floating-point and vector coprocessors.
+* A separate multimedia processor and a graphics engine.
+* Firmware services between game code and much of the hardware [^1].
 
 ## Retail Hardware
-For an in-depth look at the Playstation Portable's Retail hardware architecture check out the excellent post by **Copetti.org**:
+Rodrigo Copetti's [PSP architecture guide](https://www.copetti.org/writings/consoles/playstation-portable/) follows those processors through graphics, audio, storage and the operating system:
 
 {% include link-to-other-site.html url="https://www.copetti.org/writings/consoles/playstation-portable/" description="Check out the page on Copetti.org" image="/public/consoles/Sony PSP.webp" title="PlayStation Portable Architecture - A Practical Analysis"  %}
 
@@ -45,14 +42,7 @@ For an in-depth look at the Playstation Portable's Retail hardware architecture 
 The main CPU in the PSP was the **ALLEGREX**.
 
 ### VFPU - Vector Floating-point processor
-The VFPU operates as a coprocessor for ALLEGREX it is a 128-bit vector floating-point processor.
-
-Operates synchronously with ALLEGREX's clock (However, the write buffer operates at the bus clock speed.)
-
-Equipped with 32 **128-bit** matrix registers
-Designed for vector and matrix calculations (The minimum access unit is 32 bits.)
-
-Capable of high-speed processing for geometry calculations, audio processing, and more.
+The VFPU is Allegrex's vector floating-point coprocessor. It has 128 32-bit registers that instructions can group into vectors and matrices [^1]. In a disassembly, its instructions are a clue that the routine may be transforming geometry or doing other bulk floating-point work; reading them as ordinary MIPS instructions loses that structure.
 
 ---
 ## Development Hardware
@@ -73,18 +63,22 @@ There was a custom Software Development kit that was created by **SN Systems** b
 This section lists all the file formats that are useful to know about for reverse engineering or developing PSP games.
 
 ## PSP Executable Formats
-On official PSP discs, there are actually two executables included in the **SYSDIR** folder: **BOOT.BIN** and **EBOOT.BIN** the former is uncompressed/unencrypted and suitable for reverse engineering and the latter is the encrypted version that is loaded by the PSP retail firmware.
+### Which file should you inspect first on a UMD?
+Start in `PSP_GAME/SYSDIR`. Many disc images contain both `BOOT.BIN` and `EBOOT.BIN`: the former can be an unencrypted ELF useful for analysis, while the latter is the normal disc boot target. [PPSSPP's loader](https://github.com/hrydgard/ppsspp/blob/master/Core/PSPLoaders.cpp) first looks for an installed game update, then the disc's `EBOOT.BIN`; it falls back to `BOOT.BIN` in some cases [^2]. Check the actual file header before importing either into a disassembler.
 
 * **BOOT.BIN** - uncompressed, unencrypted executable, typically used during development and debugging.
-* **EBOOT.BIN** - encrypted, compressed version of the same executable. Sony's encryption prevents casual tampering and reverse engineering.
+* **EBOOT.BIN** - the disc's normal boot file, often carrying a protected PSP executable.
 
 Sometimes the **BOOT.BIN** file is filled with zero bytes, this was more common with later PSP games, in which case you will need to decrypt **EBOOT.BIN** manually instead.
 
 If you only have an **EBOOT.BIN** don't worry there are tools that can decrypt it back into a **BOOT.BIN** such as **PRXDecrypter**.
 
-On retail discs, games almost always ship with both executables, even though only **EBOOT.BIN** is guaranteed to be used by official firmware.
+Disc layouts vary, so the presence of a useful `BOOT.BIN` should be checked per game.
 
 Homebrew/custom firmware can be configured to load either, which is why **BOOT.BIN** remains useful for modders.
+
+### How is a downloadable EBOOT.PBP different?
+`EBOOT.PBP` is a package, not just a renamed disc executable. PPSSPP's parser reads a PBP magic value, version and eight offsets; the first contained file is `PARAM.SFO`, followed by assets such as `ICON0.PNG` [^2]. The [open-source PSPSDK](https://github.com/pspdev/pspsdk) includes `unpack-pbp` for examining those parts and `mksfo` for creating metadata [^3]. Unpack the PBP before deciding which payload belongs in Ghidra.
 
 ---
 ## PSP Game File Formats
@@ -199,3 +193,9 @@ The magazine index collects developer interviews tagged for this system across a
 # All Posts
 
 {% include console.html %}
+
+---
+# References
+[^1]: [Rodrigo Copetti, *PlayStation Portable Architecture*](https://www.copetti.org/writings/consoles/playstation-portable/).
+[^2]: [PPSSPP, `Core/PSPLoaders.cpp`, disc and PBP loading paths](https://github.com/hrydgard/ppsspp/blob/master/Core/PSPLoaders.cpp).
+[^3]: [PSPSDK, SDK tools and packaging utilities](https://github.com/pspdev/pspsdk).
