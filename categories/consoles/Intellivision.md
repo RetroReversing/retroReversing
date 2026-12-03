@@ -19,29 +19,34 @@ recommend:
  - devkit
 recommendTitle: All Intellivision Posts
 editlink: ../categories/consoles/Intellivision.md
-updatedAt_: '2022-12-29'
+updatedAt: '2026-12-03'
 ---
 
 # Introduction
-Welcome to our page dedicated to Intellivision reverse engineering! The Intellivision was a classic gaming console released by Mattel Electronics in 1979, and has since become an iconic symbol of the early days of home gaming. If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. On this page, we've compiled a list of links to other pages that cover various topics related to Intellivision reverse engineering. 
+Mattel introduced the Intellivision in 1979. Its General Instruments CP1610 CPU, STIC video chip and mixed-width memory make it an unusual target if you are used to byte-oriented consoles [^1]. The resources here connect the machine's display model with accounts of how its games were built.
 
-Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
+## How does the Intellivision build a screen?
+The STIC draws the background from **BACKTAB**, a 20 by 12 grid of 240 entries in system RAM. Each entry selects an 8 by 8 graphics card and color information. The image data comes from fixed graphics ROM (GROM) or programmable graphics RAM (GRAM); moving objects use separate STIC registers [^1][^2]. A screen layout in a ROM can therefore be a table of card references rather than a linear bitmap.
 
-So grab your Intellivision controller, and get ready to dive into the exciting world of Intellivision reverse engineering!
+The [Blue Sky Rangers' hardware account](https://www.zophar.net/fileuploads/2/10634exekb/intelli_tech.htm) is a good first stop for the CP1610, STIC, BACKTAB and graphics memory. Its examples explain why a programmer might reuse one card image in several colors. [John Sohl's 1981 BACKTAB grid](https://www.intellivision.us/intvlibrary/Intellivision_Book.pdf#page=78), reproduced in *Intellivision: How a Videogame System Battled Atari and Almost Bankrupted Barbie*, gives a contemporary address map for following those entries through code [^2].
 
 ## The Story of The Mattel Intellivision
-[Newsmakers Games](https://www.youtube.com/watch?v=RhlDH46BzJ0) has released a comprehensive retrospective detailing the hardware development and history of the Mattel Intellivision. The video covers the console's inception as a direct Atari competitor, its reliance on a General Instruments chipset, and the technical ambitions behind the ill-fated "Keyboard Component" intended to upgrade the system with a 6502 processor and 16K of RAM. 
-It also provides a great look into the system's pioneering controller design and its early push into complex simulation software like **Utopia**.
+[Newsmakers Games](https://www.youtube.com/watch?v=RhlDH46BzJ0) traces the console's development, including its General Instruments chipset, controllers and the ambitious Keyboard Component. It also discusses games such as *Utopia*, whose simulation design made use of the system in ways quite different from an arcade port.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/RhlDH46BzJ0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ---
 # Software Development for Intellivision
-Ever wondered what it was like to develop **Intellivision** games back on the day? The user **decle** on the **AtariAge** forum has put together an excellent pdf covering almost everything you would ever want to know about it:
-[Intellivision development, back in the day - Intellivision Programming - AtariAge Forums](https://forums.atariage.com/topic/259003-intellivision-development-back-in-the-day/)
+For the tools behind the cartridges, decle's [*Intellivision Development, Back-In-The-Day*](https://pub.intvprime.com/ba4ef/ie/References-Unsorted/Intellivision-Development-Back-in-the-Day-20200612.pdf) gathers contemporary documents and developer recollections. The author notes where memories are incomplete or contradictory and incorporates AtariAge discussion through June 2020 [^3].
 
 ---
 # Magazine Interviews
 The magazine index collects developer interviews tagged for this system across all indexed magazines.
 
 {% include interview-table.html platform="Intellivision" %}
+
+---
+# References
+[^1]: [Blue Sky Rangers, Intellivision hardware account](https://www.zophar.net/fileuploads/2/10634exekb/intelli_tech.htm).
+[^2]: [*Intellivision: How a Videogame System Battled Atari and Almost Bankrupted Barbie*, section 2.7, reproducing John Sohl's 1981 BACKTAB guide](https://www.intellivision.us/intvlibrary/Intellivision_Book.pdf#page=78).
+[^3]: [decle, *Intellivision Development, Back-In-The-Day*, June 2020](https://pub.intvprime.com/ba4ef/ie/References-Unsorted/Intellivision-Development-Back-in-the-Day-20200612.pdf).
