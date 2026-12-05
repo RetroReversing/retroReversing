@@ -1,0 +1,41 @@
+{% comment %}
+Supply title and segments (an array of label and non-negative integer bytes).
+Optional caption accepts Markdown. Colours follow the order of the segments.
+{% endcomment %}
+{% assign storage_total_bytes = 0 %}
+{% for storage_segment in include.segments %}
+  {% assign storage_total_bytes = storage_total_bytes | plus: storage_segment.bytes %}
+{% endfor %}
+{% assign storage_binary_amount = storage_total_bytes %}
+{% assign storage_binary_unit = '' %}
+{% assign storage_binary_units = 'KiB,MiB,GiB,TiB,PiB' | split: ',' %}
+{% for storage_unit in storage_binary_units %}
+  {% assign storage_remainder = storage_binary_amount | modulo: 1024 %}
+  {% if storage_binary_amount < 1024 or storage_remainder != 0 %}
+    {% break %}
+  {% endif %}
+  {% assign storage_binary_amount = storage_binary_amount | divided_by: 1024 %}
+  {% assign storage_binary_unit = storage_unit %}
+{% endfor %}
+<figure class="rr-article-figure rr-article-figure--photo rr-storage-breakdown" aria-label="{{ include.title | escape }}">
+  <div class="rr-storage-breakdown__chart">
+    <p class="rr-storage-breakdown__title">{{ include.title | escape }}</p>
+    <p class="rr-storage-breakdown__total">{% include storage-format-integer.html number=storage_total_bytes %} bytes{% if storage_binary_unit != '' %} ({% include storage-format-integer.html number=storage_binary_amount %} {{ storage_binary_unit }}){% endif %}</p>
+    {% if storage_total_bytes > 0 %}
+    <div class="rr-storage-breakdown__bar" aria-hidden="true">
+      {% for storage_segment in include.segments %}
+      <span style="--rr-storage-segment-size: {{ storage_segment.bytes | plus: 0 }}; --rr-storage-segment-colour: var(--rr-color-storage-{{ forloop.index0 | modulo: 6 }})"></span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <dl class="rr-storage-breakdown__legend">
+      {% for storage_segment in include.segments %}
+      <div style="--rr-storage-segment-colour: var(--rr-color-storage-{{ forloop.index0 | modulo: 6 }})">
+        <dt>{{ storage_segment.label | escape }}</dt>
+        <dd>{% include storage-format-integer.html number=storage_segment.bytes %} B</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+  {% if include.caption %}<figcaption>{{ include.caption | markdownify }}</figcaption>{% endif %}
+</figure>

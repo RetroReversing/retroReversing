@@ -32,7 +32,7 @@ videocarousel:
     image: https://img.youtube.com/vi/hT5NSWS-znc/hqdefault.jpg
     youtube: 'hT5NSWS-znc'
 editlink: ../categories/consoles/PS1.md
-updatedAt: '2026-11-10'
+updatedAt: '2026-12-05'
 tags:
   - ps1
 ---
@@ -233,6 +233,13 @@ Also provided was the **3D Graphics Tools manual** with tutorials on how to use 
 ## PS1 File formats
 {% include_cached link-to-other-post.html post="/ps1-file-formats" description="For more information on PS1 File Formats check out this post." %}
 
+---
+## What happens when a PlayStation boots?
+The BIOS prepares the hardware, draws the startup screens, and decides whether to start a game or keep the built-in menu running.
+
+{% include_cached link-to-other-post.html post="/ps1-bios" description="Follow the PlayStation BIOS from the first instruction in ROM through the startup chime, system menu, and handoff to a game." %}
+
+---
 ## PS1 Executable Format
 ### How does a PlayStation disc name its boot program?
 Sony's [PlayStation Developers Guide](https://psx.arthus.net/sdk/Psy-Q/DOCS/TECHNOTE/scee_dev.pdf) instructs publishers to place `SYSTEM.CNF;1` at the root of the disc. Its `BOOT` line gives the path of the executable to load. For a disc with product code `SLUS-12345`, the prescribed filename is `SLUS_123.45;1`; the underscore and period are part of the filename convention [^8].

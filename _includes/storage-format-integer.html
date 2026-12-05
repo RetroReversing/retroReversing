@@ -1,0 +1,6 @@
+{%- assign storage_digits = include.number | append: '' | split: '' -%}
+{%- for storage_digit in storage_digits -%}
+  {{- storage_digit -}}
+  {%- assign storage_digit_group = forloop.rindex0 | modulo: 3 -%}
+  {%- if storage_digit_group == 0 and forloop.last == false -%},{%- endif -%}
+{%- endfor -%}

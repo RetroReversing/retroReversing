@@ -155,6 +155,8 @@ For faster local iteration while writing content:
 * Run `jekyll serve --config _config.yml,_config.dev.yml --livereload`
 * This disables redirect generation locally, which reduces rebuild fan-out.
 
+For File Lab previews, run the [local plugin build steps](#pages-deployment) before starting Jekyll. Jekyll serves the generated plugin bundles from `dist/`.
+
 ---
 # Visual Regression Testing
 BackstopJS is configured for a small set of representative pages and viewport sizes. Use it when changing CSS, layouts, includes, or page structures that could affect rendered output.
