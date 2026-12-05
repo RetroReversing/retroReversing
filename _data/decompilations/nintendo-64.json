@@ -1,6 +1,25 @@
 {
   "schema_version": 1,
   "projects": {
+    "glover-gloveworld-eddie-lack": {
+      "name": "Glover (gloveworld)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/Eddie-Lack/gloveworld",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "270be17b3c8da9b88a7b99c2a545b0bce16837f4"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
     "aerogauge": {
       "name": "AeroGauge",
       "platforms": [
@@ -10742,7 +10761,30 @@
               "url": "https://github.com/Unstripped/decomp_dk64"
             }
           ]
-        }
+        },
+      {
+        "project": "glover-gloveworld-eddie-lack",
+        "name_markdown": "[Glover (gloveworld)](https://github.com/Eddie-Lack/gloveworld)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Glover%20%28USA%29.png",
+            "alt": "Glover Nintendo 64 USA box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching source reconstruction of the North American Nintendo 64 release (NGVE). The project reports that game functions match the original ROM; library code remains assembly, and naming and readability work continues. Requires a user-supplied ROM. See the [project README](https://github.com/Eddie-Lack/gloveworld#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Matching decompilation",
+            "url": "https://github.com/Eddie-Lack/gloveworld"
+          }
+        ],
+        "game": "Glover"
+      }
       ]
     }
   }
