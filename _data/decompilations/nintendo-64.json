@@ -1,6 +1,508 @@
 {
   "schema_version": 1,
   "projects": {
+    "beetle-adventure-racing-bryankruman-source64": {
+      "name": "Beetle Adventure Racing! (bryankruman)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/bryankruman/BeetleDecomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": true,
+      "supported_rom_sha1": [
+        "e5ab4d226c08d22f68a2edcc48870203e67454b8"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "blast-corps-jrsegrist-source64": {
+      "name": "Blast Corps (Jrsegrist)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/Jrsegrist/Blast-Decorps",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "483f7161aea39de8b45c9fbc70a2c3883c4dea8c",
+        "185a6ef7ba1adb243278062c81a7d4e119bda58c"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "conkers-bad-fur-day-sholdee-source64": {
+      "name": "Conker’s Bad Fur Day (sholdee)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/sholdee/conker-decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "4cbadd3c4e0729dec46af64ad018050eada4f47a"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "eltale-monsters-canadax21-source64": {
+      "name": "Quest 64 (CanadaX21)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/CanadaX21/Eltale",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": true,
+      "supported_rom_sha1": [
+        "4161b5c100ec82b0241b20ca8f81366e23564ccb"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "excitebike-64-chasmlol-source64": {
+      "name": "Excitebike 64 (chasmlol)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/chasmlol/excitebike64",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "3a043dc4c8b1351ca56c3ab9bb061bd7fa99c312",
+        "c2fac422af135409c1b38569b309f9d452c81c35",
+        "5abfb6024f935ef5fe0067f39fd594c50697c749"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "glover-tokenbroker-source64": {
+      "name": "Glover (tokenbroker)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/tokenbroker/glover",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "270be17b3c8da9b88a7b99c2a545b0bce16837f4"
+      ],
+      "project_builders": [
+        "splat",
+        "make",
+        "decompdecomp"
+      ]
+    },
+    "goemons-great-adventure-pandapandel-source64": {
+      "name": "Goemon’s Great Adventure (PandaPandel)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "9f9e860816f9e2a68bb5f4f56086e0c7450c64d7"
+      ],
+      "project_builders": []
+    },
+    "hey-you-pikachu-ornata-source64": {
+      "name": "Hey You, Pikachu! (ornata)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/ornata/hey-you-pikachu-decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": true,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "hot-wheels-turbo-racing-orymizak-source64": {
+      "name": "Hot Wheels Turbo Racing (orymizak)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/orymizak/hwtr-decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "94913a07e49005ffd43dfdfa16ff5862bdb93748"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "hybrid-heaven-ogdanimal-source64": {
+      "name": "Hybrid Heaven (ogdanimal)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/ogdanimal/HybridHeaven-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "16dbc21620b52deab5c5abf8a309ac60adfbee85"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "indiana-jones-and-the-infernal-machine-dreamsailing59-ops-source64": {
+      "name": "Indiana Jones and the Infernal Machine (dreamsailing59-ops)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/dreamsailing59-ops/ijatim",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "mario-party-1-chancetimegame-source64": {
+      "name": "Mario Party (ChanceTimeGame)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/ChanceTimeGame/marioparty",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "1159bd56730094bfc71be30113e1cfc8bacf34f3"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "mario-party-2-chancetimegame-source64": {
+      "name": "Mario Party 2 (ChanceTimeGame)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/ChanceTimeGame/marioparty2",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "166eda1c05670d337e2c3f15a5db528ae1e5d6e3"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "mario-party-3-partyplanner64-source64": {
+      "name": "Mario Party 3 (PartyPlanner64)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/PartyPlanner64/mp3",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "mario-party-3-chancetimegame-source64": {
+      "name": "Mario Party 3 (ChanceTimeGame)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/ChanceTimeGame/marioparty3",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "6beb80ff822b96bcf85dcdb512e8b2b7969d8259"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "mega-man-64-megaman64recomp-source64": {
+      "name": "Mega Man 64 (MegaMan64Recomp)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/MegaMan64Recomp/MegaMan64Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "neon-genesis-evangelion-thebardockgames-source64": {
+      "name": "Neon Genesis Evangelion (thebardockgames)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/thebardockgames/EVA-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "a9ba0a4afeed48080f54aa237850f3676b3d9980"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "ogre-battle-64-rempred-source64": {
+      "name": "Ogre Battle 64: Person of Lordly Caliber (rempred)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/rempred/OB64-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat"
+      ]
+    },
+    "ogre-battle-64-hijsje-source64": {
+      "name": "Ogre Battle 64: Person of Lordly Caliber (hijsje)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://codeberg.org/hijsje/ogrebattle64",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "9cd0cfb50b883edb068e0c30d213193b9cf89895"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "pokemon-stadium-2-lincoln-lm-source64": {
+      "name": "Pokémon Stadium 2 (lincoln-lm)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/lincoln-lm/stad2",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": []
+    },
+    "rockman-dash-rainchus-source64": {
+      "name": "Mega Man 64 (Rainchus)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/Rainchus/RockmanDash-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "san-francisco-rush-2049-remakergamee-source64": {
+      "name": "San Francisco Rush 2049 (RemakerGamee)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RemakerGamee/SFRush2049-decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "3f99351d7bb61656614bdb2aa1a90cfe55d1922c"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "san-francisco-rush-2049-cabi24-source64": {
+      "name": "San Francisco Rush 2049 (cabi24)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/cabi24/SFRush2049-n64-decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "3f99351d7bb61656614bdb2aa1a90cfe55d1922c"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "turok-rage-wars-abun64-source64": {
+      "name": "Turok: Rage Wars (AbuN64)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/AbuN64/RageWarsDecomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "turok-rage-wars-johnsams165-source64": {
+      "name": "Turok: Rage Wars (JohnSams165)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/JohnSams165/Turok-Rage-Wars-Decomp",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "037fb397cee2669048ed6b762a64698de4a4d88a"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "wave-race-64-bkruskie-source64": {
+      "name": "Wave Race 64 (bkruskie)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/bkruskie/Wave-Race-64",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "wayne-gretzkys-3d-hockey-rainchus-source64": {
+      "name": "Wayne Gretzky’s 3D Hockey (Rainchus)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/Rainchus/WayneGretzky3dHockey",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "wcw-nwo-revenge-soulsdweeb212-source64": {
+      "name": "WCW/nWo Revenge (soulsdweeb212)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/soulsdweeb212/wcw-nwo-revenge",
+      "project_type": "Decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "e1711a2511394b9357b5f1ac8ca5cc17bd674836"
+      ],
+      "project_builders": [
+        "splat",
+        "decompdecomp"
+      ]
+    },
     "asteroids-hyper-64-retroreversing": {
       "name": "Asteroids Hyper 64 (RetroReversing)",
       "platforms": [
@@ -2479,7 +2981,7 @@
       "platforms": [
         "Nintendo 64"
       ],
-      "repository_url": "https://github.com/mschienbein/shiren2-decomp",
+      "repository_url": "https://github.com/mooki000/shiren2-decomp",
       "project_type": "Decompilation",
       "completion_status": null,
       "legacy_status": null,
@@ -7837,7 +8339,7 @@
         },
         {
           "project": "shiren-the-wanderer-2",
-          "name_markdown": "[Shiren the Wanderer 2](https://github.com/mschienbein/shiren2-decomp)",
+          "name_markdown": "[Shiren the Wanderer 2](https://github.com/mooki000/shiren2-decomp)",
           "images": [
             {
               "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Fushigi%20no%20Dungeon%20-%20Fuurai%20no%20Shiren%202%20-%20Oni%20Shuurai%21%20Shiren%20Jou%21%20%28Japan%29.png",
@@ -7853,7 +8355,7 @@
           "project_types": [
             {
               "name": "Decompilation",
-              "url": "https://github.com/mschienbein/shiren2-decomp"
+              "url": "https://github.com/mooki000/shiren2-decomp"
             }
           ],
           "game": "Shiren the Wanderer 2"
@@ -10823,6 +11325,650 @@
           }
         ],
         "game": "Asteroids Hyper 64"
+      },
+      {
+        "project": "beetle-adventure-racing-bryankruman-source64",
+        "name_markdown": "[Beetle Adventure Racing! (bryankruman)](https://github.com/bryankruman/BeetleDecomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Beetle%20Adventure%20Racing%21%20%28USA%29%20%28En%2CFr%2CDe%29.png",
+            "alt": "Beetle Adventure Racing! Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Independent AI-assisted fork of the Beetle Adventure Racing decompilation. See the [project README](https://github.com/bryankruman/BeetleDecomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/bryankruman/BeetleDecomp"
+          }
+        ],
+        "game": "Beetle Adventure Racing!"
+      },
+      {
+        "project": "blast-corps-jrsegrist-source64",
+        "name_markdown": "[Blast Corps (Jrsegrist)](https://github.com/Jrsegrist/Blast-Decorps)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Blast%20Corps%20%28USA%29.png",
+            "alt": "Blast Corps Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/Jrsegrist/Blast-Decorps#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/Jrsegrist/Blast-Decorps"
+          }
+        ],
+        "game": "Blast Corps"
+      },
+      {
+        "project": "conkers-bad-fur-day-sholdee-source64",
+        "name_markdown": "[Conker’s Bad Fur Day (sholdee)](https://github.com/sholdee/conker-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Conker%27s%20Bad%20Fur%20Day%20%28USA%29.png",
+            "alt": "Conker’s Bad Fur Day Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/sholdee/conker-decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/sholdee/conker-decomp"
+          }
+        ],
+        "game": "Conker’s Bad Fur Day"
+      },
+      {
+        "project": "eltale-monsters-canadax21-source64",
+        "name_markdown": "[Quest 64 (CanadaX21)](https://github.com/CanadaX21/Eltale)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Eltale%20Monsters%20%28Japan%29.png",
+            "alt": "Eltale Monsters Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Japanese Eltale Monsters source reconstruction building on earlier Quest 64 and Eltale work. The project discloses AI assistance; see the [README](https://github.com/CanadaX21/Eltale#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/CanadaX21/Eltale"
+          }
+        ],
+        "game": "Quest 64"
+      },
+      {
+        "project": "excitebike-64-chasmlol-source64",
+        "name_markdown": "[Excitebike 64 (chasmlol)](https://github.com/chasmlol/excitebike64)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Excitebike%2064%20%28USA%29.png",
+            "alt": "Excitebike 64 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/chasmlol/excitebike64#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/chasmlol/excitebike64"
+          }
+        ],
+        "game": "Excitebike 64"
+      },
+      {
+        "project": "glover-tokenbroker-source64",
+        "name_markdown": "[Glover (tokenbroker)](https://github.com/tokenbroker/glover)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Glover%20%28USA%29.png",
+            "alt": "Glover Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/tokenbroker/glover#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/tokenbroker/glover"
+          }
+        ],
+        "game": "Glover"
+      },
+      {
+        "project": "goemons-great-adventure-pandapandel-source64",
+        "name_markdown": "[Goemon’s Great Adventure (PandaPandel)](https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Goemon%27s%20Great%20Adventure%20%28USA%29.png",
+            "alt": "Goemon’s Great Adventure Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp"
+          }
+        ],
+        "game": "Goemon’s Great Adventure"
+      },
+      {
+        "project": "hey-you-pikachu-ornata-source64",
+        "name_markdown": "[Hey You, Pikachu! (ornata)](https://github.com/ornata/hey-you-pikachu-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Hey%20You%2C%20Pikachu%21%20%28USA%29.png",
+            "alt": "Hey You, Pikachu! Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "USA source reconstruction; the maintainer discloses AI use and retained assembly. See the [README](https://github.com/ornata/hey-you-pikachu-decomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/ornata/hey-you-pikachu-decomp"
+          }
+        ],
+        "game": "Hey You, Pikachu!"
+      },
+      {
+        "project": "hot-wheels-turbo-racing-orymizak-source64",
+        "name_markdown": "[Hot Wheels Turbo Racing (orymizak)](https://github.com/orymizak/hwtr-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Hot%20Wheels%20-%20Turbo%20Racing%20%28USA%29.png",
+            "alt": "Hot Wheels Turbo Racing Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/orymizak/hwtr-decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/orymizak/hwtr-decomp"
+          }
+        ],
+        "game": "Hot Wheels Turbo Racing"
+      },
+      {
+        "project": "hybrid-heaven-ogdanimal-source64",
+        "name_markdown": "[Hybrid Heaven (ogdanimal)](https://github.com/ogdanimal/HybridHeaven-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Hybrid%20Heaven%20%28USA%29.png",
+            "alt": "Hybrid Heaven Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "USA Hybrid Heaven reconstruction, including matching libultra C work; the project describes most game code as assembly. See the [README](https://github.com/ogdanimal/HybridHeaven-Decomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/ogdanimal/HybridHeaven-Decomp"
+          }
+        ],
+        "game": "Hybrid Heaven"
+      },
+      {
+        "project": "indiana-jones-and-the-infernal-machine-dreamsailing59-ops-source64",
+        "name_markdown": "[Indiana Jones and the Infernal Machine (dreamsailing59-ops)](https://github.com/dreamsailing59-ops/ijatim)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Indiana%20Jones%20and%20the%20Infernal%20Machine%20%28USA%29.png",
+            "alt": "Indiana Jones and the Infernal Machine Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/dreamsailing59-ops/ijatim/blob/main/Makefile) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/dreamsailing59-ops/ijatim"
+          }
+        ],
+        "game": "Indiana Jones and the Infernal Machine"
+      },
+      {
+        "project": "mario-party-1-chancetimegame-source64",
+        "name_markdown": "[Mario Party (ChanceTimeGame)](https://github.com/ChanceTimeGame/marioparty)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Party%20%28USA%29.png",
+            "alt": "Mario Party 1 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching decompilation fork maintained for the Chance Time native port; the repository retains unfinished C and assembly. See the [project README](https://github.com/ChanceTimeGame/marioparty#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/ChanceTimeGame/marioparty"
+          }
+        ],
+        "game": "Mario Party"
+      },
+      {
+        "project": "mario-party-2-chancetimegame-source64",
+        "name_markdown": "[Mario Party 2 (ChanceTimeGame)](https://github.com/ChanceTimeGame/marioparty2)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Party%202%20%28USA%29.png",
+            "alt": "Mario Party 2 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching decompilation fork maintained for the Chance Time native port; the repository retains unfinished C and assembly. See the [project README](https://github.com/ChanceTimeGame/marioparty2#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/ChanceTimeGame/marioparty2"
+          }
+        ],
+        "game": "Mario Party 2"
+      },
+      {
+        "project": "mario-party-3-partyplanner64-source64",
+        "name_markdown": "[Mario Party 3 (PartyPlanner64)](https://github.com/PartyPlanner64/mp3)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Party%203%20%28USA%29.png",
+            "alt": "Mario Party 3 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/PartyPlanner64/mp3#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/PartyPlanner64/mp3"
+          }
+        ],
+        "game": "Mario Party 3"
+      },
+      {
+        "project": "mario-party-3-chancetimegame-source64",
+        "name_markdown": "[Mario Party 3 (ChanceTimeGame)](https://github.com/ChanceTimeGame/marioparty3)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Party%203%20%28USA%29.png",
+            "alt": "Mario Party 3 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching decompilation fork maintained for the Chance Time native port; the repository retains unfinished C and assembly. See the [project README](https://github.com/ChanceTimeGame/marioparty3#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/ChanceTimeGame/marioparty3"
+          }
+        ],
+        "game": "Mario Party 3"
+      },
+      {
+        "project": "mega-man-64-megaman64recomp-source64",
+        "name_markdown": "[Mega Man 64 (MegaMan64Recomp)](https://github.com/MegaMan64Recomp/MegaMan64Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mega%20Man%2064%20%28USA%29.png",
+            "alt": "Mega Man 64 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/MegaMan64Recomp/MegaMan64Decomp/blob/main/Makefile) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/MegaMan64Recomp/MegaMan64Decomp"
+          }
+        ],
+        "game": "Mega Man 64"
+      },
+      {
+        "project": "neon-genesis-evangelion-thebardockgames-source64",
+        "name_markdown": "[Neon Genesis Evangelion (thebardockgames)](https://github.com/thebardockgames/EVA-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Neon%20Genesis%20Evangelion%20%28Japan%29.png",
+            "alt": "Neon Genesis Evangelion Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/thebardockgames/EVA-Decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/thebardockgames/EVA-Decomp"
+          }
+        ],
+        "game": "Neon Genesis Evangelion"
+      },
+      {
+        "project": "ogre-battle-64-rempred-source64",
+        "name_markdown": "[Ogre Battle 64: Person of Lordly Caliber (rempred)](https://github.com/rempred/OB64-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Ogre%20Battle%2064%20-%20Person%20of%20Lordly%20Caliber%20%28USA%29.png",
+            "alt": "Ogre Battle 64 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/rempred/OB64-Decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/rempred/OB64-Decomp"
+          }
+        ],
+        "game": "Ogre Battle 64: Person of Lordly Caliber"
+      },
+      {
+        "project": "ogre-battle-64-hijsje-source64",
+        "name_markdown": "[Ogre Battle 64: Person of Lordly Caliber (hijsje)](https://codeberg.org/hijsje/ogrebattle64)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Ogre%20Battle%2064%20-%20Person%20of%20Lordly%20Caliber%20%28USA%29.png",
+            "alt": "Ogre Battle 64 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://codeberg.org/hijsje/ogrebattle64#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://codeberg.org/hijsje/ogrebattle64"
+          }
+        ],
+        "game": "Ogre Battle 64: Person of Lordly Caliber"
+      },
+      {
+        "project": "pokemon-stadium-2-lincoln-lm-source64",
+        "name_markdown": "[Pokémon Stadium 2 (lincoln-lm)](https://github.com/lincoln-lm/stad2)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Pokemon%20Stadium%202%20%28USA%29.png",
+            "alt": "Pokémon Stadium 2 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/lincoln-lm/stad2#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/lincoln-lm/stad2"
+          }
+        ],
+        "game": "Pokémon Stadium 2"
+      },
+      {
+        "project": "rockman-dash-rainchus-source64",
+        "name_markdown": "[Mega Man 64 (Rainchus)](https://github.com/Rainchus/RockmanDash-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Rockman%20Dash%20-%20Hagane%20no%20Boukenshin%20%28Japan%29.png",
+            "alt": "Rockman Dash Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/Rainchus/RockmanDash-Decomp/blob/main/Makefile) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/Rainchus/RockmanDash-Decomp"
+          }
+        ],
+        "game": "Mega Man 64"
+      },
+      {
+        "project": "san-francisco-rush-2049-remakergamee-source64",
+        "name_markdown": "[San Francisco Rush 2049 (RemakerGamee)](https://github.com/RemakerGamee/SFRush2049-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/San%20Francisco%20Rush%202049%20%28USA%29.png",
+            "alt": "San Francisco Rush 2049 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/RemakerGamee/SFRush2049-decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/RemakerGamee/SFRush2049-decomp"
+          }
+        ],
+        "game": "San Francisco Rush 2049"
+      },
+      {
+        "project": "san-francisco-rush-2049-cabi24-source64",
+        "name_markdown": "[San Francisco Rush 2049 (cabi24)](https://github.com/cabi24/SFRush2049-n64-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/San%20Francisco%20Rush%202049%20%28USA%29.png",
+            "alt": "San Francisco Rush 2049 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/cabi24/SFRush2049-n64-decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/cabi24/SFRush2049-n64-decomp"
+          }
+        ],
+        "game": "San Francisco Rush 2049"
+      },
+      {
+        "project": "turok-rage-wars-abun64-source64",
+        "name_markdown": "[Turok: Rage Wars (AbuN64)](https://github.com/AbuN64/RageWarsDecomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Turok%20-%20Rage%20Wars%20%28USA%29.png",
+            "alt": "Turok: Rage Wars Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/AbuN64/RageWarsDecomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/AbuN64/RageWarsDecomp"
+          }
+        ],
+        "game": "Turok: Rage Wars"
+      },
+      {
+        "project": "turok-rage-wars-johnsams165-source64",
+        "name_markdown": "[Turok: Rage Wars (JohnSams165)](https://github.com/JohnSams165/Turok-Rage-Wars-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Turok%20-%20Rage%20Wars%20%28USA%29.png",
+            "alt": "Turok: Rage Wars Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/JohnSams165/Turok-Rage-Wars-Decomp#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/JohnSams165/Turok-Rage-Wars-Decomp"
+          }
+        ],
+        "game": "Turok: Rage Wars"
+      },
+      {
+        "project": "wave-race-64-bkruskie-source64",
+        "name_markdown": "[Wave Race 64 (bkruskie)](https://github.com/bkruskie/Wave-Race-64)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Wave%20Race%2064%20-%20Kawasaki%20Jet%20Ski%20%28USA%29.png",
+            "alt": "Wave Race 64 Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Continuation of the LLONSIT Wave Race 64 decompilation. See the [README](https://github.com/bkruskie/Wave-Race-64#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/bkruskie/Wave-Race-64"
+          }
+        ],
+        "game": "Wave Race 64"
+      },
+      {
+        "project": "wayne-gretzkys-3d-hockey-rainchus-source64",
+        "name_markdown": "[Wayne Gretzky’s 3D Hockey (Rainchus)](https://github.com/Rainchus/WayneGretzky3dHockey)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Wayne%20Gretzky%27s%203D%20Hockey%20%28USA%29.png",
+            "alt": "Wayne Gretzky’s 3D Hockey Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/Rainchus/WayneGretzky3dHockey/blob/main/Makefile) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/Rainchus/WayneGretzky3dHockey"
+          }
+        ],
+        "game": "Wayne Gretzky’s 3D Hockey"
+      },
+      {
+        "project": "wcw-nwo-revenge-soulsdweeb212-source64",
+        "name_markdown": "[WCW/nWo Revenge (soulsdweeb212)](https://github.com/soulsdweeb212/wcw-nwo-revenge)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/WCW-nWo%20Revenge%20%28USA%29.png",
+            "alt": "WCW/nWo Revenge Nintendo 64 box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/soulsdweeb212/wcw-nwo-revenge#readme) for requirements and limitations.",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Decompilation",
+            "url": "https://github.com/soulsdweeb212/wcw-nwo-revenge"
+          }
+        ],
+        "game": "WCW/nWo Revenge"
       }
       ]
     }
