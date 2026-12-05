@@ -437,6 +437,10 @@ There's even a replay feature. Cross + R1 records your controller input and Cros
 ## The model that plays movies
 The SCPH-5903 is a branch of the v2.2 family sold in Hong Kong and Taiwan. Its shell can recognise a Video CD and call a playback module that talks to the console's Video CD decoder. That means two consoles that both report v2.2 can offer different things when you close the lid on a movie disc [^1] [^3].
 
+[RyanUKAus](https://www.youtube.com/watch?v=y1vo3-uEBRM) shows the white SCPH-5903, demonstrates its Video CD software on original hardware, and compares it with an aftermarket adapter.
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y1vo3-uEBRM" title="RyanUKAus demonstrates the PlayStation SCPH-5903 Video CD console" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%;height:auto;aspect-ratio:16/9;"></iframe>
+
 ---
 # How do you know the reconstruction matches?
 The decompilation project reports byte-for-byte builds for 25 BIOS images, from the DTL-H2000 development board to the PS one's v4.5. It checks each complete output against its expected SHA-1 hash. The published progress percentage measures functions rebuilt with matching C or assembly [^1].
