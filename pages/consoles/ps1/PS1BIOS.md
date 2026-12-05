@@ -4,7 +4,9 @@ title: 'Inside the PlayStation BIOS'
 category: ps1
 tags:
 - ps1
-image: /public/magazine/Playstation1_Motherboard.jpg
+placeholderimages:
+- /public/images/ps1/playstation-motherboard.webp
+- /public/images/ps1/bios/sony-first-startup-screen.webp
 permalink: /ps1-bios
 breadcrumbs:
   - name: Home
