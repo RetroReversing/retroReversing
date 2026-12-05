@@ -4491,7 +4491,10 @@
       "supported_rom_sha1": [
         "a2c0799e13566d1b723299592cfcac9387f25fa7"
       ],
-      "project_builders": []
+      "project_builders": [
+        "splat",
+        "make"
+      ]
     },
     "rugrats-scavenger-hunt": {
       "name": "Rugrats: Scavenger Hunt",
