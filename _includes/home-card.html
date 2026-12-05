@@ -9,11 +9,11 @@
       <div class="card-img">
           <a href="{{ include.post.url }}" target="_blank">
             {% if include.post.image %}
-                <img class="lazy-load" data-image-full="{{ include.post.image }}" alt="{{ include.post.title }}">
+                <img loading="lazy" decoding="async" src="{{ include.post.image }}" alt="{{ include.post.title }}">
             {% elsif generated_placeholder_file %}
-                <img class="lazy-load" data-image-full="{{ generated_placeholder_path }}" alt="{{ include.post.title }}">
+                <img loading="lazy" decoding="async" src="{{ generated_placeholder_path }}" alt="{{ include.post.title }}">
             {% elsif include.post.youtube %}
-                <img class="lazy-load" data-image-full="https://img.youtube.com/vi/{{ include.post.youtube }}" alt="{{ include.post.title }}">
+                <img loading="lazy" decoding="async" src="https://img.youtube.com/vi/{{ include.post.youtube }}" alt="{{ include.post.title }}">
             {% else %}
                 {% include_cached placeholder-post-image.html title=include.post.title post=include.post %}
             {% endif %}

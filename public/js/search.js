@@ -6,7 +6,6 @@
 (function() {
   'use strict';
 
-  let fuse = null;
   const desktopSearchForm = document.getElementById('desktop-search-form');
   const desktopSearchInput = document.getElementById('desktop-search-input');
   const desktopSearchSuggestions = document.getElementById('desktop-search-suggestions');
@@ -40,12 +39,6 @@
     }, 50);
   }
 
-  function initSearch() {
-    whenSearchReady(function (fuseInstance) {
-      fuse = fuseInstance;
-    });
-  }
-
   function escapeHtml(text) {
     if (!text) return '';
     const div = document.createElement('div');
@@ -71,14 +64,6 @@
     }
     html += '</span></a>';
     return html;
-  }
-
-  function searchPosts(query, limit) {
-    if (!fuse || !query || query.trim().length < 2) {
-      return [];
-    }
-
-    return fuse.search(query, { limit: limit || 10 });
   }
 
   function renderFullResults(results, query) {
@@ -180,11 +165,24 @@
       return;
     }
 
-    renderFullResults(searchPosts(query, 10), query);
+    whenSearchReady(function (fuse) {
+      if (fuse && searchInput.value === query) {
+        renderFullResults(fuse.search(query, { limit: 10 }), query);
+      }
+    });
   }
 
   function performDesktopSearch(query) {
-    showDesktopSuggestions(searchPosts(query, 8), query);
+    if (query.trim().length < 2) {
+      hideDesktopSuggestions();
+      return;
+    }
+
+    whenSearchReady(function (fuse) {
+      if (fuse && document.activeElement === desktopSearchInput && desktopSearchInput.value === query) {
+        showDesktopSuggestions(fuse.search(query, { limit: 8 }), query);
+      }
+    });
   }
 
   function syncSearchInputsFromUrl() {
@@ -257,6 +255,5 @@
     });
   }
 
-  initSearch();
   syncSearchInputsFromUrl();
 })();

@@ -52,7 +52,7 @@
           element.classList.add('rr-section-hidden');
         });
       });
-      if (trail) scheduleTrail();
+      if (trail) refreshTrailHeadings();
     }
 
     function reveal(hash) {
@@ -109,6 +109,7 @@
     trail.hidden = true;
     post.appendChild(trail);
     var shown = [];
+    var visibleHeadings;
     var scheduled = false;
 
     function headingAnchor(heading) {
@@ -137,35 +138,60 @@
       menu.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - menu.offsetWidth - 12)) + 'px';
     }
 
+    function refreshTrailHeadings() {
+      visibleHeadings = trailHeadings.filter(function (heading) {
+        return heading.getClientRects().length > 0;
+      });
+      scheduleTrail();
+    }
+
+    // Article headings are in document order. Only measure the headings needed
+    // to find the last one above the bar, even after a jump or a layout shift.
+    function headingAt(cutoff) {
+      var low = 0;
+      var high = visibleHeadings.length;
+      while (low < high) {
+        var middle = Math.floor((low + high) / 2);
+        if (visibleHeadings[middle].getBoundingClientRect().top <= cutoff) low = middle + 1;
+        else high = middle;
+      }
+      return visibleHeadings[low - 1];
+    }
+
     function updateTrail() {
       scheduled = false;
       var headerBottom = header.getBoundingClientRect().bottom;
       var postRect = post.getBoundingClientRect();
-      var firstTop = trailHeadings[0].getBoundingClientRect().top;
+      var firstHeading = visibleHeadings[0];
       var trailHeight = trail.offsetHeight || 36;
-      var visible = firstTop < headerBottom && postRect.bottom > headerBottom + trailHeight;
-      trail.hidden = !visible;
-      if (!visible) { closeMenus(); return; }
+      var visible = firstHeading && firstHeading.getBoundingClientRect().top < headerBottom &&
+        postRect.bottom > headerBottom + trailHeight;
+      if (!visible) {
+        if (!trail.hidden) {
+          trail.hidden = true;
+          closeMenus();
+        }
+        return;
+      }
 
       var trailLeft = postRect.left;
       if (sidebar && window.matchMedia('(min-width: 1201px)').matches) {
         trailLeft = Math.max(trailLeft, sidebar.getBoundingClientRect().right);
       }
+      var current = [];
+      for (var heading = headingAt(headerBottom + trailHeight + 8); heading; heading = parentByHeading.get(heading)) {
+        current.unshift(heading);
+      }
+
+      trail.hidden = false;
       trail.style.top = headerBottom + 'px';
       trail.style.left = trailLeft + 'px';
       trail.style.width = Math.max(0, postRect.right - trailLeft) + 'px';
-      positionOpenMenu();
 
-      var active = [null, null, null];
-      var cutoff = headerBottom + trail.offsetHeight + 8;
-      trailHeadings.forEach(function (heading) {
-        if (!heading.getClientRects().length || heading.getBoundingClientRect().top > cutoff) return;
-        var level = Number(heading.tagName.slice(1)) - 1;
-        for (var i = level; i < active.length; i++) active[i] = null;
-        active[level] = heading;
-      });
-      var current = active.filter(Boolean);
-      if (current.length === shown.length && current.every(function (heading, i) { return heading === shown[i]; })) return;
+      if (current.length === shown.length && current.every(function (heading, i) { return heading === shown[i]; })) {
+        positionOpenMenu();
+        return;
+      }
       shown = current;
       trail.replaceChildren();
       current.forEach(function (heading) {
@@ -185,31 +211,33 @@
         summary.setAttribute('aria-label', 'Jump to another H' + level + ' section');
         summary.title = 'Jump to another H' + level + ' section';
         picker.appendChild(summary);
-        var menu = document.createElement('div');
-        menu.className = 'rr-current-section-menu';
-        var menuHeading = document.createElement('div');
-        menuHeading.className = 'rr-current-section-menu-heading';
-        menuHeading.textContent = 'Jump to an H' + level + ' section';
-        menu.appendChild(menuHeading);
-        var list = document.createElement('ul');
-        list.className = 'rr-current-section-options';
-        trailHeadings.forEach(function (candidate) {
-          if (candidate.tagName !== heading.tagName || parentByHeading.get(candidate) !== parentByHeading.get(heading)) return;
-          var entry = document.createElement('li');
-          var option = document.createElement('a');
-          option.className = 'rr-current-section-option';
-          option.href = headingAnchor(candidate);
-          option.textContent = candidate.textContent.trim();
-          if (candidate === heading) option.setAttribute('aria-current', 'location');
-          option.addEventListener('click', function () { picker.open = false; });
-          entry.appendChild(option);
-          list.appendChild(entry);
-        });
-        menu.appendChild(list);
-        picker.appendChild(menu);
         picker.addEventListener('toggle', function () {
           if (!picker.open) return;
           closeMenus(picker);
+          if (!picker.querySelector('.rr-current-section-menu')) {
+            var menu = document.createElement('div');
+            menu.className = 'rr-current-section-menu';
+            var menuHeading = document.createElement('div');
+            menuHeading.className = 'rr-current-section-menu-heading';
+            menuHeading.textContent = 'Jump to an H' + level + ' section';
+            menu.appendChild(menuHeading);
+            var list = document.createElement('ul');
+            list.className = 'rr-current-section-options';
+            trailHeadings.forEach(function (candidate) {
+              if (candidate.tagName !== heading.tagName || parentByHeading.get(candidate) !== parentByHeading.get(heading)) return;
+              var entry = document.createElement('li');
+              var option = document.createElement('a');
+              option.className = 'rr-current-section-option';
+              option.href = headingAnchor(candidate);
+              option.textContent = candidate.textContent.trim();
+              if (candidate === heading) option.setAttribute('aria-current', 'location');
+              option.addEventListener('click', function () { picker.open = false; });
+              entry.appendChild(option);
+              list.appendChild(entry);
+            });
+            menu.appendChild(list);
+            picker.appendChild(menu);
+          }
           positionOpenMenu();
         });
         item.appendChild(picker);
@@ -235,9 +263,9 @@
     }
 
     window.addEventListener('scroll', scheduleTrail, { passive: true });
-    window.addEventListener('resize', scheduleTrail);
+    window.addEventListener('resize', refreshTrailHeadings);
     if (sidebar) sidebar.addEventListener('transitionend', scheduleTrail);
-    scheduleTrail();
+    refreshTrailHeadings();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);

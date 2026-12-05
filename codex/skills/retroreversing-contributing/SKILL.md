@@ -104,7 +104,7 @@ Use this skill whenever you create or edit content in the `retroReversing` repo 
 * Convert generic pasted PNG files to WebP. Use lossless WebP when transparency or pixel-perfect detail is required.
 * Rename generic pasted image files to a descriptive filename. Prefer the manually filled alt text; otherwise infer the name from the nearest useful heading, caption, or surrounding paragraph context.
 * Update Markdown references after renaming/converting pasted images so no content points at `image.png`.
-* Lazy loading: use `<img class="lazy-load" data-image-full="/images/highres.jpg" ...>` (optionally with a placeholder `src`).
+* Lazy loading: use `<img src="/images/example.webp" loading="lazy" decoding="async" ...>` below the fold and include dimensions when known.
 * Full-size images: use working image links. Existing markup uses `postImage` and `data-lightbox`, but verify that the runtime actually initializes a lightbox before relying on it.
 
 ### Visual readability helpers

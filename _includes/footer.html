@@ -28,7 +28,28 @@
 {% include file-lab.html %}
 {% comment %}The worker isolates /file-lab/ only; articles need unrestricted video and comment embeds.{% endcomment %}
 <script src="{{ '/coi-serviceworker.js' | relative_url }}"></script>
-<script type="module" src="{{ '/public/js/file-lab/file-lab.js' | relative_url }}"></script>
+<script type="module">
+  const trigger = document.getElementById("rr-file-lab-trigger");
+  let opening = false;
+  trigger?.addEventListener("click", async (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (opening) return;
+    opening = true;
+    trigger.setAttribute("aria-busy", "true");
+    try {
+      const { openFileLab } = await import("{{ '/public/js/file-lab/file-lab.js' | relative_url }}");
+      await openFileLab();
+    } catch (error) {
+      console.error("Could not open File Lab", error);
+      window.location.href = trigger.href;
+    } finally {
+      opening = false;
+      trigger.removeAttribute("aria-busy");
+    }
+  });
+</script>
 <script defer src="/public/js/jquery.min.js"></script>
 <script defer src="/public/js/popper.min.js"></script>
 <script defer src="/public/js/bootstrap.min.js"></script>
