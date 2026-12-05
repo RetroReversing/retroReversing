@@ -100,32 +100,6 @@ flowchart TD
 ```
 
 ---
-# What happens when boot fails?
-The last screen you saw tells you which code had a chance to run. On the SCPH-5501, most early disc problems leave the [shell](#glossary-shell) in control. A failure after the PlayStation logo can belong to the game loader [^4] [^6].
-
-## When the shell keeps control
-The shell tracks whether the lid is open, whether the disc has been identified, and whether the drive reports a licensed game or an audio CD. Those flags steer the menu as well as the boot sequence [^4] [^13].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-boot-menu-outcomes.webp"
-  alt="PlayStation main menu beside the screen requesting a PlayStation CD-ROM"
-  width="484" height="177" size="photo"
-  caption="The manual shows two different outcomes after the Sony opening. Left, the main menu. Right, the screen for an unplayable disc. [Sony SCPH-5501 manual, p. 8](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=8)." %}
-
-What the console finds | What the shell does
----|---
-Lid open or no identifiable disc | Shows the main menu. The memory card manager is available with an empty drive.
-Audio CD with a readable track table | Opens the CD player so you can select and play tracks.
-Disc identified as neither a licensed game nor an audio CD | Selects the screen asking for a PlayStation CD-ROM.
-Game identified, then a read fails during the logo check | Clears the licensed-disc state and falls back to the menu loop, which can check the drive again.
-
-The menu is still a running program. The memory card manager reads save directories and headers, builds labels, and draws icons from the saves themselves. Copying can advance over successive frames while the shell keeps updating the display [^4] [^5].
-
----
-## When the logo appears but the game never starts
-The loader still needs a readable boot file after the PlayStation logo. If the [ROM](#glossary-rom) loader cannot open the chosen file or read its full header, the boot code reports `0x38A` through its system error routine. A missing `SYSTEM.CNF` has its own fallback to `PSX.EXE;1`. The logo tells you the shell reached its second scene. The executable can still fail to load afterward [^6] [^8].
-
----
 # From spinning disc to running game
 Once the [shell](#glossary-shell) has accepted a game disc and returned to the [ROM](#glossary-rom) boot code, the firmware still needs to find a program. For the retail path we're following, it looks for `SYSTEM.CNF;1` in the disc root. The file's `BOOT` setting supplies the executable path. If the setup file is missing, the loader falls back to `PSX.EXE;1` [^6] [^7].
 
@@ -163,6 +137,275 @@ The boot program uses the PS-X EXE format. The loader reads the first `0x800` by
 Open a disc image you own in [File Lab](/file-lab) and find the `SYSTEM.CNF` boot line in the Disc tab. Follow the `BOOT` path to the corresponding file and open its Executable tab. Look for the initial program counter and the load address. One tells the processor where to begin executing. The other tells the BIOS where to put the payload.
 
 {% include_cached link-to-other-post.html post="/ps1-exe" description="Inspect a PlayStation executable header and see how its fields map the file into memory." %}
+
+---
+# What happens when boot fails?
+The last screen you saw tells you which code had a chance to run. On the SCPH-5501, most early disc problems leave the [shell](#glossary-shell) in control. A failure after the PlayStation logo can belong to the game loader [^4] [^6].
+
+## When the shell keeps control
+The shell tracks whether the lid is open, whether the disc has been identified, and whether the drive reports a licensed game or an audio CD. Those flags steer the menu as well as the boot sequence [^4] [^13].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-boot-menu-outcomes.webp"
+  alt="PlayStation main menu beside the screen requesting a PlayStation CD-ROM"
+  width="484" height="177" size="photo"
+  caption="The manual shows two different outcomes after the Sony opening. Left, the main menu. Right, the screen for an unplayable disc. [Sony SCPH-5501 manual, p. 8](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=8)." %}
+
+What the console finds | What the shell does
+---|---
+Lid open or no identifiable disc | Shows the main menu. The memory card manager is available with an empty drive.
+Audio CD with a readable track table | Opens the CD player so you can select and play tracks.
+Disc identified as neither a licensed game nor an audio CD | Selects the screen asking for a PlayStation CD-ROM.
+Game identified, then a read fails during the logo check | Clears the licensed-disc state and falls back to the menu loop, which can check the drive again.
+
+The menu is still a running program. The memory card manager reads save directories and headers, builds labels, and draws icons from the saves themselves. Copying can advance over successive frames while the shell keeps updating the display [^4] [^5].
+
+---
+## When the logo appears but the game never starts
+The loader still needs a readable boot file after the PlayStation logo. If the [ROM](#glossary-rom) loader cannot open the chosen file or read its full header, the boot code reports `0x38A` through its system error routine. A missing `SYSTEM.CNF` has its own fallback to `PSX.EXE;1`. The logo tells you the shell reached its second scene. The executable can still fail to load afterward [^6] [^8].
+
+---
+# What games call after boot
+A game can still call firmware routines for jobs such as file access, memory card operations, event handling, and basic C library functions. The BIOS gives callers three fixed entry points in low [RAM](#glossary-ram), at `0xA0`, `0xB0`, and `0xC0`. A call stub puts a function number in the MIPS register `$t1` and jumps to the appropriate entry. The dispatcher uses that number to look up the target routine [^9].
+
+That gives a disassembler a useful clue. A jump to `0xA0` with `$t1` set to `0x43` identifies the `Exec` service. Look for the register assignment in the jump's delay slot too. The MIPS processor executes the instruction in that slot before entering the dispatcher [^8] [^9].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-card-slots.webp"
+  alt="Drawing of two memory cards aligned with the console front slots"
+  width="300" height="248" size="small"
+  caption="The two card slots have separate device names. The first is `bu00:` and the second is `bu10:`. [Sony SCPH-5501 manual, p. 10](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=10)." %}
+
+
+---
+## How does the BIOS tell a game something happened?
+A CD read finishes. The display reaches vertical blank. A timer reaches its target. Each can raise a hardware interrupt, which gets the processor's attention. An event is the [kernel](#glossary-kernel)'s way of passing news about a condition on to software that asked for it [^16] [^26].
+
+### Ask for the news you want
+Software calls `OpenEvent` with a class and a specification. Think of the class as the source, such as the CD subsystem, and the specification as the kind of news, such as data ready or command complete. The BIOS creates an entry and gives the caller a handle. `EnableEvent` makes that entry eligible to receive notifications [^16] [^26].
+
+Vertical blank is a good example. When the display reaches the interval between refreshes, the BIOS handler checks the corresponding interrupt and delivers a vertical-blank event. The dispatcher looks for enabled entries with the matching class and specification. What happens next depends on how each entry was opened [^16].
+
+```mermaid
+%%{init: {"htmlLabels": false}}%%
+flowchart TD
+  A["Display reaches vertical blank"] --> B["BIOS handles the interrupt"]
+  B --> C["Match the event entry"]
+  C --> D["Call the registered function"]
+  C --> E["Mark the event ready"]
+  E --> F["TestEvent checks and clears it"]
+```
+
+---
+### Call me now, or leave a flag
+For a callback event, the BIOS calls the registered function when it delivers the notification. For a polling event, it marks the entry ready. `TestEvent` checks that flag and clears it if it was set, so the same notification won't be reported on the next check. A ready entry holds one pending notification. If another matching event arrives before you check it, the flag still just says "ready" [^16].
+
+The CD driver in the [loading-screen walkthrough](#what-happens-behind-a-loading-screen) uses the flag route. It opens separate events for data ready, completion, and errors, then tests them while a read is in progress. That lets one read routine distinguish "the drive has reported progress" from "the drive hit a problem" [^26].
+
+---
+## What happens behind a loading screen?
+Imagine a game asking for the next room's data through the BIOS `cdrom:` device. The firmware's CD filesystem looks up the path in the disc directory and remembers the first sector and the file size. If the game leaves off the version suffix, the BIOS appends `;1`, the same suffix you see on names in [File Lab](/file-lab) [^26].
+
+This sketch follows a read through the BIOS CD filesystem [^26].
+
+```mermaid
+%%{init: {"htmlLabels": false}}%%
+flowchart TD
+  A["Game opens a file"] --> B["Find its first sector"]
+  B --> C["Read into the game buffer"]
+  C --> D["BIOS checks drive events"]
+  D --> E["Return the file bytes"]
+```
+
+For this BIOS file API, the read offset and requested byte count must line up on 2,048-byte boundaries. The firmware adds the file's current position in sectors to the starting sector, then starts a transfer into the game's [RAM](#glossary-ram) buffer. Internally the driver checks events for completion, data ready, and errors or a timeout. The game gets a byte count back from the read call. The loading screen itself is the game's job [^26].
+
+---
+## What happens when you press Cross?
+Hold Cross on a digital pad. The controller has changed a bit in the reply it will send the next time the console asks for button state. With BIOS pad polling enabled, the [kernel](#glossary-kernel) asks around vertical blank, the interval between screen refreshes [^19].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-controller.webp"
+  alt="Sony digital controller with a D-pad, Start and Select, and four face buttons"
+  width="226" height="141" size="small"
+  caption="The digital pad in the manual. Cross is the bottom button in the right-hand cluster. [Sony SCPH-5501 manual, p. 12](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=12)." %}
+
+### From the controller cable to a game buffer
+A game using this BIOS service gives `InitPAD2` a reply buffer for each port and calls `StartPAD2` to install the interrupt handler. The handler selects a port, sends a poll command over the serial interface, and saves the reply in the game's buffer in [RAM](#glossary-ram). It repeats the poll for the other port [^14] [^19].
+
+Here's what to look for in the buffer after a poll with a standard digital pad [^19].
+
+Part | Meaning
+---|---
+Status byte | The BIOS writes `0x00` for a successful poll or `0xFF` if the poll fails.
+Controller ID | A standard digital pad replies with `0x41`.
+Button bytes | Two bytes carry the current state. A pressed button clears its bit in the raw reply.
+
+The buffer answers "is Cross down?" A game can compare the latest state with the previous one to answer "did Cross just go down?" That distinction is what lets one press make a single menu selection while a held button can keep moving a character [^19] [^20].
+
+---
+## You can use a mouse in the PlayStation menu
+You can click your way through the [PlayStation](/ps1) memory card manager or CD player with Sony's optional SCPH-1090 Mouse. It plugs into a controller port. On the SCPH-5501, the same [shell](#glossary-shell) that reads the pad can move a pointer across the screen and work out which menu button you clicked [^23] [^25].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/playstation-mouse.webp"
+  alt="Original two-button Sony PlayStation Mouse with its controller-port cable"
+  width="1000" height="837" size="photo"
+  caption="The PlayStation Mouse uses a controller port. Photo by Tom Gaudasinski, [public domain via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PlayStation_Mouse.jpg)." %}
+
+A digital pad reports which buttons are down. The mouse reply has its own device ID, `0x12`, and includes how far the mouse moved horizontally and vertically since the last poll. The shell uses those two values to move the pointer. It checks the pointer against the on-screen buttons to turn a click into a menu action. Behind both controls is the same polling mechanism, with a different reply for each device [^19] [^25].
+
+---
+# What the BIOS does with a memory card
+The card driver works with files and sectors. The built-in manager uses that same storage to draw save icons, display titles, and copy files between cards [^5] [^15].
+
+---
+## Follow a save from the game to the card
+Suppose a game has opened a save on the first memory card through the `bu00:` device. It can pass the resulting file descriptor, a buffer, and a byte count to `write`. BIOS entry `B(35h)` reaches the [kernel](#glossary-kernel) file routine, which looks up the open file and passes the request to the memory-card driver's write handler [^14] [^15].
+
+The card driver translates the file offset into card sectors and works in 128-byte chunks. A synchronous write waits for those transfers and returns the byte count on success. With an asynchronous file, the driver starts a transfer, keeps track of the sectors left, and advances the work as card events arrive. On completion it delivers an event the game can use to finish its save flow. The game's byte buffer becomes a series of card operations through the same BIOS interface that exposes files [^15] [^16].
+
+---
+## Why does the save icon move?
+Open the memory card manager with a game finished for the day and a save icon can still be doing its little dance. The save file carries the artwork. The BIOS [shell](#glossary-shell) reads it, uploads it, and runs the animation as part of its own menu [^5] [^18].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/soundscope-save-icon-frames.webp"
+  alt="Three enlarged blue and pink wave frames for the Sound Scope save icon"
+  width="328" height="120" size="photo"
+  caption="The three 16 by 16 frames that Sound Scope can write to a save. The pixels are enlarged and use the [saved palette](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/shell/scope.c)." %}
+
+### A tiny flipbook in the save file
+The card manager reads the start of the save for its title and icon data. A header byte tells it whether to expect one, two, or three frames. Each frame is 16 by 16 pixels, with four bits per pixel. That's 128 bytes per frame, and all the frames share a 16-colour palette. The pixel values select colours from that palette [^5] [^18].
+
+The shell turns the frames into sprites and puts them in one menu object's animation list. Its regular frame loop advances the animation and draws the current sprite at the same spot. With just one picture, the sprite stays still. For a save made by the BIOS itself, look at Sound Scope on a compatible PAL v4.1 or later console. Its recorder writes a palette and three wave tiles into the save header, ready for the memory card manager to play back as an icon [^5] [^17] [^18].
+
+---
+## Where do Japanese save titles get their letters?
+A save title stores character codes in Shift-JIS. When you highlight a save, the card manager passes its title to a font renderer. The renderer works out where each character's bitmap lives in the BIOS [ROM](#glossary-rom), reads the pixels, and assembles a label texture to draw under the card grid [^5] [^24].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/rom-font-hiragana-a.webp"
+  alt="Enlarged one-bit bitmap of the hiragana character a from the PlayStation BIOS"
+  width="160" height="150" size="small"
+  caption="Hiragana a, Shift-JIS `82 A0`, drawn from the [SCPH-5501 font bytes](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/font/font_b.inc). The 16 by 15 pixel grid is enlarged ten times." %}
+
+The glyph above occupies 30 bytes, with two bytes per row for 15 rows. Software can also use the BIOS service `Krom2RawAdd` to find a glyph by its character code. The save brings the text and the firmware brings the shapes, so every game using the card manager gets the same lettering [^24].
+
+---
+## What does Copy All actually copy?
+Copy All works from the selected card's list of saves. On the SCPH-5501, the memory card manager looks for save files whose names are absent from the destination card. It counts their blocks and starts the batch only if they fit in the destination's 15-block capacity. If the other card already has a file with the same internal name, that save is skipped [^5] [^23].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-copy-all.webp"
+  alt="PlayStation memory card screen with two card grids, save icons, and the Copy All command"
+  width="705" height="454" size="photo"
+  caption="The two cards appear side by side. The moving icons double as progress cues while the shell copies the saves. [Sony SCPH-5501 manual, p. 10](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=10)." %}
+
+Each selected save is copied as a file, including the title, icon, and game data. The shell creates a temporary file on the destination and transfers the data in 128-byte steps. Once a file is complete, the shell renames it to the save's original name. The frame loop keeps drawing the two grids while it advances the copy, which is how the BIOS can show icons moving across the screen while the card is busy [^4] [^5].
+
+---
+## Storage sidebar - what formatting a memory card writes
+Format a card and the BIOS gives it the layout the save manager expects. It writes an `MC` header, marks 15 directory entries free, and initializes an empty [bad-sector replacement list](#how-do-memory-cards-handle-bad-sectors). The firmware writes checksums for those management records. The card menu can then show 15 free blocks because the directory says they are available [^15] [^23].
+
+The diagram shows the management records that the format routine writes [^15].
+
+```mermaid
+%%{init: {"htmlLabels": false}}%%
+flowchart TD
+  A["Frame 0 - MC header"] --> B["Frames 1-15 - free entries"]
+  B --> C["Frames 16-35 - empty remap list"]
+```
+
+Formatting replaces the directory that tells the BIOS where the saves are. The routine writes those management frames and leaves the save data area alone. The menu shows an empty card because there are no allocated directory entries to follow [^15].
+
+---
+## How do memory cards handle bad sectors?
+A PlayStation save is written in 128-byte sectors. When the card reports a bad sector during a write, the BIOS driver can put the data into a spare sector and record the substitution on the card. It keeps a list of replacements for each card and checks that list before reading or writing a sector [^15].
+
+In this simplified example, the save still refers to the original sector. The driver redirects the access to the spare [^15].
+
+```mermaid
+%%{init: {"htmlLabels": false}}%%
+flowchart TD
+  A["Save asks for sector 80"] --> B["Check the card's remap list"]
+  B -->|No entry| C["Read sector 80"]
+  B -->|80 maps to 36| D["Read spare sector 36"]
+```
+
+There are 20 replacement slots. The driver writes the data to a spare first, then writes a record of the mapping with a checksum. If there is no spare it can use, the write can fail. A successful replacement keeps the bad sector out of the way without changing the save's name or where it appears in the memory card menu [^15].
+
+---
+# How does the PlayStation play audio CDs?
+Put a music CD in a [PlayStation](/ps1) and the [shell](#glossary-shell) can turn into a CD player. The shell keeps track of what you selected and tells the drive what to do. The drive handles audio playback, while the sound chip controls what comes out of the speakers [^4] [^21] [^22].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-cd-player.webp"
+  alt="Sony CD player screen with transport buttons, track numbers, playback modes, and elapsed time"
+  width="710" height="466" size="photo"
+  caption="The US SCPH-5501 CD player. The transport and timer sit beside the track grid. [Sony SCPH-5501 manual, p. 12](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=12)." %}
+
+## From the Play button to the speakers
+The player reads the disc's table of contents to find the track range and builds a play order. Choose a track and the shell sends a play command for that track to the CD controller. As the disc plays, position reports from the drive let the shell update the track number and clock on screen. Shuffle and programmed play change the shell's track list, and Pause sends a command back to the drive [^21].
+
+The drive's audio goes into the PlayStation sound chip. On shells with the reverb panel, choosing Hall or Church changes the sound chip's reverb preset. The disc keeps playing the same track while the sound chip changes how it sounds. On compatible v4.x consoles, Sound Scope can also copy samples from the sound chip's capture buffers and use them to drive the graphics while the music keeps playing [^17] [^22].
+
+---
+## What happens when you open the lid mid-song?
+Start an audio CD, then press Open while it plays. The music cuts out, but the [shell](#glossary-shell) is still running. When the CD controller reports the lid open, the player clears pending drive commands, drops the old disc state, and resets the controls and track display [^21].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/manual-disc-lid.webp"
+  alt="Sony instruction drawing showing the open PlayStation disc lid, disc spindle, and front Open button"
+  width="735" height="465" size="photo"
+  caption="The top-loading drive and Open button in Sony's illustration. After pressing Open, let the disc stop before lifting it off the spindle. [Sony SCPH-5501 manual, p. 8](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=8)." %}
+
+Close the lid and the shell can ask the drive to identify the disc again. An audio CD gets a fresh track list. An accepted game can take the shell down the [game boot route](#where-do-the-two-startup-logos-come-from). The old song position belongs to the disc that was playing before the lid opened [^4] [^13] [^21].
+
+---
+## The CD player hides a visualizer
+Put an audio CD in a compatible v4.x console and press Select from the CD player. Sound Scope takes over the frame loop. The firmware copies samples from the sound chip's capture buffers for the graphics, and the controller lets you change the display while the music plays [^3] [^17].
+
+There's even a replay feature. Cross + R1 records your controller input and Cross + L1 plays it back. You can save the sequence with Cross + R2 and load it with Cross + L2. The memory card holds your button choreography, so bring the audio CD again when you want to replay the show [^17].
+
+---
+## The model that plays movies
+The SCPH-5903 is a branch of the v2.2 family sold in Hong Kong and Taiwan. Its shell can recognise a Video CD and call a playback module that talks to the console's Video CD decoder. That means two consoles that both report v2.2 can offer different things when you close the lid on a movie disc [^1] [^3].
+
+[RyanUKAus](https://www.youtube.com/watch?v=y1vo3-uEBRM) shows the white SCPH-5903, demonstrates its Video CD software on original hardware, and compares it with an aftermarket adapter.
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y1vo3-uEBRM" title="RyanUKAus demonstrates the PlayStation SCPH-5903 Video CD console" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%;height:auto;aspect-ratio:16/9;"></iframe>
+
+---
+# What changed across PlayStation BIOS revisions?
+Take the game out of a [PlayStation](/ps1) and the firmware has the whole screen to itself. On an early Japanese console that means labelled buttons and a green cursor. On a late PS one, the menu has a different set of icons, and the CD player can turn music into animated graphics. The [shell](#glossary-shell) is where most of these differences show up [^1] [^3].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/sony-wordmark-revisions.webp"
+  alt="Original Sony startup wordmark tiles from SCPH-5501 BIOS v3.0 and SCPH-7000 BIOS v4.0"
+  width="268" height="146" size="small"
+  caption="The original wordmark tiles shown at the same scale. The SCPH-7000 uses the smaller tile. [BIOS artwork sources](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/shell/logo.c)." %}
+
+## Five stops through the system menu
+These examples compare specific models. The two v3.0 entries show how much could change between regions even at the same version number [^1] [^3] [^10].
+
+Model and BIOS | What you see or can do
+---|---
+SCPH-1000, Japan, v1.0 | Japanese text on the menu buttons and a green cursor. The memory card manager and audio CD player are already there.
+SCPH-5501, US, v3.0 | English menu artwork. This is the console used in the boot walkthrough above.
+SCPH-5502, Europe, v3.0 | Icons take the place of text on the main menu buttons. The CD player has a panel for reverb effects.
+SCPH-7000, Japan, v4.0 | The first boot screen gets smaller grey artwork. The CD player gains a Sound Scope visualizer.
+SCPH-101, US PS one, v4.4 or v4.5 | The compact PS one has redesigned CD player and memory card icons. It keeps Sound Scope.
+
+
+---
+## Hardware sidebar - the rear expansion port
+Flip an early [PlayStation](/ps1) around and look for the wide socket marked **Parallel I/O**. An accessory connected there could carry its own [ROM](#glossary-rom). On the SCPH-5501 boot path, the firmware checks for supported expansion code at two points. It can call an early entry before the normal CD boot routine, and it checks for a separate expansion entry after the built-in shell returns, before looking up the game's boot file [^6].
+
+{% include article-figure.html
+  src="/public/images/ps1/bios/playstation-rear-ports.webp"
+  alt="Rear panels of three PlayStation revisions, with wide Parallel I/O sockets on the middle and bottom consoles"
+  width="1400" height="1078" size="photo"
+  caption="From top to bottom, SCPH-9001, SCPH-5001, and SCPH-1001. The wide Parallel I/O socket is at the left on the two lower models. The top console still has the smaller Serial I/O socket. [Evan-Amos, CC0, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PlayStation-Model-Backs.jpg)." %}
 
 ---
 # What fits on a 512 KiB BIOS chip?
@@ -203,243 +446,6 @@ The 421 library and stub routines include 119 in geometry, 102 in graphics, 65 i
 ---
 ## What compiler did Sony use?
 Sony used the **MIPS 2.11 C compiler shipped with NEWS-OS 4.2.1R** on its NEWS workstations. The compiler produced MIPS instructions from the C, and the toolchain's assembler built the hand-written routines. The reconstruction uses the same compiler to check that its output matches the SCPH-5501 ROM byte for byte [^1] [^31].
-
----
-# What games call after boot
-A game can still call firmware routines for jobs such as file access, memory card operations, event handling, and basic C library functions. The BIOS gives callers three fixed entry points in low [RAM](#glossary-ram), at `0xA0`, `0xB0`, and `0xC0`. A call stub puts a function number in the MIPS register `$t1` and jumps to the appropriate entry. The dispatcher uses that number to look up the target routine [^9].
-
-That gives a disassembler a useful clue. A jump to `0xA0` with `$t1` set to `0x43` identifies the `Exec` service. Look for the register assignment in the jump's delay slot too. The MIPS processor executes the instruction in that slot before entering the dispatcher [^8] [^9].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-card-slots.webp"
-  alt="Drawing of two memory cards aligned with the console front slots"
-  width="300" height="248" size="small"
-  caption="The two card slots have separate device names. The first is `bu00:` and the second is `bu10:`. [Sony SCPH-5501 manual, p. 10](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=10)." %}
-
----
-## Follow a save from the game to the card
-Suppose a game has opened a save on the first memory card through the `bu00:` device. It can pass the resulting file descriptor, a buffer, and a byte count to `write`. BIOS entry `B(35h)` reaches the [kernel](#glossary-kernel) file routine, which looks up the open file and passes the request to the memory-card driver's write handler [^14] [^15].
-
-The card driver translates the file offset into card sectors and works in 128-byte chunks. A synchronous write waits for those transfers and returns the byte count on success. With an asynchronous file, the driver starts a transfer, keeps track of the sectors left, and advances the work as card events arrive. On completion it delivers an event the game can use to finish its save flow. The game's byte buffer becomes a series of card operations through the same BIOS interface that exposes files [^15] [^16].
-
----
-# Why does the save icon move?
-Open the memory card manager with a game finished for the day and a save icon can still be doing its little dance. The save file carries the artwork. The BIOS [shell](#glossary-shell) reads it, uploads it, and runs the animation as part of its own menu [^5] [^18].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/soundscope-save-icon-frames.webp"
-  alt="Three enlarged blue and pink wave frames for the Sound Scope save icon"
-  width="328" height="120" size="photo"
-  caption="The three 16 by 16 frames that Sound Scope can write to a save. The pixels are enlarged and use the [saved palette](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/shell/scope.c)." %}
-
-## A tiny flipbook in the save file
-The card manager reads the start of the save for its title and icon data. A header byte tells it whether to expect one, two, or three frames. Each frame is 16 by 16 pixels, with four bits per pixel. That's 128 bytes per frame, and all the frames share a 16-colour palette. The pixel values select colours from that palette [^5] [^18].
-
-The shell turns the frames into sprites and puts them in one menu object's animation list. Its regular frame loop advances the animation and draws the current sprite at the same spot. With just one picture, the sprite stays still. For a save made by the BIOS itself, look at Sound Scope on a compatible PAL v4.1 or later console. Its recorder writes a palette and three wave tiles into the save header, ready for the memory card manager to play back as an icon [^5] [^17] [^18].
-
----
-# What happens when you press Cross?
-Hold Cross on a digital pad. The controller has changed a bit in the reply it will send the next time the console asks for button state. With BIOS pad polling enabled, the [kernel](#glossary-kernel) asks around vertical blank, the interval between screen refreshes [^19].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-controller.webp"
-  alt="Sony digital controller with a D-pad, Start and Select, and four face buttons"
-  width="226" height="141" size="small"
-  caption="The digital pad in the manual. Cross is the bottom button in the right-hand cluster. [Sony SCPH-5501 manual, p. 12](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=12)." %}
-
-## From the controller cable to a game buffer
-A game using this BIOS service gives `InitPAD2` a reply buffer for each port and calls `StartPAD2` to install the interrupt handler. The handler selects a port, sends a poll command over the serial interface, and saves the reply in the game's buffer in [RAM](#glossary-ram). It repeats the poll for the other port [^14] [^19].
-
-Here's what to look for in the buffer after a poll with a standard digital pad [^19].
-
-Part | Meaning
----|---
-Status byte | The BIOS writes `0x00` for a successful poll or `0xFF` if the poll fails.
-Controller ID | A standard digital pad replies with `0x41`.
-Button bytes | Two bytes carry the current state. A pressed button clears its bit in the raw reply.
-
-The buffer answers "is Cross down?" A game can compare the latest state with the previous one to answer "did Cross just go down?" That distinction is what lets one press make a single menu selection while a held button can keep moving a character [^19] [^20].
-
----
-# You can use a mouse in the PlayStation menu
-You can click your way through the [PlayStation](/ps1) memory card manager or CD player with Sony's optional SCPH-1090 Mouse. It plugs into a controller port. On the SCPH-5501, the same [shell](#glossary-shell) that reads the pad can move a pointer across the screen and work out which menu button you clicked [^23] [^25].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/playstation-mouse.webp"
-  alt="Original two-button Sony PlayStation Mouse with its controller-port cable"
-  width="1000" height="837" size="photo"
-  caption="The PlayStation Mouse uses a controller port. Photo by Tom Gaudasinski, [public domain via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PlayStation_Mouse.jpg)." %}
-
-A digital pad reports which buttons are down. The mouse reply has its own device ID, `0x12`, and includes how far the mouse moved horizontally and vertically since the last poll. The shell uses those two values to move the pointer. It checks the pointer against the on-screen buttons to turn a click into a menu action. Behind both controls is the same polling mechanism, with a different reply for each device [^19] [^25].
-
----
-# What happens behind a loading screen?
-Imagine a game asking for the next room's data through the BIOS `cdrom:` device. The firmware's CD filesystem looks up the path in the disc directory and remembers the first sector and the file size. If the game leaves off the version suffix, the BIOS appends `;1`, the same suffix you see on names in [File Lab](/file-lab) [^26].
-
-This sketch follows a read through the BIOS CD filesystem [^26].
-
-```mermaid
-%%{init: {"htmlLabels": false}}%%
-flowchart TD
-  A["Game opens a file"] --> B["Find its first sector"]
-  B --> C["Read into the game buffer"]
-  C --> D["BIOS checks drive events"]
-  D --> E["Return the file bytes"]
-```
-
-For this BIOS file API, the read offset and requested byte count must line up on 2,048-byte boundaries. The firmware adds the file's current position in sectors to the starting sector, then starts a transfer into the game's [RAM](#glossary-ram) buffer. Internally the driver checks events for completion, data ready, and errors or a timeout. The game gets a byte count back from the read call. The loading screen itself is the game's job [^26].
-
----
-# How do memory cards handle bad sectors?
-A PlayStation save is written in 128-byte sectors. When the card reports a bad sector during a write, the BIOS driver can put the data into a spare sector and record the substitution on the card. It keeps a list of replacements for each card and checks that list before reading or writing a sector [^15].
-
-In this simplified example, the save still refers to the original sector. The driver redirects the access to the spare [^15].
-
-```mermaid
-%%{init: {"htmlLabels": false}}%%
-flowchart TD
-  A["Save asks for sector 80"] --> B["Check the card's remap list"]
-  B -->|No entry| C["Read sector 80"]
-  B -->|80 maps to 36| D["Read spare sector 36"]
-```
-
-There are 20 replacement slots. The driver writes the data to a spare first, then writes a record of the mapping with a checksum. If there is no spare it can use, the write can fail. A successful replacement keeps the bad sector out of the way without changing the save's name or where it appears in the memory card menu [^15].
-
----
-# How does the BIOS tell a game something happened?
-A CD read finishes. The display reaches vertical blank. A timer reaches its target. Each can raise a hardware interrupt, which gets the processor's attention. An event is the [kernel](#glossary-kernel)'s way of passing news about a condition on to software that asked for it [^16] [^26].
-
-## Ask for the news you want
-Software calls `OpenEvent` with a class and a specification. Think of the class as the source, such as the CD subsystem, and the specification as the kind of news, such as data ready or command complete. The BIOS creates an entry and gives the caller a handle. `EnableEvent` makes that entry eligible to receive notifications [^16] [^26].
-
-Vertical blank is a good example. When the display reaches the interval between refreshes, the BIOS handler checks the corresponding interrupt and delivers a vertical-blank event. The dispatcher looks for enabled entries with the matching class and specification. What happens next depends on how each entry was opened [^16].
-
-```mermaid
-%%{init: {"htmlLabels": false}}%%
-flowchart TD
-  A["Display reaches vertical blank"] --> B["BIOS handles the interrupt"]
-  B --> C["Match the event entry"]
-  C --> D["Call the registered function"]
-  C --> E["Mark the event ready"]
-  E --> F["TestEvent checks and clears it"]
-```
-
----
-## Call me now, or leave a flag
-For a callback event, the BIOS calls the registered function when it delivers the notification. For a polling event, it marks the entry ready. `TestEvent` checks that flag and clears it if it was set, so the same notification won't be reported on the next check. A ready entry holds one pending notification. If another matching event arrives before you check it, the flag still just says "ready" [^16].
-
-The CD driver in the [loading-screen walkthrough](#what-happens-behind-a-loading-screen) uses the flag route. It opens separate events for data ready, completion, and errors, then tests them while a read is in progress. That lets one read routine distinguish "the drive has reported progress" from "the drive hit a problem" [^26].
-
----
-# Hardware sidebar - the rear expansion port
-Flip an early [PlayStation](/ps1) around and look for the wide socket marked **Parallel I/O**. An accessory connected there could carry its own [ROM](#glossary-rom). On the SCPH-5501 boot path, the firmware checks for supported expansion code at two points. It can call an early entry before the normal CD boot routine, and it checks for a separate expansion entry after the built-in shell returns, before looking up the game's boot file [^6].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/playstation-rear-ports.webp"
-  alt="Rear panels of three PlayStation revisions, with wide Parallel I/O sockets on the middle and bottom consoles"
-  width="1400" height="1078" size="photo"
-  caption="From top to bottom, SCPH-9001, SCPH-5001, and SCPH-1001. The wide Parallel I/O socket is at the left on the two lower models. The top console still has the smaller Serial I/O socket. [Evan-Amos, CC0, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PlayStation-Model-Backs.jpg)." %}
-
----
-# Storage sidebar - what formatting a memory card writes
-Format a card and the BIOS gives it the layout the save manager expects. It writes an `MC` header, marks 15 directory entries free, and initializes an empty [bad-sector replacement list](#how-do-memory-cards-handle-bad-sectors). The firmware writes checksums for those management records. The card menu can then show 15 free blocks because the directory says they are available [^15] [^23].
-
-The diagram shows the management records that the format routine writes [^15].
-
-```mermaid
-%%{init: {"htmlLabels": false}}%%
-flowchart TD
-  A["Frame 0 - MC header"] --> B["Frames 1-15 - free entries"]
-  B --> C["Frames 16-35 - empty remap list"]
-```
-
-Formatting replaces the directory that tells the BIOS where the saves are. The routine writes those management frames and leaves the save data area alone. The menu shows an empty card because there are no allocated directory entries to follow [^15].
-
----
-# How does the PlayStation play audio CDs?
-Put a music CD in a [PlayStation](/ps1) and the [shell](#glossary-shell) can turn into a CD player. The shell keeps track of what you selected and tells the drive what to do. The drive handles audio playback, while the sound chip controls what comes out of the speakers [^4] [^21] [^22].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-cd-player.webp"
-  alt="Sony CD player screen with transport buttons, track numbers, playback modes, and elapsed time"
-  width="710" height="466" size="photo"
-  caption="The US SCPH-5501 CD player. The transport and timer sit beside the track grid. [Sony SCPH-5501 manual, p. 12](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=12)." %}
-
-## From the Play button to the speakers
-The player reads the disc's table of contents to find the track range and builds a play order. Choose a track and the shell sends a play command for that track to the CD controller. As the disc plays, position reports from the drive let the shell update the track number and clock on screen. Shuffle and programmed play change the shell's track list, and Pause sends a command back to the drive [^21].
-
-The drive's audio goes into the PlayStation sound chip. On shells with the reverb panel, choosing Hall or Church changes the sound chip's reverb preset. The disc keeps playing the same track while the sound chip changes how it sounds. On compatible v4.x consoles, Sound Scope can also copy samples from the sound chip's capture buffers and use them to drive the graphics while the music keeps playing [^17] [^22].
-
----
-# What happens when you open the lid mid-song?
-Start an audio CD, then press Open while it plays. The music cuts out, but the [shell](#glossary-shell) is still running. When the CD controller reports the lid open, the player clears pending drive commands, drops the old disc state, and resets the controls and track display [^21].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-disc-lid.webp"
-  alt="Sony instruction drawing showing the open PlayStation disc lid, disc spindle, and front Open button"
-  width="735" height="465" size="photo"
-  caption="The top-loading drive and Open button in Sony's illustration. After pressing Open, let the disc stop before lifting it off the spindle. [Sony SCPH-5501 manual, p. 8](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=8)." %}
-
-Close the lid and the shell can ask the drive to identify the disc again. An audio CD gets a fresh track list. An accepted game can take the shell down the [game boot route](#where-do-the-two-startup-logos-come-from). The old song position belongs to the disc that was playing before the lid opened [^4] [^13] [^21].
-
----
-# What does Copy All actually copy?
-Copy All works from the selected card's list of saves. On the SCPH-5501, the memory card manager looks for save files whose names are absent from the destination card. It counts their blocks and starts the batch only if they fit in the destination's 15-block capacity. If the other card already has a file with the same internal name, that save is skipped [^5] [^23].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/manual-copy-all.webp"
-  alt="PlayStation memory card screen with two card grids, save icons, and the Copy All command"
-  width="705" height="454" size="photo"
-  caption="The two cards appear side by side. The moving icons double as progress cues while the shell copies the saves. [Sony SCPH-5501 manual, p. 10](https://www.backoldgaming.com/data/medias/files/documents/Instruction_-_SCPH-5501.pdf#page=10)." %}
-
-Each selected save is copied as a file, including the title, icon, and game data. The shell creates a temporary file on the destination and transfers the data in 128-byte steps. Once a file is complete, the shell renames it to the save's original name. The frame loop keeps drawing the two grids while it advances the copy, which is how the BIOS can show icons moving across the screen while the card is busy [^4] [^5].
-
----
-# Where do Japanese save titles get their letters?
-A save title stores character codes in Shift-JIS. When you highlight a save, the card manager passes its title to a font renderer. The renderer works out where each character's bitmap lives in the BIOS [ROM](#glossary-rom), reads the pixels, and assembles a label texture to draw under the card grid [^5] [^24].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/rom-font-hiragana-a.webp"
-  alt="Enlarged one-bit bitmap of the hiragana character a from the PlayStation BIOS"
-  width="160" height="150" size="small"
-  caption="Hiragana a, Shift-JIS `82 A0`, drawn from the [SCPH-5501 font bytes](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/font/font_b.inc). The 16 by 15 pixel grid is enlarged ten times." %}
-
-The glyph above occupies 30 bytes, with two bytes per row for 15 rows. Software can also use the BIOS service `Krom2RawAdd` to find a glyph by its character code. The save brings the text and the firmware brings the shapes, so every game using the card manager gets the same lettering [^24].
-
----
-# What changed across PlayStation BIOS revisions?
-Take the game out of a [PlayStation](/ps1) and the firmware has the whole screen to itself. On an early Japanese console that means labelled buttons and a green cursor. On a late PS one, the menu has a different set of icons, and the CD player can turn music into animated graphics. The [shell](#glossary-shell) is where most of these differences show up [^1] [^3].
-
-{% include article-figure.html
-  src="/public/images/ps1/bios/sony-wordmark-revisions.webp"
-  alt="Original Sony startup wordmark tiles from SCPH-5501 BIOS v3.0 and SCPH-7000 BIOS v4.0"
-  width="268" height="146" size="small"
-  caption="The original wordmark tiles shown at the same scale. The SCPH-7000 uses the smaller tile. [BIOS artwork sources](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/shell/logo.c)." %}
-
-## Five stops through the system menu
-These examples compare specific models. The two v3.0 entries show how much could change between regions even at the same version number [^1] [^3] [^10].
-
-Model and BIOS | What you see or can do
----|---
-SCPH-1000, Japan, v1.0 | Japanese text on the menu buttons and a green cursor. The memory card manager and audio CD player are already there.
-SCPH-5501, US, v3.0 | English menu artwork. This is the console used in the boot walkthrough above.
-SCPH-5502, Europe, v3.0 | Icons take the place of text on the main menu buttons. The CD player has a panel for reverb effects.
-SCPH-7000, Japan, v4.0 | The first boot screen gets smaller grey artwork. The CD player gains a Sound Scope visualizer.
-SCPH-101, US PS one, v4.4 or v4.5 | The compact PS one has redesigned CD player and memory card icons. It keeps Sound Scope.
-
----
-## The CD player hides a visualizer
-Put an audio CD in a compatible v4.x console and press Select from the CD player. Sound Scope takes over the frame loop. The firmware copies samples from the sound chip's capture buffers for the graphics, and the controller lets you change the display while the music plays [^3] [^17].
-
-There's even a replay feature. Cross + R1 records your controller input and Cross + L1 plays it back. You can save the sequence with Cross + R2 and load it with Cross + L2. The memory card holds your button choreography, so bring the audio CD again when you want to replay the show [^17].
-
----
-## The model that plays movies
-The SCPH-5903 is a branch of the v2.2 family sold in Hong Kong and Taiwan. Its shell can recognise a Video CD and call a playback module that talks to the console's Video CD decoder. That means two consoles that both report v2.2 can offer different things when you close the lid on a movie disc [^1] [^3].
-
-[RyanUKAus](https://www.youtube.com/watch?v=y1vo3-uEBRM) shows the white SCPH-5903, demonstrates its Video CD software on original hardware, and compares it with an aftermarket adapter.
-
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y1vo3-uEBRM" title="RyanUKAus demonstrates the PlayStation SCPH-5903 Video CD console" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%;height:auto;aspect-ratio:16/9;"></iframe>
 
 ---
 # How do you know the reconstruction matches?

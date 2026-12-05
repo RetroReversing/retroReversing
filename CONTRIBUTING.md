@@ -503,7 +503,18 @@ Galleries default to two columns; set `columns="3"` for three. All galleries sta
 See `pages/consoles/saturn/SegaDTS.md` for examples and `public/css/article-figures.css` for shared styling.
 
 ### Storage breakdown figures
-Use `storage-breakdown.html` for the contents of a ROM, cartridge, or archive. Put the segments in a YAML list under `_data/`. Each row takes a `label` and a non-negative integer `bytes`. The include calculates the total and sizes the stacked bar from those counts. The legend lists every segment as text.
+Use `storage-breakdown.html` when measured byte ranges make up a ROM, cartridge, disc image, or archive. The include calculates the total and sizes the stacked bar from the byte counts. Its legend keeps each label and count available as text.
+
+Save an ordered YAML list under `_data/`, with a `label` and a non-negative integer `bytes` for each segment. Use one entry per part of the total you want to display. The [PS1 BIOS data](_data/ps1_bios_storage.yml) uses this format.
+
+```yaml
+- label: Boot and kernel region
+  bytes: 98304
+- label: Shell code and libraries
+  bytes: 175168
+```
+
+Pass the data file and a title to the include.
 
 ```liquid
 {% raw %}
@@ -514,7 +525,7 @@ Use `storage-breakdown.html` for the contents of a ROM, cartridge, or archive. P
 {% endraw %}
 ```
 
-The optional caption accepts Markdown.
+The optional caption accepts Markdown. Describe how the values were measured and identify any ranges excluded from the total.
 
 ---
 ## For sections about a specific game
