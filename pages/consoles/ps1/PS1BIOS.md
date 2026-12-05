@@ -176,6 +176,35 @@ The SCPH-5501's BIOS [ROM](#glossary-rom) holds **524,288 bytes**. That's 512 Ki
 The boot and kernel region takes the first 96 KiB. The shell follows it and mixes executable code with artwork, sound, and tables. Finally, the font region takes 112 KiB at the end of the chip. It occupies nearly twice the space of the 15 stored menu and logo textures, and the [save title renderer](#where-do-japanese-save-titles-get-their-letters) can read glyphs straight from it [^3] [^24] [^30].
 
 ---
+## How much was written in C?
+On the US SCPH-5501, about **93% of the mapped code bytes** belong to C-labelled ranges and **7%** to assembly-labelled ranges. Most of the menu, CD driver, memory card logic, and [kernel](#glossary-kernel) services fall on the C side. Assembly shows up at the places where the firmware deals most directly with the machine, from the first instructions at reset and exception entry to BIOS call stubs and some geometry routines [^30].
+
+{% include storage-breakdown.html
+  title="C and assembly in the SCPH-5501 ROM map"
+  segments=site.data.ps1_bios_code_storage
+  caption="Estimate by mapped byte range. Separately labelled data and the font are outside this count. Some code ranges contain tables or padding. The labels describe the reconstructed build and give an approximate view of Sony's source split." %}
+
+The two coloured segments add up to 258,048 bytes. That is the span of the ROM map's C and assembly ranges across the boot, kernel, and shell. Sony's original source split is unknown [^30].
+
+---
+## Count routines instead of bytes
+The same SCPH-5501 build has **1,294 counted functions**. These are the text symbols the reconstruction's progress tool counts in the linked objects. Splitting the shell at its library objects shows how much work sits behind the menu itself [^1] [^31].
+
+Part of the BIOS | Functions | What the code does
+---|---:|---
+Boot and resident ROM code | 325 | Reset, the game loader, ROM routines, and device drivers.
+RAM kernel | 190 | Exceptions, events, file I/O, and controller services.
+Shell application | 358 | Startup screens, the memory card manager, and the CD player.
+Shell libraries and call stubs | 421 | Graphics, geometry, sound, disc access, and calls back into the BIOS.
+Total | 1,294 | The three code regions in the SCPH-5501 build.
+
+The 421 library and stub routines include 119 in geometry, 102 in graphics, 65 in CD access, and 52 BIOS call stubs. Sound and the other support libraries account for the rest [^3] [^31].
+
+---
+## What compiler did Sony use?
+Sony used the **MIPS 2.11 C compiler shipped with NEWS-OS 4.2.1R** on its NEWS workstations. The compiler produced MIPS instructions from the C, and the toolchain's assembler built the hand-written routines. The reconstruction uses the same compiler to check that its output matches the SCPH-5501 ROM byte for byte [^1] [^31].
+
+---
 # What games call after boot
 A game can still call firmware routines for jobs such as file access, memory card operations, event handling, and basic C library functions. The BIOS gives callers three fixed entry points in low [RAM](#glossary-ram), at `0xA0`, `0xB0`, and `0xC0`. A call stub puts a function number in the MIPS register `$t1` and jumps to the appropriate entry. The dispatcher uses that number to look up the target routine [^9].
 
@@ -410,7 +439,7 @@ The SCPH-5903 is a branch of the v2.2 family sold in Hong Kong and Taiwan. Its s
 
 ---
 # How do you know the reconstruction matches?
-The decompilation project reports byte-for-byte builds for 25 BIOS images, from the DTL-H2000 development board to the PS one's v4.5. It uses Sony's MIPS 2.11 toolchain from NEWS-OS and checks each complete output against its expected SHA-1 hash. This is a test of the binary produced by the build [^1].
+The decompilation project reports byte-for-byte builds for 25 BIOS images, from the DTL-H2000 development board to the PS one's v4.5. It checks each complete output against its expected SHA-1 hash. The published progress percentage measures functions rebuilt with matching C or assembly [^1].
 
 Matching the full image and matching every C function are separate milestones. Where a C reconstruction still produces different instructions, the build assembles the original instruction words from the project's assembly files. That lets the complete ROM match while those C drafts are still being refined [^1].
 
@@ -451,3 +480,4 @@ Matching the full image and matching every C function are separate milestones. W
 [^28]: [REDRIVER2 PlayStation disc build SYSTEM.CNF](https://github.com/OpenDriver2/REDRIVER2/blob/8583be65f7d4104084fb0b1a1dc157fc1e13bef4/PSXToolchain/CDSrc/SYSTEM.CNF).
 [^29]: [Sony Run-Time Library Overview, system designation file](https://psx.arthus.net/sdk/Psy-Q/DOCS/Devrefs/Libovr.pdf#page=23) and [BIOS configuration parser](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/rom/cnf.c).
 [^30]: [SCPH-5501 ROM segment map](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/scph5501.yaml) and [stored shell asset inventory](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/src/shell/assets/MANIFEST.txt). Chart totals use the stored bytes in the listed asset initializers and the ROM segment boundaries.
+[^31]: [Function-counting rules and build-symbol method](https://github.com/gage-marshall/psx-bios-decomp/blob/05bb779ee5cd7be287b477acfaa3171f0bf7c279/tools/progress.py). The counts come from the verified SCPH-5501 v0.9.2 build. Objects under `src/shell/lib*` were counted separately from the shell application.
