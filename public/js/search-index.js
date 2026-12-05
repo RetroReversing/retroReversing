@@ -13,6 +13,7 @@
   var callbacks = [];
   var fuse = null;
   var loaded = false;
+  var loading = false;
 
   function notify() {
     callbacks.forEach(function (cb) { cb(fuse); });
@@ -20,6 +21,7 @@
   }
 
   function load() {
+    loading = true;
     fetch('/search.json')
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -58,13 +60,8 @@
         cb(fuse);
       } else {
         callbacks.push(cb);
+        if (!loading) load();
       }
     }
   };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', load);
-  } else {
-    load();
-  }
 })();

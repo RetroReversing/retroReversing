@@ -712,20 +712,13 @@ Use comments using the [liquid syntax](https://shopify.github.io/liquid/tags/tem
 
 ---
 ## Image Lazy Loading
-To improve performance, this site uses a custom JavaScript-based lazy loading system for images.
-**Lazy loading** ensures that images are only loaded when they are about to enter the viewport, reducing initial page load time.
+Use native lazy loading for images below the fold. Include the image dimensions when known to reserve space before it loads.
 
-### How it works
-<div class="emoji">⚙️</div>
-Any `<img>` element with the class `lazy-load` and a `data-image-full` attribute will be lazy loaded.
-The `src` attribute is set dynamically by JavaScript when the image is about to come into view.
-
-You can use it like so:
 ```html
-<img class="lazy-load" data-image-full="/images/highres.jpg" alt="Description">
+<img src="/images/example.webp" loading="lazy" decoding="async" width="640" height="480" alt="Description">
 ```
-You may set a low-res or placeholder `src` if desired, or leave it blank.
-When the image scrolls into view, the script will set `src` to the value of `data-image-full`.
+
+Existing images that use `class="lazy-load"` and `data-image-full` still load through an intersection observer.
 
 ---
 ## Lightbox Gallery

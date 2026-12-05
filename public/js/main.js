@@ -206,9 +206,6 @@
 				}
 			});
 
-			if (typeof lazyLoad === 'function') {
-				lazyLoad();
-			}
 		}
 
 		$chips.on('click', function () {
@@ -394,35 +391,26 @@ function handle_tab_groups() {
       });
 }
 
-// isInView is used for lazy loading to check if we should load it or not
-function isInView(element) {
-    var scrollTop = $(window).scrollTop();
-    var windowHeight = $(window).height();
-    var elementTop = $(element).offset().top;
-    return (elementTop >= scrollTop && elementTop <= scrollTop + windowHeight);
+// Older articles still use data-image-full, sometimes with a preview src.
+function initializeLegacyLazyImages() {
+  function loadImage(image) {
+    image.src = image.getAttribute('data-image-full');
+    image.classList.remove('lazy-load');
   }
 
-function lazyLoad() {
-      var card_images = document.querySelectorAll('.lazy-load');
+  var observer = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      loadImage(entry.target);
+    });
+  }, { rootMargin: '200px 0px' });
 
-      // loop over each lazy loadable image
-      card_images.forEach(function(content_image) {
-        if (!isInView(content_image)) {
-          return;
-        }
-        var image_url = content_image.getAttribute('data-image-full');
-
-          // change the src of the content image to load the new high res photo
-          content_image.src = image_url;
-
-        try {
-           $(content_image).removeClass("lazy-load");
-        } catch (e) {
-          console.error("error removing lazy-load class:", e);
-        }
-      });
-
-    }
+  document.querySelectorAll('img.lazy-load[data-image-full]').forEach(function (image) {
+    if (observer) observer.observe(image);
+    else loadImage(image);
+  });
+}
 
 function initializeMermaidDiagrams() {
   if (typeof mermaid === "undefined") {
@@ -844,16 +832,11 @@ document.addEventListener("DOMContentLoaded", function() {
       handle_tab_groups();
     })(jQuery);
 
-    function onScroll() {
-      // This is called everytime the user scrolls so make sure not to do anything too heavy here
-      lazyLoad();
-    }
-
-
     (function($) {
       "use strict";
 
      $(document).ready(function() {
+      initializeLegacyLazyImages();
       setupCarousel();
       setupDataTables();
 
@@ -864,7 +847,7 @@ document.addEventListener("DOMContentLoaded", function() {
           return;
         }
         $img.wrap($("<a/>", {
-            href: $img.attr("src"),
+            href: $img.attr("data-image-full") || $img.attr("src"),
             "data-lightbox": '{"gallery": "page-images"}'
         }));
       });
@@ -875,9 +858,7 @@ document.addEventListener("DOMContentLoaded", function() {
       // scroll animations
       new WOW().init();
 
-       $(window).scroll(onScroll)
-
-       generateChangelogs($);
+      generateChangelogs($);
 
       // geopattern
       $(function() {
@@ -889,17 +870,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
       });
       // end geopattern
-
-    // Lazy Load Images
-    //     window.addEventListener('load', function() {
-      // setTimeout to simulate the delay from a real page load
-      setTimeout(lazyLoad, 1000);
-    //     });
-
-    window.addEventListener('click', function() {
-      // Whenever the user clicks on something like the table page buttons, make sure to load any new images
-      setTimeout(lazyLoad, 100);
-    });
 
     }); // end ready function
 

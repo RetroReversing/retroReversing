@@ -747,7 +747,7 @@ function handleFileInput(event) {
 }
 
 function bindEvents() {
-  if (els.trigger) {
+  if (isAppPage && els.trigger) {
     els.trigger.addEventListener("click", function (event) {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -884,8 +884,14 @@ async function init() {
   updateTriggerState();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
-} else {
-  init();
+var initialization;
+
+export async function openFileLab() {
+  initialization ||= init();
+  await initialization;
+  openModal();
+}
+
+if (document.body.classList.contains("rr-file-lab-page")) {
+  initialization = init();
 }

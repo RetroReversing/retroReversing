@@ -30,7 +30,7 @@ Parameters:
     {% assign placeholder_display_alt = include.post.title %}
   {% endif %}
   <div class="geopattern rr-placeholder-post-image" data-title="{{ include.post.title }}">
-    <img class="lazy-load rr-placeholder-post-image__logo" data-image-full="/public/images/RRPlaceholder.jpg" alt="{{ include.post.title }}" />
+    <img class="rr-placeholder-post-image__logo" loading="lazy" decoding="async" src="/public/images/RRPlaceholder.jpg" alt="{{ include.post.title }}" />
     {% if placeholder_category %}
     {% if placeholder_display_image and placeholder_display_image != '/public/images/RetroReversingLogoSmall.png' %}
       <img class="rr-placeholder-post-image__category-image" src="{{ placeholder_display_image }}" alt="{{ placeholder_display_alt }}" />
