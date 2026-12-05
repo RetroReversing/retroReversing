@@ -286,3 +286,23 @@
     width: 260px;
   }
 }
+
+.home-page .rr-post-archive {
+  padding-block: 24px;
+}
+
+.home-page .rr-post-archive h1 {
+  margin: 0;
+  color: var(--rr-color-feed-text);
+  font-size: 1.5rem;
+}
+
+.home-page .rr-post-archive-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-inline: 16px;
+  color: var(--rr-color-feed-text);
+}

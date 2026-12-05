@@ -1,6 +1,6 @@
 # Development-only overrides for faster local iteration.
 # The difference is it doesn't generate the redirects.
-# Use with: jekyll serve --config _config.yml,_config.dev.yml --livereload
+# Use with: bundle exec ruby -r ./_plugins/post_archive -S jekyll serve --config _config.yml,_config.dev.yml --livereload
 
 plugins:
   - jekyll-include-cache

@@ -11,12 +11,16 @@ Usage:
    * limit: Number of pages to show (default: 10)
    * description: Short helper text shown under the heading
    * hide_show_all: Whether to hide the default show all button
-   * pinned_permalink: Permalink to "pin" at the start of the list
+   * offset: Number of matching posts to skip (default: 0)
+   * heading_tag: Heading element (default: h2)
+   * show_all_url and show_all_label: Override the tag link and label
   Notes:
    * deliberate use of "updatedAt" so it only includes posts that have a date manually set rather than the default one.
 {%- endcomment -%}
 
 {%- assign limit = include.limit | default: 10 -%}
+{%- assign offset = include.offset | default: 0 -%}
+{%- assign heading_tag = include.heading_tag | default: "h2" -%}
 
 {%- if include.heading and include.heading != "" -%}
   {%- assign heading = include.heading -%}
@@ -26,7 +30,7 @@ Usage:
   {%- assign heading = "Interesting posts" -%}
 {%- endif -%}
 
-{%- assign filtered_pages = site.pages | where: "layout", "post" | where_exp: "page", "page.hidden != true" -%}
+{%- assign filtered_pages = site.pages | where: "layout", "post" | where_exp: "page", "page.hidden != true" | where_exp: "page", "page.permalink" -%}
 {%- if include.tag and include.tag != "" -%}
   {%- assign filtered_pages = filtered_pages | where_exp: "page", "page.tags contains include.tag" -%}
 {%- endif -%}
@@ -35,21 +39,21 @@ Usage:
 <div class="rr-post-playlist"{% if include.id and include.id != "" %} id="{{ include.id }}"{% endif %}>
   <div class="rr-post-playlist-header">
     <div class="rr-post-playlist-heading">
-      <h2>{{ heading }}</h2>
+      <{{ heading_tag }}>{{ heading }}</{{ heading_tag }}>
       {%- if include.description and include.description != "" -%}
         <p class="rr-post-playlist-description">{{ include.description }}</p>
       {%- endif -%}
     </div>
-    {%- if include.hide_show_all != true -%}
+    {%- if include.show_all_url -%}
+      <a class="rr-post-playlist-show-all" href="{{ include.show_all_url | relative_url }}">{{ include.show_all_label | default: "Show all" }} <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
+    {%- elsif include.hide_show_all != true -%}
       <a class="rr-post-playlist-show-all" href="{{ site.baseurl }}{{ include.tag }}">Show all <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
     {%- endif -%}
   </div>
   <div class="rr-post-playlist-container">
     <div class="rr-post-playlist-row {{ include.classes }}">
-      {%- for relevant_page in filtered_pages limit: limit -%}
-        {%- if relevant_page.permalink -%}
-          {% include post-discovery/post-card.html post=relevant_page classes="" %}
-        {%- endif -%}
+      {%- for relevant_page in filtered_pages limit: limit offset: offset -%}
+        {% include post-discovery/post-card.html post=relevant_page classes="" %}
       {%- endfor -%}
     </div>
   </div>

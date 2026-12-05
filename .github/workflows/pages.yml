@@ -42,7 +42,9 @@ jobs:
           JEKYLL_ENV: production
           PAGES_REPO_NWO: ${{ github.repository }}
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bundle exec jekyll build --trace
+        run: |
+          bundle exec ruby -r ./_plugins/post_archive -S jekyll build --trace
+          test -s _site/posts/index.html
       - name: Validate published File Lab assets
         run: node scripts/validate-file-lab-assets.mjs _site
       - uses: actions/upload-pages-artifact@v3

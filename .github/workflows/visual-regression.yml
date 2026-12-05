@@ -56,7 +56,7 @@ jobs:
           LANG: C.UTF-8
           LC_ALL: C.UTF-8
         run: |
-          bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 --port 4000 > jekyll.log 2>&1 &
+          bundle exec ruby -r ./_plugins/post_archive -S jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1 --port 4000 > jekyll.log 2>&1 &
           for attempt in {1..60}; do
             if curl --fail --silent --show-error http://127.0.0.1:4000/ > /dev/null; then
               exit 0

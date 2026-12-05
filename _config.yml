@@ -36,6 +36,7 @@ sass:
   sass_dir: _scss
 permalink: pretty
 incremental: true
+post_archive_page_size: 24
 
 exclude:
   - _site.backup

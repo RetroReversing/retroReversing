@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body class="fixed-header home-page has-site-sidebar">
+  {% include header.html %}
+
+  <section class="rr-home-section">
+    {% include_cached site-sidebar-left.html %}
+    <main class="rr-home-section-right rr-post-archive">
+      {% include homepage/post-playlist.html heading="Post archive" heading_tag="h1" limit=site.post_archive_page_size offset=page.archive_offset hide_show_all=true classes="rr-post-playlist-grid" %}
+
+      <nav class="rr-post-archive-pagination" aria-label="Post archive pages">
+        {% if page.archive_previous %}
+          <a class="rr-post-playlist-show-all" rel="prev" href="{{ page.archive_previous | relative_url }}">Newer posts</a>
+        {% endif %}
+        <span>Page {{ page.archive_page }} of {{ page.archive_pages }}</span>
+        {% if page.archive_next %}
+          <a class="rr-post-playlist-show-all" rel="next" href="{{ page.archive_next | relative_url }}">Older posts</a>
+        {% endif %}
+      </nav>
+    </main>
+  </section>
+
+  {% include_cached footer.html has_mermaid=false has_twitter=false %}
+</body>
+</html>
