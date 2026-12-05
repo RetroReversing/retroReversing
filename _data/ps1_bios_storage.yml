@@ -1,0 +1,12 @@
+- label: Boot and kernel region
+  bytes: 98304
+- label: Shell code and libraries
+  bytes: 175168
+- label: Menu and logo images
+  bytes: 59564
+- label: Startup sound bank
+  bytes: 47744
+- label: Font region
+  bytes: 114688
+- label: Other shell data and padding
+  bytes: 28820

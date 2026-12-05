@@ -180,7 +180,7 @@ category:
     image: /public/consoles/PC.webp
   "handhelds":
     title: Handhelds
-    image: /public/consoles/Handhelds.png
+    image: /public/consoles/Nintendo Game Boy.webp
   "hardware":
     title: Hardware
     image: /public/consoles/Hardware.webp
@@ -270,7 +270,7 @@ category:
     image: /public/consoles/Sony Playstation 3.webp
   "ps4":
     title: Sony Playstation 4
-    image: /public/consoles/Sony Playstation 4.png
+    image: /public/images/ps4/PS4_DUH-T1000AA_TEST_Text.png
   "psp":
     title: PSP
     image: /public/consoles/psp.svg

@@ -502,6 +502,20 @@ Capture multiple figure includes and pass them to a gallery:
 Galleries default to two columns; set `columns="3"` for three. All galleries stack on narrow screens. Optional `compact=true` keeps small catalogue images within 220px-high areas without stretching them. For standalone figures, `size="document"` limits width to 620px, `size="photo"` to 700px, and `size="small"` to 320px for low-resolution archive pictures; omit `size` inside galleries to fill the column.
 See `pages/consoles/saturn/SegaDTS.md` for examples and `public/css/article-figures.css` for shared styling.
 
+### Storage breakdown figures
+Use `storage-breakdown.html` for the contents of a ROM, cartridge, or archive. Put the segments in a YAML list under `_data/`. Each row takes a `label` and a non-negative integer `bytes`. The include calculates the total and sizes the stacked bar from those counts. The legend lists every segment as text.
+
+```liquid
+{% raw %}
+{% include storage-breakdown.html
+  title="SCPH-5501 BIOS ROM"
+  segments=site.data.ps1_bios_storage
+  caption="Stored sizes for the US v3.0 BIOS." %}
+{% endraw %}
+```
+
+The optional caption accepts Markdown.
+
 ---
 ## For sections about a specific game
 <figure>
