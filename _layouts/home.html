@@ -34,11 +34,7 @@
       {% include_cached homepage/post-playlist.html tag="3d" heading="3D Software" limit=4 %}
       {% endcomment %}
   
-      {% assign total_number_of_pages = site.pages | size %}
-      {% capture heading_with_total_number_of_pages %}
-        All Posts ({{ total_number_of_pages }})
-      {% endcapture %}
-      {% include_cached homepage/post-playlist.html id="all-posts" heading=heading_with_total_number_of_pages description="A full chronological browse of visible pages in the site archive." limit=total_number_of_pages hide_show_all=true classes="rr-post-playlist-grid" %}
+      {% include_cached homepage/post-playlist.html id="all-posts" heading="Latest posts" limit=site.post_archive_page_size show_all_url="/posts/" show_all_label="Browse post archive" classes="rr-post-playlist-grid" %}
    
     </div>
     

@@ -18,7 +18,7 @@ for plugin in r2 pyre kaitai-viewer; do
   npm ci --prefix "public/js/file-lab/plugins/$plugin" &&
   npm run build --prefix "public/js/file-lab/plugins/$plugin" || exit 1
 done
-bundle exec jekyll build
+bundle exec ruby -r ./_plugins/post_archive -S jekyll build
 node scripts/validate-file-lab-assets.mjs _site
 ```
 
@@ -147,12 +147,14 @@ bundle install
 ```
 
 ## Run Locally
+The preview command loads the post archive generator explicitly so it also runs with the GitHub Pages plugin defaults.
+
 To preview the site on your machine:
-* Run `jekyll serve --livereload` from the project root.
+* Run `bundle exec ruby -r ./_plugins/post_archive -S jekyll serve --livereload` from the project root.
 * Open [http://localhost:4000](http://localhost:4000) in your browser.
 
 For faster local iteration while writing content:
-* Run `jekyll serve --config _config.yml,_config.dev.yml --livereload`
+* Run `bundle exec ruby -r ./_plugins/post_archive -S jekyll serve --config _config.yml,_config.dev.yml --livereload`
 * This disables redirect generation locally, which reduces rebuild fan-out.
 
 For File Lab previews, run the [local plugin build steps](#pages-deployment) before starting Jekyll. Jekyll serves the generated plugin bundles from `dist/`.
@@ -168,7 +170,7 @@ npm install
 
 Start the local Jekyll server in another terminal:
 ```bash
-jekyll serve --config _config.yml,_config.dev.yml --livereload
+bundle exec ruby -r ./_plugins/post_archive -S jekyll serve --config _config.yml,_config.dev.yml --livereload
 ```
 
 Create or update the approved screenshot baselines:
