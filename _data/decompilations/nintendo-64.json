@@ -1,6 +1,65 @@
 {
   "schema_version": 1,
   "projects": {
+    "sesame-street-elmos-letter-adventure-thegh0stship": {
+      "name": "Sesame Street: Elmo's Letter Adventure",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64",
+      "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "ido-5.3",
+        "ido-7.1"
+      ],
+      "completion_status": "Completed",
+      "legacy_status": null,
+      "activity": {
+        "last_commit_at": "2026-11-21T19:33:23Z",
+        "last_commit_url": "https://github.com/TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64/commit/f61947f51c01eae0477c858982b6e6f74735b7ec",
+        "default_branch": "main",
+        "archived": false,
+        "github_stars": 2,
+        "status": "Active"
+      },
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "97777ca06f4e8aff8f1e95033cc8d3833be40f76"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "wwf-no-mercy-soulsdweeb212-source64": {
+      "name": "WWF No Mercy (soulsdweeb212)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/soulsdweeb212/wwf-no-mercy",
+      "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {
+        "last_commit_at": "2026-12-02T04:22:15Z",
+        "last_commit_url": "https://github.com/soulsdweeb212/wwf-no-mercy/commit/eb24574efc0984e99a71a2eda87dd28e9d79e0bf",
+        "default_branch": "main",
+        "archived": false,
+        "github_stars": 1,
+        "status": "Active"
+      },
+      "ai_used": true,
+      "supported_rom_sha1": [
+        "91cee3d096f4a76644d8b35b9aead6448909abd1"
+      ],
+      "project_builders": [
+        "splat",
+        "decompdecomp"
+      ]
+    },
     "rugrats-in-paris-retroreversing": {
       "name": "Rugrats in Paris: The Movie (RetroReversing)",
       "platforms": [
@@ -8,6 +67,11 @@
       ],
       "repository_url": "https://github.com/RetroReversing/rugrats-in-paris-n64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -174,6 +238,9 @@
       ],
       "repository_url": "https://github.com/orymizak/hwtr-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -507,6 +574,9 @@
       ],
       "repository_url": "https://github.com/soulsdweeb212/wcw-nwo-revenge",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -526,6 +596,12 @@
       ],
       "repository_url": "https://github.com/RetroReversing/asteroids-hyper-64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "sn-n64-281",
+        "gcc-2.7.2-kmc",
+        "sn-n64-272-0004",
+        "sn-n64-272-0006"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -561,6 +637,9 @@
       ],
       "repository_url": "https://github.com/LLONSIT/AeroGauge",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -654,6 +733,9 @@
       ],
       "repository_url": "https://github.com/mr-wiseguy/banjo-tooie",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -770,6 +852,9 @@
       ],
       "repository_url": "https://github.com/bomberhackers/tsa",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -794,6 +879,9 @@
       ],
       "repository_url": "https://github.com/bomberhackers/bmhero",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -952,6 +1040,9 @@
       ],
       "repository_url": "https://github.com/unnunu/darkrift",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -975,6 +1066,9 @@
       ],
       "repository_url": "https://github.com/DavidSM64/Diddy-Kong-Racing",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1159,6 +1253,9 @@
       ],
       "repository_url": "https://github.com/angheloalf/drmario64",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1205,6 +1302,9 @@
       ],
       "repository_url": "https://github.com/nblood/duke64-re",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1228,6 +1328,9 @@
       ],
       "repository_url": "https://github.com/gillou68310/dukenukemzerohour",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -1274,6 +1377,10 @@
       ],
       "repository_url": "https://github.com/inspectredc/fzerox",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1343,6 +1450,9 @@
       ],
       "repository_url": "https://github.com/Drahsid/gauntlet-legends",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Inactive",
       "activity": {
@@ -1366,6 +1476,9 @@
       ],
       "repository_url": "https://github.com/matbourgon/gex64decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1438,6 +1551,9 @@
       ],
       "repository_url": "https://github.com/n64decomp/007",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1463,6 +1579,9 @@
       ],
       "repository_url": "https://github.com/harvestwhisperer/hm64-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1533,6 +1652,9 @@
       ],
       "repository_url": "https://github.com/kirby64ret/kirby64",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1603,6 +1725,9 @@
       ],
       "repository_url": "https://github.com/n64decomp/mk64",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -1628,6 +1753,9 @@
       ],
       "repository_url": "https://github.com/mariopartyrd/marioparty",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1651,6 +1779,9 @@
       ],
       "repository_url": "https://github.com/mariopartyrd/marioparty2",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1674,6 +1805,9 @@
       ],
       "repository_url": "https://github.com/mariopartyrd/marioparty3",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1744,6 +1878,9 @@
       ],
       "repository_url": "https://github.com/klorfmorf/mnsg",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -1835,6 +1972,11 @@
       ],
       "repository_url": "https://github.com/pmret/papermario",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.8.1-pm",
+        "gcc-2.7.2",
+        "ido-5.3"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -1861,6 +2003,10 @@
       ],
       "repository_url": "https://github.com/n64decomp/perfect_dark",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3",
+        "ido-7.1"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -1934,6 +2080,10 @@
       ],
       "repository_url": "https://github.com/ethteck/pokemonsnap",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2004,6 +2154,9 @@
       ],
       "repository_url": "https://github.com/rainchus/quest64-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2048,6 +2201,10 @@
       ],
       "repository_url": "https://github.com/RocketRet/Rocket-Robot-On-Wheels",
       "project_type": "Decompilation",
+      "compilers": [
+        "sn-n64",
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Inactive",
       "activity": {
@@ -2071,6 +2228,9 @@
       ],
       "repository_url": "https://github.com/rainchus/shadowgate64",
       "project_type": "Decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": "Inactive",
       "activity": {
@@ -2117,6 +2277,9 @@
       ],
       "repository_url": "https://github.com/mkst/sssv",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2164,6 +2327,9 @@
       ],
       "repository_url": "https://github.com/sonicdcer/sf64",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2210,6 +2376,9 @@
       ],
       "repository_url": "https://github.com/n64decomp/sm64",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -2300,6 +2469,10 @@
       ],
       "repository_url": "https://github.com/vetritheretri/ssb-decomp-re",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2347,6 +2520,10 @@
       ],
       "repository_url": "https://github.com/zeldaret/oot",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -2386,6 +2563,10 @@
       ],
       "repository_url": "https://github.com/zeldaret/mm",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": "Completed",
       "legacy_status": null,
       "activity": {
@@ -2478,6 +2659,9 @@
       ],
       "repository_url": "https://github.com/LLONSIT/virtualpool64",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Inactive",
       "activity": {
@@ -2547,6 +2731,9 @@
       ],
       "repository_url": "https://github.com/decompals/yoshis-story",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -2633,6 +2820,9 @@
       ],
       "repository_url": "https://github.com/SlaveOfIDO/blastcorps",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -2659,6 +2849,9 @@
       ],
       "repository_url": "https://github.com/jaytheham/body-harvest-decompilation",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -2775,6 +2968,9 @@
       ],
       "repository_url": "https://github.com/DevOldSchool/conkers-bfd-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -3022,6 +3218,9 @@
       ],
       "repository_url": "https://github.com/southcitycapture/hybridheaven-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -3045,6 +3244,9 @@
       ],
       "repository_url": "https://github.com/marijnvdwerf/paperboy-n64",
       "project_type": "Decompilation",
+      "compilers": [
+        "sn-n64"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -3137,6 +3339,10 @@
       ],
       "repository_url": "https://github.com/djsaunde/1080-decomp",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -3202,6 +3408,9 @@
       ],
       "repository_url": "https://github.com/n64decomp/banjo-kazooie",
       "project_type": "Decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {
@@ -4519,6 +4728,11 @@
       ],
       "repository_url": "https://github.com/TheGh0stShip/Rugrats-Scavenger-Hunt",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "sn-n64-281",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": "Active",
       "activity": {
@@ -5381,6 +5595,9 @@
       ],
       "repository_url": "https://github.com/CalenCyr/superbowling64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5397,6 +5614,10 @@
       ],
       "repository_url": "https://github.com/RetroReversing/v-rally-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "gcc-4.4.0-n64"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5436,6 +5657,10 @@
       ],
       "repository_url": "https://github.com/TheGh0stShip/Madden-64",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5475,6 +5700,9 @@
       ],
       "repository_url": "https://github.com/TheGh0stShip/Wheel-of-Fortune-N64",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5512,6 +5740,14 @@
       ],
       "repository_url": "https://github.com/RetroReversing/micromachines64turbo-n64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "sn-n64-272-0001",
+        "sn-n64-272-0001-as0004",
+        "gcc-2.8.1-pm-sn-as",
+        "sn-n64-272-0004",
+        "sn-n64-272-0006"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5531,6 +5767,15 @@
       ],
       "repository_url": "https://github.com/RetroReversing/blues-brothers-2000-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "sn-n64-281",
+        "gcc-2.7.2-kmc",
+        "sn-n64-272-0001",
+        "sn-n64-272-0004",
+        "gcc-2.8.1-pm-sn-as",
+        "sn-n64-272-0001-as0004",
+        "sn-n64-272-0006"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5550,6 +5795,11 @@
       ],
       "repository_url": "https://github.com/RetroReversing/brunswickbowling-n64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "sn-n64-281",
+        "gcc-2.7.2-kmc",
+        "gcc-2.8.1-pm-sn-as"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5569,6 +5819,10 @@
       ],
       "repository_url": "https://github.com/RetroReversing/aero-fighters-assault-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "ido-7.1",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5607,6 +5861,14 @@
       ],
       "repository_url": "https://github.com/RetroReversing/shadowman-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "sn-n64-281",
+        "gcc-2.8.1-pm-sn-as",
+        "sn-n64-272-0004",
+        "gcc-2.7.2-kmc",
+        "gcc-2.8.1-pm",
+        "ido-7.1"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5626,6 +5888,10 @@
       ],
       "repository_url": "https://github.com/RetroReversing/twine-n64-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "ido-7.1"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5645,6 +5911,12 @@
       ],
       "repository_url": "https://github.com/RetroReversing/penny-racers-decomp",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "gcc-2.7.2-kmc",
+        "sn-n64-272-0001",
+        "gcc-2.8.1-pm-sn-as",
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5701,6 +5973,9 @@
       ],
       "repository_url": "https://github.com/Unstripped/decomp_dk64",
       "project_type": "Matching decompilation",
+      "compilers": [
+        "ido-5.3"
+      ],
       "completion_status": null,
       "legacy_status": null,
       "activity": {},
@@ -5734,9 +6009,9 @@
             }
           ],
           "notes_markdown": "AeroGauge: A published commit credits Claude as a co-author: [source](https://github.com/alondero/aerogauge-recomp/commit/20e7392f105d97a3adfaabb2fc9a502dfbc2ce00).",
-          "completion_percent": null,
+          "completion_percent": 4.51,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "AeroGauge: Recompiled",
@@ -5841,9 +6116,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 12,
+          "completion_percent": 26.47,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Banjo-Tooie Scurvy Dog Port",
@@ -6028,9 +6303,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 0.19,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6051,9 +6326,9 @@
             }
           ],
           "notes_markdown": "BMHeroRecomp: A contributor credited in the releases said in June 2026 that this port did not use AI: [contributor statement](https://www.resetera.com/threads/decompilation-projects-ot-free-next-gen-update-for-your-favorite-classics.682687/page-45).",
-          "completion_percent": null,
+          "completion_percent": 64.21,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "BMHeroRecomp",
@@ -6216,9 +6491,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 70,
+          "completion_percent": 89.59,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6239,9 +6514,9 @@
             }
           ],
           "notes_markdown": "Diddy Kong Racing: A merged contribution discloses Claude-assisted analysis: [source](https://github.com/DavidSM64/Diddy-Kong-Racing/pull/772).",
-          "completion_percent": 97,
+          "completion_percent": 95.64,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6398,9 +6673,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 98,
+          "completion_percent": 89.25,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Dr. Mario 64 Recomp Plus",
@@ -6432,9 +6707,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 57.31,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6526,9 +6801,9 @@
             }
           ],
           "notes_markdown": "G-Diffuser: The author says LLMs assisted with research and code: [source](https://github.com/Zorkats/G-Diffuser#readme).",
-          "completion_percent": 95,
+          "completion_percent": 93.1,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "G-Diffuser",
@@ -6607,9 +6882,9 @@
             }
           ],
           "notes_markdown": "Gex 64: Enter the Gecko: A published commit credits Claude as a co-author: [source](https://github.com/matbourgon/gex64decomp/commit/d2d3e468899d65500e3e6381572cbf9623540f09).",
-          "completion_percent": null,
+          "completion_percent": 33.18,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6676,9 +6951,9 @@
             }
           ],
           "notes_markdown": "The decompilation source attributes part of its collision analysis to DeepSeek: [source](https://github.com/n64decomp/007/blob/master/src/game/propobj.c#L3739).",
-          "completion_percent": 71,
+          "completion_percent": 99.19,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "GoldenEye PC Port",
@@ -6737,9 +7012,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 80,
+          "completion_percent": 98.83,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "HarvestMoon64Recomp",
@@ -6807,9 +7082,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 12,
+          "completion_percent": 8.04,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -6982,9 +7257,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 14.68,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7005,9 +7280,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 0.82,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7028,9 +7303,9 @@
             }
           ],
           "notes_markdown": "Mario Party 3: A published commit credits Claude as a co-author: [source](https://github.com/mariopartyrd/marioparty3/commit/f8a0d70fd5324f35e61a9f0652a41fb2394b4c02).",
-          "completion_percent": null,
+          "completion_percent": 12.16,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7097,9 +7372,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 31.33,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Goemon64Recomp",
@@ -7284,9 +7559,9 @@
             }
           ],
           "notes_markdown": "Pokemon Snap: A published commit credits Claude as a co-author: [source](https://github.com/ethteck/pokemonsnap/commit/63d245f179ff17d7f7463d7573cb710aba8db5df).",
-          "completion_percent": 96,
+          "completion_percent": 99.5,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7366,9 +7641,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 17.92,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Quest64-Recomp",
@@ -7400,9 +7675,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 20.89,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Rocket-R",
@@ -7438,9 +7713,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 0.04,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7526,9 +7801,9 @@
             }
           ],
           "notes_markdown": "The author of a merged symbol-naming contribution disclosed using LLMs to check findings and help with phrasing: [contributor statement](https://github.com/mkst/sssv/pull/131#issuecomment-4057246880).",
-          "completion_percent": 77,
+          "completion_percent": 99.99,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "SSSV_Recomp",
@@ -7560,9 +7835,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 99,
+          "completion_percent": 99.63,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [
             {
               "name": "Starship",
@@ -7728,9 +8003,9 @@
             }
           ],
           "notes_markdown": "Super Smash Bros.: A published commit credits Claude as a co-author: [source](https://github.com/vetritheretri/ssb-decomp-re/commit/452d32f53c1baa72cf4a178cff6aa266129017f2).",
-          "completion_percent": null,
+          "completion_percent": 99.53,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7889,9 +8164,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": null,
+          "completion_percent": 0.02,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -7971,9 +8246,9 @@
             }
           ],
           "notes_markdown": "",
-          "completion_percent": 13,
+          "completion_percent": 5.16,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8068,9 +8343,9 @@
             }
           ],
           "notes_markdown": "The maintainer credited Claude for documentation in an earlier [decompilation commit](https://github.com/SlaveOfIDO/blastcorps/commit/fcbd190380ae971b6d9e1214a600a27e1ebaac11). The maintainer says this was an experiment and its output was removed, and that the separate recompilation did not use generative AI: [clarification](https://www.reddit.com/r/decomps/comments/1xfwavy/comment/19rorlhggbujo/).",
-          "completion_percent": null,
+          "completion_percent": 68.95,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8091,9 +8366,9 @@
             }
           ],
           "notes_markdown": "AI-assisted development is flagged by the source catalogue. Body Harvest: A published commit credits GitHub Copilot as a co-author: [source](https://github.com/jaytheham/body-harvest-decompilation/commit/d7021fd385a03dcf65158846785be8c9115ed2a9).",
-          "completion_percent": null,
+          "completion_percent": 99.81,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8206,9 +8481,9 @@
             }
           ],
           "notes_markdown": "Conker's Bad Fur Day (DevOldSchool): A published commit credits Claude as a co-author: [source](https://github.com/DevOldSchool/conkers-bfd-decomp/commit/9dad677a7f3786da7d66870f0ebce9fc0824e176).",
-          "completion_percent": null,
+          "completion_percent": 60.67,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8390,9 +8665,9 @@
             }
           ],
           "notes_markdown": "Matching decompilation of the USA Nintendo 64 release. The project documents Claude and other model runs for matching functions: [project README](https://github.com/southcitycapture/hybridheaven-decomp#readme).",
-          "completion_percent": null,
+          "completion_percent": 93.77,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8413,9 +8688,9 @@
             }
           ],
           "notes_markdown": "Work-in-progress Nintendo 64 decompilation. Paperboy: A published commit credits Claude as a co-author: [source](https://github.com/marijnvdwerf/paperboy-n64/commit/44692a4dba75a0c7a1440cfd3219144d51ef91a8).",
-          "completion_percent": null,
+          "completion_percent": 17.28,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8486,9 +8761,9 @@
             }
           ],
           "notes_markdown": "The project describes its decompilation as mostly driven by Claude: [project README](https://github.com/djsaunde/1080-decomp#readme).",
-          "completion_percent": null,
+          "completion_percent": 99.8,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -8560,9 +8835,9 @@
             }
           ],
           "notes_markdown": "A decompilation of Banjo Kazooie. (MIRROR of https://gitlab.com/banjo.decomp/banjo-kazooie)",
-          "completion_percent": null,
+          "completion_percent": 99.97,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -9182,9 +9457,9 @@
             }
           ],
           "notes_markdown": "Decompilation of \"Hey You, Pikachu!\" (mainly for analyzing the voice library)",
-          "completion_percent": null,
+          "completion_percent": 1.31,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -9989,9 +10264,9 @@
             }
           ],
           "notes_markdown": "Matching decompilation for the Nintendo 64 USA Rev 0 release.",
-          "completion_percent": null,
+          "completion_percent": 100,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -10931,9 +11206,9 @@
             }
           ],
           "notes_markdown": "Work-in-progress matching decompilation of the Nintendo 64 USA release (NBWE). Reconstructs C with KMC GCC 2.7.2 and rebuilds against a user-supplied ROM; unmatched routines remain assembly. This is a source-reconstruction project, not a native PC port. A matching contribution credits Claude as a co-author: [commit](https://github.com/CalenCyr/superbowling64-decomp/commit/893b1c62c3c8c9b3a09441c6ac58c09ee95e8416).",
-          "completion_percent": null,
+          "completion_percent": 97.64,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -10954,9 +11229,9 @@
             }
           ],
           "notes_markdown": "Partial matching decompilation of the Nintendo 64 European revision 0 release (NVLP). Requires a user-supplied ROM and rebuilds using reconstructed C plus original assembly for remaining functions. A byte-identical cartridge build does not establish complete C decompilation. Compiler identity, function boundaries, names and types remain provisional. [The README documents AI-assisted source reconstruction](https://github.com/RetroReversing/v-rally-decomp#readme).",
-          "completion_percent": null,
+          "completion_percent": 96.23,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11000,9 +11275,9 @@
             }
           ],
           "notes_markdown": "Work-in-progress matching decompilation of the USA Rev 0 Nintendo 64 ROM (N8ME). Requires your own supported big-endian ROM, n64-decomp-kit and configured historical toolchains. Reconstructs the packed resident program and discovered executable overlays; function boundaries and newly identified overlays remain provisional. Compiled C, assembly-assisted C, assembly references, ROM mapping and asset inventory are measured separately. The unpacked analysis wrapper is not a playable game ROM, and this project is not a native PC port.",
-          "completion_percent": null,
+          "completion_percent": 100,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11023,9 +11298,9 @@
             }
           ],
           "notes_markdown": "Work-in-progress matching decompilation of the USA release using N64 Decomp Kit. Requires the user's own 4 MiB USA ROM; its SHA-1 is documented in the [README](https://github.com/TheGh0stShip/Wheel-of-Fortune-N64#readme). The [pinned-link verification](https://github.com/TheGh0stShip/Wheel-of-Fortune-N64/blob/main/docs/pinned-link.md) reports a byte-identical mixed cartridge built from verified C units plus remaining code/data extracted from the local ROM. Reported matching coverage uses an incomplete function catalogue; source-only rebuilding and original placement freedom remain unverified. No native PC port is documented.",
-          "completion_percent": null,
+          "completion_percent": 100,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11068,9 +11343,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/micromachines64turbo-n64-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/micromachines64turbo-n64-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/micromachines64turbo-n64-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 87.94,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11090,9 +11365,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/blues-brothers-2000-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/blues-brothers-2000-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/blues-brothers-2000-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 93.12,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11112,9 +11387,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/brunswickbowling-n64-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/brunswickbowling-n64-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/brunswickbowling-n64-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 28.64,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11134,9 +11409,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/aero-fighters-assault-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/aero-fighters-assault-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/aero-fighters-assault-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build. A separately listed earlier repository, aero-fighters-assaul-decomp, targets the same ROM; no documented migration is assumed.",
-          "completion_percent": null,
+          "completion_percent": 23.19,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11178,9 +11453,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/shadowman-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/shadowman-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/shadowman-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 41.48,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11200,9 +11475,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/twine-n64-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/twine-n64-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/twine-n64-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 95.95,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11222,9 +11497,9 @@
             }
           ],
           "notes_markdown": "Matching-decompilation project for the USA release, exported with decompdecomp. Requires the user's own ROM and the project's period compiler/assembler settings. The [build configuration](https://github.com/RetroReversing/penny-racers-decomp/blob/main/build.json) and [splat configuration](https://github.com/RetroReversing/penny-racers-decomp/blob/main/splat.yaml) record the supported whole-ROM SHA-1. The [README](https://github.com/RetroReversing/penny-racers-decomp#readme) documents build.py and saved progress; remaining assembly and extracted data contribute to matching builds. Source completion and a native PC port are not established by a byte-identical mixed build.",
-          "completion_percent": null,
+          "completion_percent": 95.99,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11288,9 +11563,9 @@
             }
           ],
           "notes_markdown": "AI-assisted matching decompilation targeting the USA NDOE ROM. The [README](https://github.com/Unstripped/decomp_dk64#readme) documents the complete supported ROM SHA-1, Docker, splat and Make build, and confirms use of Claude, Gemini and GPT agents. Its reported matched-code figure combines matching C and approved handwritten assembly; reported data includes ROM-extracted data and excludes assets, padding and BSS. A byte-identical rebuild therefore does not mean every byte is authored C. This is a separate repository from the existing GitLab DK64 decompilation.",
-          "completion_percent": null,
+          "completion_percent": 100,
           "completion_qualifier": "",
-          "completion_metric": "completion",
+          "completion_metric": "executable-byte-matching",
           "ports": [],
           "project_types": [
             {
@@ -11310,9 +11585,9 @@
           }
         ],
         "notes_markdown": "Matching source reconstruction of the North American Nintendo 64 release (NGVE). The project reports that game functions match the original ROM; library code remains assembly, and naming and readability work continues. Requires a user-supplied ROM. See the [project README](https://github.com/Eddie-Lack/gloveworld#readme).",
-        "completion_percent": null,
+        "completion_percent": 87.66,
         "completion_qualifier": "",
-        "completion_metric": "completion",
+        "completion_metric": "executable-byte-matching",
         "ports": [],
         "project_types": [
           {
@@ -11333,9 +11608,9 @@
           }
         ],
         "notes_markdown": "Matching source reconstruction using decompdecomp and a user-supplied ROM. The build combines decompiled C with remaining assembly and data; a native build is in progress. See the [project README](https://github.com/RetroReversing/asteroids-hyper-64-decomp#readme).",
-        "completion_percent": null,
+        "completion_percent": 92.04,
         "completion_qualifier": "",
-        "completion_metric": "completion",
+        "completion_metric": "executable-byte-matching",
         "ports": [],
         "project_types": [
           {
@@ -11540,9 +11815,9 @@
           }
         ],
         "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/orymizak/hwtr-decomp#readme) for requirements and limitations.",
-        "completion_percent": null,
+        "completion_percent": 98.86,
         "completion_qualifier": "",
-        "completion_metric": "completion",
+        "completion_metric": "executable-byte-matching",
         "ports": [],
         "project_types": [
           {
@@ -11977,9 +12252,9 @@
           }
         ],
         "notes_markdown": "Nintendo 64 source-reconstruction project; see its [build documentation](https://github.com/soulsdweeb212/wcw-nwo-revenge#readme) for requirements and limitations.",
-        "completion_percent": null,
+        "completion_percent": 61.27,
         "completion_qualifier": "",
-        "completion_metric": "completion",
+        "completion_metric": "executable-byte-matching",
         "ports": [],
         "project_types": [
           {
@@ -12000,9 +12275,9 @@
           }
         ],
         "notes_markdown": "Matching source reconstruction using decompdecomp and a user-supplied ROM. The repository describes remaining assembly and data, and a native build as in progress. See the [project README](https://github.com/RetroReversing/rugrats-in-paris-n64-decomp#readme).",
-        "completion_percent": null,
+        "completion_percent": 95.06,
         "completion_qualifier": "",
-        "completion_metric": "completion",
+        "completion_metric": "executable-byte-matching",
         "ports": [],
         "project_types": [
           {
@@ -12011,7 +12286,53 @@
           }
         ],
         "game": "Rugrats in Paris: The Movie"
-      }
+      },
+        {
+          "project": "sesame-street-elmos-letter-adventure-thegh0stship",
+          "name_markdown": "[Sesame Street: Elmo's Letter Adventure](https://github.com/TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Sesame%20Street%20-%20Elmo%27s%20Letter%20Adventure%20%28USA%29.png",
+              "alt": "Sesame Street: Elmo's Letter Adventure Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Rebuilds the retail ROM byte for byte from the user's own copy. The project reports 97.78% of executable bytes as ordinary matching C, with the rest original assembly or compiler and runtime source. See the [project README](https://github.com/TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64#readme).",
+          "completion_percent": 100,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/TheGh0stShip/Sesame-Street-Elmos-Letter-Adventure-N64"
+            }
+          ],
+          "game": "Sesame Street: Elmo's Letter Adventure"
+        },
+        {
+          "project": "wwf-no-mercy-soulsdweeb212-source64",
+          "name_markdown": "[WWF No Mercy (soulsdweeb212)](https://github.com/soulsdweeb212/wwf-no-mercy)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/WWF%20No%20Mercy%20%28USA%29.png",
+              "alt": "WWF No Mercy Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "The project reports 3426 of 3466 functions (99.5% of code by size) as matching C, with the other 40 original assembly. Started with decompdecomp and continued with Claude: see the [project README](https://github.com/soulsdweeb212/wwf-no-mercy#readme).",
+          "completion_percent": 99.5,
+          "completion_qualifier": "",
+          "completion_metric": "executable-byte-matching",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/soulsdweeb212/wwf-no-mercy"
+            }
+          ],
+          "game": "WWF No Mercy"
+        }
       ]
     }
   }
