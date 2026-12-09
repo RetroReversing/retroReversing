@@ -190,7 +190,9 @@ category: gameboy
 # category:
 # - gameboy
 # - leak
-image: /public/images/example.jpg
+placeholderimages:
+- /public/images/example/cover.webp
+- /public/images/example/screenshot.webp
 permalink: /example-page
 breadcrumbs:
   - name: Home
@@ -215,9 +217,9 @@ Field | Purpose
 `tags` | Search/discovery tags for the page, and the values other pages match against in their `recommend` lists, only use valid tags from `valid-tags.json`
 `title` | Full page title shown in the page header and metadata (do not use colons! as it messes with the yaml frontmatter)
 `category` | Main site grouping such as the games console name or others such as `leak`, `introduction`, `gameengines`, `maths`, or another section-specific category. This can be a single value (`category: leak`) or a list (`category: [leak, snes]`) when a page belongs to multiple categories.
-`image` | Optional preview image. Preserve an existing valid image; on new pages, leave it out when using the thumbnail generator. Setting it skips generation and makes cards use that file.
-`placeholderimages` | Local repo image paths, usually box art, blended into the generated social and discovery thumbnail when no valid curated preview exists. The generator only runs when `image` and `twitterimage` are omitted. It draws up to two paths, side by side.
-`twitterimage` | Absolute URL version of the preview image for social sharing. Preserve an existing valid URL; leave it blank on new pages when using the generator.
+`image` | Curated preview override for existing posts. Omit it on new posts to enable generation.
+`placeholderimages` | Two distinct, post-specific local WebP paths required for new posts. The generator places them side by side in the social and discovery thumbnail.
+`twitterimage` | Social preview override for existing posts. Omit it on new posts to enable generation.
 `permalink` | Final public path for the page (do not end with a trailing `/`; that is legacy format we are moving away from)
 `breadcrumbs` | Breadcrumb trail shown at the top of the page
 `recommend` | Related-topic tags used to build the recommended sidebar and card labels; these should usually be chosen from tags already used elsewhere on the site, only use valid tags from `valid-tags.json`
@@ -420,17 +422,13 @@ After the physical overview, introduce the development hardware and software use
 
 If box art, physical media, internal photos, or tool evidence cannot be found, say so briefly where relevant and continue with the available material. Do not add speculative images or claims merely to fill the sequence. For digital-only games, use an appropriate release image or screenshot in place of physical media.
 
-### Feed box art into the thumbnail generator
-For new game, leak, and source pages without a curated preview image, list local WebP covers in `placeholderimages`. The generator blends up to two of those images into the social and discovery thumbnail. Before changing an existing page, check its `image` and `twitterimage`: preserve each valid image instead of replacing it with a generated placeholder.
+---
+## Generate a thumbnail for every new post
+Add exactly two distinct, post-specific local WebP images to `placeholderimages`. Choose images that show different aspects of the subject, such as two platform covers or a hardware photo paired with a tool screenshot. Put the more representative image first. For game box art, prefer Libretro's `Named_Boxarts` covers converted to WebP.
 
-The usual steps are:
-* Check existing `image` and `twitterimage` URLs and keep them when they load correctly
-* On a new page without a valid curated preview, omit `image` and `twitterimage` so the generator can run
-* Store matching box art in the repo as WebP
-* Prefer Libretro `Named_Boxarts` covers, converted to WebP, over hotlinked MobyGames or Fandom URLs
-* List one or two local paths in `placeholderimages`, with the most relevant platform first
-* Keep in-article figures for the covers readers should see in the body
-* Run `node scripts/generate-placeholder-social-images.js` and commit `public/generated/placeholders/<permalink-slug>.jpg`
+Omit `image` and `twitterimage` from new posts so the generator runs. From the repository root, run `node scripts/generate-placeholder-social-images.js` and include `public/generated/placeholders/<permalink-slug>.jpg` with the post. Check the generated thumbnail at feed-card size for legible text and recognisable images.
+
+For existing posts, verify and preserve valid curated previews unless a replacement is requested.
 
 For a dual-platform source page the frontmatter looks like this:
 
@@ -440,7 +438,7 @@ placeholderimages:
 - /public/games/chicken-run/Chicken-Run-PlayStation-USA.webp
 ```
 
-Two listed images appear side by side on the card. A single image is centred. Category artwork from `_config.yml` fills unused slots only when fewer than two `placeholderimages` exist. If you set `image`, the generator is skipped and cards show that one file instead.
+The generator places the two images side by side.
 ---
 ## Make substantial articles visual
 For substantial history, development-tool, and archive articles, plan the illustrations alongside the prose rather than waiting for a separate request for images.

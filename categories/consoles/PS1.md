@@ -3,7 +3,9 @@ permalink: /ps1
 layout: post
 category: 'ps1'
 title: 'Sony PlayStation 1 (PSX)'
-twitterimage: https://www.retroreversing.com/public/consoles/Sony PlayStation.png
+placeholderimages:
+- /public/consoles/Sony Playstation.webp
+- /public/images/ps1/playstation-development-kit.webp
 recommend: ps1
 recommendTitle: All PS1 Posts
 excerpt: Awesome list of Sony PlayStation 1 Game Development and Reverse Engineering information
