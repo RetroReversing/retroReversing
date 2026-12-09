@@ -8,6 +8,10 @@ The top-level keys are platform slugs (for example, `nintendo-64`); each value p
 Project records are available at `catalogue["nintendo-64"]["projects"]`.
 The export includes every recorded project type, as the source catalogue does.
 
+## Compilers and progress
+A project may have a `compilers` array of compiler identifiers (for example `ido-7.1` or `gcc-2.7.2-kmc`), ordered by how many matched functions each one builds, most first. Leave it out when unknown.
+Progress from a decompdecomp build report is the share of executable code bytes that match, recorded with the `executable-byte-matching` metric. Original assembly counts as unmatched unless the project's own report counts it.
+
 ## update-decomp-activity.py
 The illustrated `/n64-decompilation-projects` page also renders directly from the Nintendo 64 JSON at build time using `decomp-project-articles.html`. Each game gets one H3 and cover per section, followed by its repositories with their recorded notes, progress and activity. Set the row's `game` to the canonical game title, shared by all projects for that game. Attached ports inherit their parent row's game. This explicit field keeps alternate titles together while keeping sequels and expansion kits separate. Recompilation labels take precedence over Native port labels; URL matching is case-insensitive and ignores trailing slashes. Standalone rows take precedence over attached port descriptions, which are also shown when available. Edit the JSON to update project details; no separate article generation command or browser JavaScript is needed. Missing artwork is omitted, and no completion percentage is inferred.
 
