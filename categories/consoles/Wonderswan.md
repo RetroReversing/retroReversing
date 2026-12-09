@@ -17,17 +17,13 @@ recommend:
 - wonderswan
 recommendTitle: All Wonderswan Posts
 editlink: ../categories/consoles/Wonderswan.md
-updatedAt_: '2023-07-21'
+updatedAt: '2026-12-05'
 tags:
   - wonderswan
 ---
 
 # Introduction
-Welcome to our page dedicated to Bandai Wonderswan reverse engineering! The Wonderswan is a classic video game console that was only ever released in Japan (on 4th March 1999). 
-
-If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. On this page, we've compiled a list of links to other pages that cover various topics related to Wonderswan reverse engineering. 
-
-Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. So grab your Wonderswan, and get ready to dive into the exciting world of reverse engineering!
+Bandai released the WonderSwan in Japan on 4 March 1999. Its NEC V30MZ CPU is compatible with the 80186 instruction family, so a disassembly looks familiar to an x86 reader, but cartridge banking and the handheld's shared video memory still need platform-specific treatment [^1]. This hub collects practical routes into that hardware, homebrew tools and games.
 
 ---
 # Homebrew development
@@ -39,17 +35,21 @@ Whether you're interested in understanding the hardware architecture of the cons
 # Hardware
 
 ## CPU
- The CPU used in the WonderSwan was the NEC V30MZ, which is a microprocessor based on the NEC V30 architecture. The NEC V30MZ CPU in the WonderSwan handheld console ran at a clock speed of approximately 3.072 MHz. The NEC V30 is an extended version of the Intel 8086 microprocessor, and it offered improved performance and compatibility.
+The WonderSwan uses a NEC V30MZ at about 3.072 MHz. Its 80186-compatible instructions make an 8086-family disassembler a starting point, though the [V30MZ hardware manual](https://www.ardent-tool.com/CPU/docs/NEC/V20-V30/v30mz.pdf) is better for checking CPU behavior and bus timing [^2].
+
+## Why can the same ROM address show different code?
+The V30MZ forms a 20-bit physical address from a segment and offset, giving it a 1 MB address space [^2]. The WonderSwan then adds cartridge banking on top. The [WSdev memory map](https://ws.nesdev.org/wiki/Memory_map) places two 64 KB switchable ROM windows at physical `$20000-$2FFFF` and `$30000-$3FFFF`; mapper ports `$C2` and `$C3` select their banks [^3]. If a call seems to lead to conflicting code, inspect the segment registers and recent mapper writes before labeling either target.
+
+The [Wonderful toolchain's WonderSwan guide](https://wonderful.asie.pl/doc/general/target-wonderswan/) explains the distinction between near pointers, limited to one 64 KB segment, and far pointers that carry a segment as well as an offset. Its small and medium memory models make those choices explicit in homebrew code [^1].
 
 ---
 # Games
-Their were 109 games released for the original Black and White Wonderswan and 91 for the newer Wonderswan Color console, both types play on the color and crystal versions. 
+The monochrome and Color libraries overlap, and the Color and SwanCrystal models can run monochrome cartridges. The list below is a personal starting point for games that can be enjoyed without much Japanese; it is not a technical compatibility table.
 
 ## Visual Novels
 
 ### Terrors series
-Unless you can read Japanese you will not get much out of the three Terrors games on the wonderswan, however **Tara A. Devlin** has uloaded and english read through of the complete games on youtube.
-They are excellent and well worth a watch:
+The three *Terrors* games lean heavily on Japanese text. Tara A. Devlin's English video readings make their stories easier to follow:
 * Terrors 01: [Ghost Inn](https://www.youtube.com/watch?v=vYsG_LdaIow)
 * Terrors 02: [Dear Friend](https://www.youtube.com/watch?v=7YwvOPcN2Jw)
 * Terrors 03: [The Tiny Haunted House](https://www.youtube.com/watch?v=XusAmjdHp_8)
@@ -102,3 +102,9 @@ This is a list of the games you can enjoy without being able to read any Japanes
 The magazine index collects developer interviews tagged for this system across all indexed magazines.
 
 {% include interview-table.html platform="WonderSwan" %}
+
+---
+# References
+[^1]: [Wonderful Toolchain, WonderSwan target guide](https://wonderful.asie.pl/doc/general/target-wonderswan/).
+[^2]: [NEC, *V30MZ 16-Bit Microprocessor Core Hardware Preliminary User's Manual*, chapter 3](https://www.ardent-tool.com/CPU/docs/NEC/V20-V30/v30mz.pdf).
+[^3]: WSdev Wiki, [WonderSwan memory map](https://ws.nesdev.org/wiki/Memory_map) and [mapper port reference](https://ws.nesdev.org/wiki/Mapper).
