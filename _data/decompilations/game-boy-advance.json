@@ -1,6 +1,25 @@
 {
   "schema_version": 1,
   "projects": {
+    "castlevania-aria-of-sorrow-loadsofbytes": {
+      "name": "Castlevania: Aria of Sorrow (LoadsOfBytes)",
+      "platforms": [
+        "Game Boy Advance"
+      ],
+      "repository_url": "https://github.com/LoadsOfBytes/cvaos-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": true,
+      "supported_rom_sha1": [
+        "abd71fe01ebb201bcc133074db1dd8c5253776c7"
+      ],
+      "project_builders": [
+        "agbcc",
+        "make"
+      ]
+    },
     "banjo-kazooie-grunty-s-revenge": {
       "name": "Banjo-Kazooie: Grunty's Revenge",
       "platforms": [
@@ -4474,7 +4493,30 @@
               "url": "https://github.com/turboboy215/jazz-gba-decomp"
             }
           ]
-        }
+        },
+      {
+        "project": "castlevania-aria-of-sorrow-loadsofbytes",
+        "name_markdown": "[Castlevania: Aria of Sorrow (LoadsOfBytes)](https://github.com/LoadsOfBytes/cvaos-decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Castlevania%20-%20Aria%20of%20Sorrow%20%28USA%29.png",
+            "alt": "Castlevania: Aria of Sorrow Game Boy Advance USA box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Independent AI-assisted fork of [testyourmine/cvaos](https://github.com/testyourmine/cvaos), targeting the USA release. The maintainer reports a matching ROM build; platform and library assembly, extracted assets and compiler workarounds remain. Names and comments are not verified by byte matching. See the [README](https://github.com/LoadsOfBytes/cvaos-decomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Matching decompilation",
+            "url": "https://github.com/LoadsOfBytes/cvaos-decomp"
+          }
+        ],
+        "game": "Castlevania: Aria of Sorrow"
+      }
       ]
     }
   }
