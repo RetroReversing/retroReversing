@@ -2738,7 +2738,7 @@
             "width": 100
           }
         ],
-        "notes_markdown": "Matching reconstruction of the USA Nintendo DS release (YSZE). The project has moved from its [archived repository](https://github.com/liolu/simpsons-game-decomp) into a shared Nintendo DS repository; game assets are not included. See the [current project README](https://github.com/liolu/All-nds-decomp-games/tree/main/games/S/simpsons-game/README.md).",
+        "notes_markdown": "Matching reconstruction of the USA Nintendo DS release (YSZE). The project has moved from its [archived repository](https://github.com/liolu/simpsons-game-decomp) into a shared Nintendo DS repository; game assets are not included. See the [current project README](https://github.com/liolu/All-nds-decomp-games/blob/main/games/S/simpsons-game/README.md).",
         "completion_percent": null,
         "completion_qualifier": "",
         "completion_metric": "completion",
