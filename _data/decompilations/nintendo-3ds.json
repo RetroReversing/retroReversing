@@ -1,6 +1,22 @@
 {
   "schema_version": 1,
   "projects": {
+    "dragon-ball-fusions-sloppytheclown": {
+      "name": "Dragon Ball Fusions",
+      "platforms": [
+        "Nintendo 3DS"
+      ],
+      "repository_url": "https://github.com/SloppyTheClown/DBFusions-Decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": true,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "ninja"
+      ]
+    },
     "paper-mario-sticker-star": {
       "name": "Paper Mario: Sticker Star",
       "platforms": [
@@ -483,7 +499,30 @@
               "url": "https://github.com/mhvuze/mh4u-decomp"
             }
           ]
-        }
+        },
+      {
+        "project": "dragon-ball-fusions-sloppytheclown",
+        "name_markdown": "[Dragon Ball Fusions](https://github.com/SloppyTheClown/DBFusions-Decomp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_3DS/master/Named_Boxarts/Dragon%20Ball%20Fusions%20%28USA%29.png",
+            "alt": "Dragon Ball Fusions Nintendo 3DS USA box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "AI-assisted matching reconstruction targeting the USA release with update v2.2.0. Requires an extracted executable from the user-supplied game and update, Windows and original ARM compilers. Unreconstructed content is taken from the input; the project does not yet provide a relocatable build. See the [project README](https://github.com/SloppyTheClown/DBFusions-Decomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Matching decompilation",
+            "url": "https://github.com/SloppyTheClown/DBFusions-Decomp"
+          }
+        ],
+        "game": "Dragon Ball Fusions"
+      }
       ]
     }
   }
