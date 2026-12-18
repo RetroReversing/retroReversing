@@ -22,7 +22,7 @@ recommend:
  - introduction
 recommendTitle: All NES Posts
 editlink: ../categories/consoles/Nes.md
-updatedAt: '2026-11-11'
+updatedAt: '2026-12-18'
 tags:
   - nes
   - introduction
@@ -109,17 +109,10 @@ The [NESdev controller-reading reference](https://www.nesdev.org/wiki/Controller
 
 ---
 # Game Software Development for the NES and Famicom
-There was an official software development kit provided by **Nintendo/Intelligent Systems** for the NES/Famicom but Nintendo didn't distribute it to third party developers. 
-Instead developers were required to either get an off-the-shelf 6502 assembler or write their own. Paired with a booklet covering how the NES handled graphics, input and sound, this was all that game developers got in terms of software for game development on the NES.
-
-Nowadays there are many open source assemblers, IDE's and even high level language compilers that can be used to create NES homebrew games.
+Nintendo and Intelligent Systems built Famicom development software, but third-party studios often had to assemble their own toolchains around a 6502 assembler and hardware documentation. The surviving accounts below show how different those workflows could be. Homebrew developers now have open-source assemblers, IDEs and higher-level compilers as well.
 
 ## How long did it take to develop games for the NES back in the day?
-On average, NES game development could take anywhere from several months to a couple of years. Some simpler or shorter games might be developed more quickly, while larger, more complex titles could take longer.
-
-Most game development teams only hand a handful of people working full time on the game, mostly programmers. Artists and Sound Engineers were often working on multiple projects at the same time. Music was usually created and added to the game near the end of the development process when the game was getting ready to be shipped.
-
-Some examples of the length of time it took to develop Nintendo Entertainment System games are:
+Schedules varied with the game and the team. These accounts give more useful points of comparison than a single average:
 * **SOLAR JETMAN: HUNT FOR THE GOLDEN WARSHIP** - Took 1 year with 4 developers (but only 2 developers for 60% of development time) [^4].
 * **The Portopia Serial Murder Case** and other ports by **Chunsoft** took about 4 months with a team of about 5-6 people [^5].
 * **Guevara/Guerrilla War** by SNK was ported from the arcade original in just two months by the main programmer Yukio Kaneda. This was an agreement in which he would accept the short deadline in return for being allowed to add a hidden minigame based on the orignal SNK game **Sasuke vs. Commander** [^9]
@@ -300,6 +293,9 @@ It covers the following topics related to NES Graphics:
 * **Attribute Table** - A look up table of which Palette to use for that Block (set of 4x4 tiles)
 * **Sprites** - Graphics made up of tiles but are rendered above the background tiles
 
+### How does a game update its sprites each frame?
+Games commonly keep a 256-byte copy of sprite object attribute memory (OAM) in CPU RAM. Writing the source page number to `$4014` transfers all 256 bytes to the PPU; a common source is `$0200–$02FF`, so the game writes `$02`. This OAM DMA pauses the CPU for 513 or 514 cycles, depending on alignment [^15]. In a disassembly, a write to `$4014` after preparing a page of sprite positions and tile numbers is a strong clue that you have found the frame's sprite update. The [NESdev DMA reference](https://www.nesdev.org/wiki/DMA) covers the timing and its interaction with DMC audio sampling [^15].
+
 ### NES Graphics Explained - The PPU
 [NesHacker](https://www.youtube.com/watch?v=7Co_8dC2zb8) provides a technical deep dive into the Nintendo Entertainment System's graphics architecture, focusing on the Picture Processing Unit (PPU). The video explains the four critical memory sections used to render 8-bit graphics: Pattern Tables for raw tile data, Name Tables for background layouts, Palettes for color management, and Object Attribute Memory (OAM) for handling foreground sprites.
 
@@ -313,7 +309,7 @@ It covers the following topics related to NES Graphics:
 
 ---
 # Reverse Engineering Famicom and NES games
-If you're interested in exploring the inner workings of classic video games, reverse engineering is a process that can help you uncover the secrets of how these games were designed and programmed.
+Mapper identification, controller polling and sprite DMA give an initial map of what a game is doing. The following projects show how reversers build on those clues.
 
 ---
 ## Super Mario Bros. 3 memory visualisation
@@ -323,7 +319,7 @@ If you're interested in exploring the inner workings of classic video games, rev
 
 
 ## The Basics of NES Reversing
-In this section, we'll provide an overview of the basic techniques used to reverse engineer NES games, including disassembly, debugging, and memory analysis
+Start with a known cartridge board, then use disassembly, debugger traces and memory inspection to connect code to what appears on screen.
 
 ### What games have already been reverse engineered or are under active development?
 If you are interested to see existing reversing projects for the NES check out our other post specifically on this topic:
@@ -448,3 +444,4 @@ The magazine index collects developer interviews tagged for this system across a
 
 [^13]: [NESDoc, section 5.1, Control Pad](https://www.nesdev.org/NESDoc.pdf).
 [^14]: [NESdev, Controller reading and DPCM conflict](https://www.nesdev.org/wiki/Controller_Reading).
+[^15]: [NESdev, DMA](https://www.nesdev.org/wiki/DMA), OAM DMA section.
