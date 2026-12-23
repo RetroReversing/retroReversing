@@ -1,6 +1,20 @@
 {
   "schema_version": 1,
   "projects": {
+    "ridge-racer-psp-jeff-strutb": {
+      "name": "Ridge Racer (PSP)",
+      "platforms": [
+        "PlayStation Portable"
+      ],
+      "repository_url": "https://github.com/jeff-strutb/ridgeracerpsp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": []
+    },
     "monster-hunter-portable-2nd-g": {
       "name": "Monster Hunter Portable 2nd G",
       "platforms": [
@@ -534,7 +548,34 @@
               "url": "https://github.com/thiago-cipitelli/tagforce-decomp"
             }
           ]
-        }
+        },
+      {
+        "project": "ridge-racer-psp-jeff-strutb",
+        "name_markdown": "[Ridge Racer (PSP)](https://github.com/jeff-strutb/ridgeracerpsp)",
+        "images": [
+          {
+            "url": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_Portable/master/Named_Boxarts/Ridge%20Racer%20%28Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png",
+            "alt": "Ridge Racer PlayStation Portable Europe box art",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching reconstruction of the USA PSP executable. The same repository documents a native port for macOS, Windows, Linux, iPhone, iPad and Android that uses files from the user-supplied game. The author describes executable matching and port coverage in the [README](https://github.com/jeff-strutb/ridgeracerpsp#readme) and [port documentation](https://github.com/jeff-strutb/ridgeracerpsp/blob/main/native/PORT.md).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Matching decompilation",
+            "url": "https://github.com/jeff-strutb/ridgeracerpsp"
+          },
+          {
+            "name": "Native port",
+            "url": "https://github.com/jeff-strutb/ridgeracerpsp"
+          }
+        ],
+        "game": "Ridge Racer"
+      }
       ]
     }
   }
