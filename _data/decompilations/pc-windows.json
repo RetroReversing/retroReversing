@@ -1,6 +1,20 @@
 {
   "schema_version": 1,
   "projects": {
+    "scarface-the-world-is-yours-pc-scarface-decomp": {
+      "name": "Scarface: The World Is Yours",
+      "platforms": [
+        "PC (Windows)"
+      ],
+      "repository_url": "https://github.com/scarface-decomp/scarface_decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": []
+    },
     "army-men-1998-rainthefrog": {
       "name": "Army Men (1998)",
       "platforms": [
@@ -15259,6 +15273,29 @@
           }
         ],
         "game": "Army Men"
+      },
+      {
+        "project": "scarface-the-world-is-yours-pc-scarface-decomp",
+        "name_markdown": "[Scarface: The World Is Yours](https://github.com/scarface-decomp/scarface_decomp)",
+        "images": [
+          {
+            "url": "https://img.bobshop.co.za/image/upload/f_auto%2Cc_fit%2Cw_900%2Ch_900%2Cd_notfound.png/user_images/458/3545458/240724142810_01_Cover.jpg",
+            "alt": "Scarface: The World Is Yours Windows PC boxed edition",
+            "width": 100
+          }
+        ],
+        "notes_markdown": "Matching C++ reconstruction targeting the PC 1.00.2 executable. The project reports function-level matching; linking the recovered pieces as one program and code cleanup remain in progress. Xbox and PS2 matching work is archived. The separate Scarface Forever engine is in development. See the [project README](https://github.com/scarface-decomp/scarface_decomp#readme).",
+        "completion_percent": null,
+        "completion_qualifier": "",
+        "completion_metric": "completion",
+        "ports": [],
+        "project_types": [
+          {
+            "name": "Matching decompilation",
+            "url": "https://github.com/scarface-decomp/scarface_decomp"
+          }
+        ],
+        "game": "Scarface: The World Is Yours"
       }
       ]
     }
