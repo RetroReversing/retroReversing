@@ -17,7 +17,7 @@ recommend:
   - amiga
   - introduction
 _updatedAt: 2025-12-08
-updatedAt: '2026-11-05'
+updatedAt: '2026-12-07'
 redirect_from:
   - /Amiga/
 ---
@@ -30,7 +30,7 @@ An Amiga game can depend on more than its 68000 code. Agnus moves data through c
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ws3DJF7MbMU?si=NDn0Qt0VgjUMKEwb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Amiga Engineers Panel: Amiga 40th Anniversary at VCF 2025
-The **[BIOSJERBIL](https://www.youtube.com/watch?v=9CixT0idLwQ&t=3898s)** YouTube channel documents a gathering of original Amiga engineers, including Dale Luck, at the Amiga 40th anniversary celebration held during the Vintage Computer Festival 2025. 
+The **[BIOSJERBIL](https://www.youtube.com/watch?v=9CixT0idLwQ&t=3898s)** YouTube channel documents a gathering of original Amiga engineers, including Dale Luck, at the Amiga 40th anniversary celebration held during the Vintage Computer Festival 2025.
 
 The engineers on the panel, listed in the order they were introduced or spoke:
  * **Dale Luck** - Amiga Software Engineer
@@ -57,12 +57,12 @@ According to **MobyGames** There are 3,930 video games for the Amiga [^1] but th
 [MobyGames - Amiga games list](https://www.mobygames.com/platform/amiga/)
 
 ### All Commodore Amiga Games Compilation
-[All Games](https://www.youtube.com/watch?v=Ro9S27OJVgo) presents a massive seven-hour video compilation documenting the extensive library of the Commodore Amiga. This visual archive serves as a comprehensive reference for the platform's software history, showcasing the graphical and auditory evolution across thousands of titles. 
+[All Games](https://www.youtube.com/watch?v=Ro9S27OJVgo) collects seven hours of Amiga game footage. It lets you compare how different releases used the machine's graphics and sound across its lifetime.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Ro9S27OJVgo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### The 150 Essential AMIGA Games
-**itsaPIXELthing** has created a video compilation showcasing 150 essential titles for the Commodore Amiga. It covers a vast array of genres and gameplay styles, serving as a comprehensive visual reference for the platform's graphical capabilities and software history.
+[itsaPIXELthing](https://www.youtube.com/watch?v=xBZvKqOqZ1A) samples 150 Amiga games in a shorter tour of the machine's genres and visual styles.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/xBZvKqOqZ1A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## What does it mean to reverse engineer a game?
@@ -94,15 +94,15 @@ The 68000 and custom chips share access to memory. For a game, that relationship
 Before the Amiga 1000 was commercially released, Commodore provided special Amiga Development Systems (often in tower or rack-style enclosures) to game and software houses. These units typically used early revisions of the custom chips and were meant specifically for developers to start writing and testing Amiga software ahead of launch [^2].
 
 ### Developer Edition Amiga 1000
-Amiga Love showcases an ultra-rare "Developer Edition" Amiga 1000, one of less than 700 units sent to companies like Hewlett-Packard in 1985 before the computer's retail launch. 
-This specific unit features a glossy plastic case, a "Commodore" logo instead of the Amiga checkmark, and early custom chips (Daphne/Portia) on a motherboard layout that bridges the gap between the known "Velvet" prototype and the final retail version. 
+Amiga Love showcases an ultra-rare "Developer Edition" Amiga 1000, one of less than 700 units sent to companies like Hewlett-Packard in 1985 before the computer's retail launch.
+This specific unit features a glossy plastic case, a "Commodore" logo instead of the Amiga checkmark, and early custom chips (Daphne/Portia) on a motherboard layout that bridges the gap between the known "Velvet" prototype and the final retail version.
 
 The video details the physical and technical differences, such as the reversed power switch and lack of signatures inside the case, and demonstrates the machine booting up with a user-installed QuickStart ROM upgrade.
 <iframe width="560" height="315" src="https://www.youtube.com/embed/lfUVgHsPoNU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ---
 ## What hardware did Amiga game developers use?
-For most of the commercial life of the platform, a normal Amiga (commonly an A2000 or later A3000/A4000) plus the official Amiga Developer Kit (software, documentation, and example code) functioned as the primary dev kit. 
+For most of the commercial life of the platform, a normal Amiga (commonly an A2000 or later A3000/A4000) plus the official Amiga Developer Kit (software, documentation, and example code) functioned as the primary dev kit.
 
 Developers often added hardware like hard drives, memory expansions, and sometimes accelerator cards to create a more capable development machine.
 
@@ -135,7 +135,7 @@ The Big Book of Amiga Hardware has an excellent write up about Agnus, it covers 
 {% include link-to-other-site.html url="https://bigbookofamigahardware.com/bboah/product.aspx?id=1478" description="The Big Book of Amiga Hardware provides technical specifications, pin-out details, and revision history for the Commodore Agnus chip, highlighting its functions in video generation and memory management." image="https://bigbookofamigahardware.com/bboah/media/images/agnus8372a_s.jpg" title="Agnus - Commodore" %}
 
 ### Bit Blit Algorithm (Agnes)
-[Computerphile](https://www.youtube.com/watch?v=-6g1tD66QBA) has an explainer video about the Bit Blit (Bit Block Transfer) algorithm, famously implemented in the Amiga's Agnes chip. 
+[Computerphile](https://www.youtube.com/watch?v=-6g1tD66QBA) has an explainer video about the Bit Blit (Bit Block Transfer) algorithm, famously implemented in the Amiga's Agnes chip.
 It covers the history of the algorithm from Xerox PARC, the technical details of manipulating bitmaps in memory using boolean logic (AND, OR, NOT), and why hardware implementations provided significant performance gains over software by handling bit-shifting and memory masking efficiently.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/-6g1tD66QBA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -150,7 +150,7 @@ The Big Book of Amiga Hardware provides a detailed technical profile of the Deni
 
 ---
 ### Paula (MOS 8364) - The Amiga Sound Chip
-The Paula custom chip (MOS 8364) is a core component of the Amiga's Original Chip Set (OCS), known for handling multiple crucial peripheral functions. Its primary role is providing the Amiga's native audio, featuring 4-channel 8-bit sound in conjunction with Agnus DMA. 
+The Paula custom chip (MOS 8364) is a core component of the Amiga's Original Chip Set (OCS), known for handling multiple crucial peripheral functions. Its primary role is providing the Amiga's native audio, featuring 4-channel 8-bit sound in conjunction with Agnus DMA.
 
 Additionally, Paula functions as the floppy drive controller, manages the UART for the serial port, and provides the interface for mouse and joystick inputs. Different revisions (R4 and R7) were used across various Amiga models, including the A1000, A500+, A2000, A3000, A600, and A4000.
 
@@ -248,16 +248,22 @@ A standard double-density Amiga disk has 80 cylinders, two sides, and 11 sectors
 Electronic Arts' [IFF 85 specification](https://wiki.amigaos.net/wiki/EA_IFF_85_Standard_for_Interchange_Format_Files) defines a `FORM` container with a four-character type and length-delimited chunks [^6]. An image may be `FORM ILBM`; its `BMHD` chunk describes dimensions and encoding, `CMAP` supplies colours, and `BODY` holds interleaved bitplanes [^7]. The [ILBM format document](https://wiki.amigaos.net/wiki/ILBM_IFF_Interleaved_Bitmap) explains how to read those fields. These signatures are good places to start searching extracted files, but a game's packed or custom assets need their own analysis.
 
 ---
+### How is tracker music stored in a MOD file?
+A four-channel ProTracker module keeps its song order, pattern data and sampled instruments together. In the common 31-sample layout, the four bytes at offset 1080 are often `M.K.`; pattern data begins at byte 1084. Each pattern has 64 rows and four channels, with four bytes per channel entry, so one pattern occupies 1024 bytes. The [ProTracker module format guide](https://greg-kennedy.com/tracker/modformat.html) maps those fields, while [OpenMPT's MOD loader](https://github.com/OpenMPT/openmpt/blob/master/soundlib/Load_mod.cpp) shows how a real player handles format variants and damaged files [^8].
+
+Do not reject a candidate just because it lacks `M.K.`. Earlier 15-sample SoundTracker modules have no four-byte signature at that position; the apparent magic bytes may instead be pattern data. Checking both layouts matters when identifying music recovered from a game disk [^8].
+
+---
 ## Game Modding and ROM Hacking for Amiga games
 Modding begins with identifying what can actually be changed: a file in an AmigaDOS volume, an IFF asset, or data embedded in a custom disk layout. The format notes above help distinguish those cases before editing code, graphics, or sound.
 
 ### Amiga X-Copy: The Full Story!
-RobSmithDev has an excellent video about the history and reverse engineering of the iconic Amiga disk copier, X-Copy. It covers the technical evolution of the software, analyzes the "Cyclone" hardware dongles used to bypass copy protection by treating digital data as analog signals, and includes an interview with a former Cachet employee regarding the company's legacy and modern software preservation.
+[RobSmithDev](https://www.youtube.com/watch?v=MgBm8UzyxtQ) examines X-Copy and the Cyclone hardware used with it. The video follows his reverse engineering of the dongles and includes an interview with a former Cachet employee.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/MgBm8UzyxtQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Essential Guide: The History of Trackers
-[MusicTech](https://musictech.com/guides/essential-guide/history-of-trackers/) provides a comprehensive history of music trackers, starting with Karsten Obarski's *Ultimate Soundtracker* on the Amiga and evolving through the demoscene to PC tools like *FastTracker II* and *Impulse Tracker*. The article details the technical limitations that shaped the unique "tracker sound"-such as the vertical timeline and hexadecimal commands-and discusses their lasting legacy in modern production tools like *Renoise*.
+[MusicTech's tracker history](https://musictech.com/guides/essential-guide/history-of-trackers/) follows Karsten Obarski's *Ultimate Soundtracker* from the Amiga to later tools such as *FastTracker II* and *Impulse Tracker*. It gives the MOD layout above some context: the vertical pattern editor and hexadecimal effect commands came from a particular way of composing for the machine.
 
 {% include link-to-other-site.html url="https://musictech.com/guides/essential-guide/history-of-trackers/" description="MusicTech chronicles the rise of music trackers, from the Amiga's 4-channel MOD format to the sophisticated multi-channel tools of the DOS era and their influence on modern DAWs." image="https://upload.wikimedia.org/wikipedia/commons/7/7b/Protracker_2.3a_screenshot.png" title="Essential Guide: History of Trackers" %}
 
@@ -284,3 +290,4 @@ The magazine index collects developer interviews tagged for this system across a
 [^5]: [Greaseweazle, Getting Started](https://github.com/keirf/greaseweazle/wiki/Getting-Started).
 [^6]: [Electronic Arts, EA IFF 85 Standard](https://wiki.amigaos.net/wiki/EA_IFF_85_Standard_for_Interchange_Format_Files).
 [^7]: [Commodore-Amiga, ILBM IFF Interleaved Bitmap](https://wiki.amigaos.net/wiki/ILBM_IFF_Interleaved_Bitmap).
+[^8]: Greg Kennedy, [ProTracker Module Format](https://greg-kennedy.com/tracker/modformat.html); OpenMPT, [MOD/NST loader source](https://github.com/OpenMPT/openmpt/blob/master/soundlib/Load_mod.cpp).
