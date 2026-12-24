@@ -1,0 +1,661 @@
+{
+ "date": "2026-12-24",
+ "host": "macOS 27.0.1, Apple Silicon",
+ "binutils": "GNU assembler 2.44.0.20250616",
+ "flags": "-O2 -mthumb-interwork, except where the compiler name says otherwise",
+ "compared": ".text of each unlinked object, zero padded to four bytes",
+ "compilers": {
+  "agbcc, old_agbcc, agbcc_arm": "pret/agbcc, native Apple Silicon build",
+  "Cygnus 2.9-arm-000512": "cc1 rebuilt from the GNUPro source with modern-host fixes",
+  "GCC 2.96": "PascalPixel/alchemy-gcc 062e6b06b4, version 2.96 20000731 (experimental)"
+ },
+ "repeats": "Each output was produced twice with identical hashes, except Cygnus 2.9-arm-000512, which was measured once.",
+ "results": {
+  "branch_leaf": {
+   "agbcc": {
+    "bytes": 16,
+    "sha256": "16fb850dec2ef1650bcf385f1ca7d312e9e67ae4fc6ff0cc8c17d87a26e2c2ba"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 12,
+    "sha256": "3c75b9c47b48a80e2895b1f6500940973f1aace81883c404d3b4cce8eb379b8d"
+   },
+   "agbcc without interwork": {
+    "bytes": 16,
+    "sha256": "b487a89650d0e1389dcf73b45ea7493de123006215b1af74bf0e2be78fcc1082"
+   },
+   "old_agbcc": {
+    "bytes": 12,
+    "sha256": "3c75b9c47b48a80e2895b1f6500940973f1aace81883c404d3b4cce8eb379b8d"
+   },
+   "agbcc_arm": {
+    "bytes": 28,
+    "sha256": "c2a676b14b3f0bca45e878406fd2b9cd953e47c2d86b3f3f4fb73637c2ee6f7f"
+   },
+   "GCC 2.96": {
+    "bytes": 16,
+    "sha256": "e35b8303bc1ad8aeef5e46b0b523913096d16f242a7c768c2b0969095aca884e"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 16,
+    "sha256": "e35b8303bc1ad8aeef5e46b0b523913096d16f242a7c768c2b0969095aca884e"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 12,
+    "sha256": "3c75b9c47b48a80e2895b1f6500940973f1aace81883c404d3b4cce8eb379b8d"
+   }
+  },
+  "call_once": {
+   "agbcc": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   },
+   "agbcc without interwork": {
+    "bytes": 12,
+    "sha256": "a528403037b63a8191b7951538daecdae4e8f9689f44a7b730b36ccd6e1bd3ea"
+   },
+   "old_agbcc": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   },
+   "agbcc_arm": {
+    "bytes": 28,
+    "sha256": "6b9f573ad1930bdab2d9212376c74e76b13cd904db524524b39f39e21932fa20"
+   },
+   "GCC 2.96": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 12,
+    "sha256": "ce3ce1b5db38757627860e241394195daa3e360ab687be61fc9d15e1a6b72d7c"
+   }
+  },
+  "copy_struct": {
+   "agbcc": {
+    "bytes": 36,
+    "sha256": "a2dd2b16cde766cad2ae84c08489e874232fd1fadc3d136bf91ee717748c8d47"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 36,
+    "sha256": "a2dd2b16cde766cad2ae84c08489e874232fd1fadc3d136bf91ee717748c8d47"
+   },
+   "agbcc without interwork": {
+    "bytes": 32,
+    "sha256": "c12f79715eda3eb9aab94506b0f493cf9bfc76075a875b5884258b372bb8941e"
+   },
+   "old_agbcc": {
+    "bytes": 36,
+    "sha256": "a2dd2b16cde766cad2ae84c08489e874232fd1fadc3d136bf91ee717748c8d47"
+   },
+   "agbcc_arm": {
+    "bytes": 68,
+    "sha256": "96592416bd1dbf8b6d759160696fbe2754c775f9c353f6fe40fd7cf0616e9e6d"
+   },
+   "GCC 2.96": {
+    "bytes": 36,
+    "sha256": "ee3b52c5d16e3efc268655ec02dcfcaa2709018a71bfd6730e216c341930d4fe"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 36,
+    "sha256": "708df88772e5e327524ad4a556d082b1e502a736b3466c258192e82216637dbf"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 36,
+    "sha256": "a2dd2b16cde766cad2ae84c08489e874232fd1fadc3d136bf91ee717748c8d47"
+   }
+  },
+  "divide": {
+   "agbcc": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   },
+   "agbcc without interwork": {
+    "bytes": 8,
+    "sha256": "99db61481ef0851aa9d7c2d024a3b049113116a7aa47b57028555c42f9f888c9"
+   },
+   "old_agbcc": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   },
+   "agbcc_arm": {
+    "bytes": 24,
+    "sha256": "10e8763057033ca4c8eea031beae0d6eaf2ed8b6842c1511299fc53c63824f8f"
+   },
+   "GCC 2.96": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 12,
+    "sha256": "b3044f28d0750ca2cb7a2d816fbbe2dea06fae3dddde6f2090f53b44a4ed953a"
+   }
+  },
+  "four_live": {
+   "agbcc": {
+    "bytes": 32,
+    "sha256": "f36358322df51d6dbce7e02373fd6251bef00e490e5c0e58eaafb67dbcf924ce"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 32,
+    "sha256": "f36358322df51d6dbce7e02373fd6251bef00e490e5c0e58eaafb67dbcf924ce"
+   },
+   "agbcc without interwork": {
+    "bytes": 28,
+    "sha256": "c8a96fa85834b28cb9d64fa51f51140ddb71e8ae9b8b2e388b6f2d8c146d2c7d"
+   },
+   "old_agbcc": {
+    "bytes": 32,
+    "sha256": "f36358322df51d6dbce7e02373fd6251bef00e490e5c0e58eaafb67dbcf924ce"
+   },
+   "agbcc_arm": {
+    "bytes": 52,
+    "sha256": "660bd48b54095bafe99343512b21bb0d21008b5a06b094b5737e5b20d63fb8fb"
+   },
+   "GCC 2.96": {
+    "bytes": 32,
+    "sha256": "f36358322df51d6dbce7e02373fd6251bef00e490e5c0e58eaafb67dbcf924ce"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 40,
+    "sha256": "1db1f2c3ee248020fe0c9108fc1ed51e6753f490aa4ad7aa87ad674abef12933"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 32,
+    "sha256": "f36358322df51d6dbce7e02373fd6251bef00e490e5c0e58eaafb67dbcf924ce"
+   }
+  },
+  "half_index": {
+   "agbcc": {
+    "bytes": 44,
+    "sha256": "5193b421c817673a0cc9ece830b25268fb5a5ba629169576e832c601cf358f21"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 44,
+    "sha256": "5193b421c817673a0cc9ece830b25268fb5a5ba629169576e832c601cf358f21"
+   },
+   "agbcc without interwork": {
+    "bytes": 40,
+    "sha256": "70f1fc7ab2ff0d2306c2afbde661693b49e9e3c40824d7c8e9bc2a33393305fb"
+   },
+   "old_agbcc": {
+    "bytes": 44,
+    "sha256": "cc57bfb17877764353612434b62ca361d6bd724580cc0b79a9f2c063bf949b47"
+   },
+   "agbcc_arm": {
+    "bytes": 76,
+    "sha256": "a9c137183f7c9b9072c15a1d218a70b20a1d7e4e72a3bee7016e037f0a97f1b7"
+   },
+   "GCC 2.96": {
+    "bytes": 44,
+    "sha256": "ead425cff18698e66bacd044d7d0cc19dabc9c23c34a3b2c34764c32ffa66333"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 40,
+    "sha256": "93f9647eb9a963469effc3015d752e28eb8d4ce4791502edf68e2ddec0d29860"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 44,
+    "sha256": "5193b421c817673a0cc9ece830b25268fb5a5ba629169576e832c601cf358f21"
+   }
+  },
+  "leaf_add": {
+   "agbcc": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "agbcc without interwork": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "old_agbcc": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "agbcc_arm": {
+    "bytes": 24,
+    "sha256": "0946b498aa41ec37a52963cc8a76cb7d494ececf75fc0cc08d8ea5ec69b10ab8"
+   },
+   "GCC 2.96": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 4,
+    "sha256": "472ad23997392e0017ad906c17c4eaf430acf212956f90c3cc0f9438631ab35e"
+   }
+  },
+  "long_mul": {
+   "agbcc": {
+    "bytes": 36,
+    "sha256": "607ae77dcb0fe42e8fa9eeb0e702574d7f701ec8eec717948003ddf2a1584483"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 36,
+    "sha256": "607ae77dcb0fe42e8fa9eeb0e702574d7f701ec8eec717948003ddf2a1584483"
+   },
+   "agbcc without interwork": {
+    "bytes": 32,
+    "sha256": "12f4e88806d80ae7d048a4c612252afaab78398f1061992904bd7d0c4becfd13"
+   },
+   "old_agbcc": {
+    "bytes": 36,
+    "sha256": "607ae77dcb0fe42e8fa9eeb0e702574d7f701ec8eec717948003ddf2a1584483"
+   },
+   "agbcc_arm": {
+    "bytes": 36,
+    "sha256": "e8664f65f3b88947d496510614c6ae9835121cbcab967f2e218bbaa57f9b4926"
+   },
+   "GCC 2.96": {
+    "bytes": 36,
+    "sha256": "caab4799906a9c6568a32642d0a16a7327eea6c1519cddf2f7f3e49a66e9ecf7"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 36,
+    "sha256": "84238430881656c299791f96eb796473fb5e176e95b2bd80a9297dd80548af33"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 36,
+    "sha256": "607ae77dcb0fe42e8fa9eeb0e702574d7f701ec8eec717948003ddf2a1584483"
+   }
+  },
+  "loop_store": {
+   "agbcc": {
+    "bytes": 24,
+    "sha256": "5404a0ee5bb314811c47dab310b2846cdf994713a7dde48d4f550a58b7eef6ac"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 20,
+    "sha256": "bb763de2064573bdefe754f72971313d7532cebad492e134be0994f18ad77b6e"
+   },
+   "agbcc without interwork": {
+    "bytes": 20,
+    "sha256": "6530c6ed3e5f2a545d98e40e29679aec80ddec9e693c52c30c7a64447ca4ea82"
+   },
+   "old_agbcc": {
+    "bytes": 20,
+    "sha256": "bb763de2064573bdefe754f72971313d7532cebad492e134be0994f18ad77b6e"
+   },
+   "agbcc_arm": {
+    "bytes": 52,
+    "sha256": "44aed705a7dd5c2c1ca4101f48b60182ff759dc36ff21e16b28fc5ff64e08bc4"
+   },
+   "GCC 2.96": {
+    "bytes": 28,
+    "sha256": "f868a0a82c8c7a8c463d1af44b7ee8e4e544e39f1848a11670e591acfa236b62"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 28,
+    "sha256": "f868a0a82c8c7a8c463d1af44b7ee8e4e544e39f1848a11670e591acfa236b62"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 20,
+    "sha256": "bb763de2064573bdefe754f72971313d7532cebad492e134be0994f18ad77b6e"
+   }
+  },
+  "mul_const": {
+   "agbcc": {
+    "bytes": 8,
+    "sha256": "c2b5b2a0f20d5701b212d41fece152b95f69b8ffcdfed5fe6e6c1a154972b131"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 8,
+    "sha256": "c2b5b2a0f20d5701b212d41fece152b95f69b8ffcdfed5fe6e6c1a154972b131"
+   },
+   "agbcc without interwork": {
+    "bytes": 8,
+    "sha256": "c2b5b2a0f20d5701b212d41fece152b95f69b8ffcdfed5fe6e6c1a154972b131"
+   },
+   "old_agbcc": {
+    "bytes": 8,
+    "sha256": "c2b5b2a0f20d5701b212d41fece152b95f69b8ffcdfed5fe6e6c1a154972b131"
+   },
+   "agbcc_arm": {
+    "bytes": 32,
+    "sha256": "f78ea1a6f1725e6f7bc86b0ad08e2331418520f95ad6f2c112ec06001991d520"
+   },
+   "GCC 2.96": {
+    "bytes": 8,
+    "sha256": "99c3d4795ef9a2105bba34cf3edca1286df0aa52482efefc3970d58553453e25"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 8,
+    "sha256": "99c3d4795ef9a2105bba34cf3edca1286df0aa52482efefc3970d58553453e25"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 8,
+    "sha256": "c2b5b2a0f20d5701b212d41fece152b95f69b8ffcdfed5fe6e6c1a154972b131"
+   }
+  },
+  "narrow_add": {
+   "agbcc": {
+    "bytes": 16,
+    "sha256": "9df316ce39928569ac60839a635bacbc4acbfc94c55d3b73bb109c695ad0d0f1"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 16,
+    "sha256": "9df316ce39928569ac60839a635bacbc4acbfc94c55d3b73bb109c695ad0d0f1"
+   },
+   "agbcc without interwork": {
+    "bytes": 16,
+    "sha256": "9df316ce39928569ac60839a635bacbc4acbfc94c55d3b73bb109c695ad0d0f1"
+   },
+   "old_agbcc": {
+    "bytes": 16,
+    "sha256": "9df316ce39928569ac60839a635bacbc4acbfc94c55d3b73bb109c695ad0d0f1"
+   },
+   "agbcc_arm": {
+    "bytes": 40,
+    "sha256": "92c51b2b9e08dfda0a58b8812407812640c12404f0ecdd1b26412cb9a81da5f7"
+   },
+   "GCC 2.96": {
+    "bytes": 16,
+    "sha256": "4d6290f4892ff27c5aa2db59c865a235fc0f3f994c40a550ff03d9ea0dae0133"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 16,
+    "sha256": "4d6290f4892ff27c5aa2db59c865a235fc0f3f994c40a550ff03d9ea0dae0133"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 16,
+    "sha256": "9df316ce39928569ac60839a635bacbc4acbfc94c55d3b73bb109c695ad0d0f1"
+   }
+  },
+  "no_return_value": {
+   "agbcc": {
+    "bytes": 16,
+    "sha256": "60fd54a1d2807b72f3f4b7eb71c2d2602931a15d541b6dc3af240fb45d46aa07"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 16,
+    "sha256": "60fd54a1d2807b72f3f4b7eb71c2d2602931a15d541b6dc3af240fb45d46aa07"
+   },
+   "agbcc without interwork": {
+    "bytes": 16,
+    "sha256": "941daac98cfdd6c199afe7db05fed1e051c6c2a3ba1fc1c9fc8678c4a70d4f7e"
+   },
+   "old_agbcc": {
+    "bytes": 16,
+    "sha256": "92bef9e989573ea1b2f7513104463bf05ecc2e8e21b94da0d384ca42da1c7559"
+   },
+   "agbcc_arm": {
+    "bytes": 40,
+    "sha256": "1464b95c44eb28c0a18ef58b54424977759462fddba125622d4608a75dfcf98c"
+   },
+   "GCC 2.96": {
+    "bytes": 16,
+    "sha256": "92bef9e989573ea1b2f7513104463bf05ecc2e8e21b94da0d384ca42da1c7559"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 16,
+    "sha256": "92bef9e989573ea1b2f7513104463bf05ecc2e8e21b94da0d384ca42da1c7559"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 16,
+    "sha256": "60fd54a1d2807b72f3f4b7eb71c2d2602931a15d541b6dc3af240fb45d46aa07"
+   }
+  },
+  "ptr_ret": {
+   "agbcc": {
+    "bytes": 40,
+    "sha256": "52ec438fa55d70ac295a6d82928821cbc76549a79e0dabf189f61b1c6049408f"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 36,
+    "sha256": "54508f5ff817c6f69be77dd3ed2b5b85151a68b239e4991665097785fcd73ca0"
+   },
+   "agbcc without interwork": {
+    "bytes": 40,
+    "sha256": "14aae38db6a165f5d451f6b78ac687637e24fa4fd4e73d85713a7f2712d6d162"
+   },
+   "old_agbcc": {
+    "bytes": 36,
+    "sha256": "54508f5ff817c6f69be77dd3ed2b5b85151a68b239e4991665097785fcd73ca0"
+   },
+   "agbcc_arm": {
+    "bytes": 68,
+    "sha256": "2fb44c3bc31c59984d996122f5de5489cdbe8193758b43403b9a442b87c8a141"
+   },
+   "GCC 2.96": {
+    "bytes": 32,
+    "sha256": "5287249f472dfdd7f202e43ecc06553bff5c7d2a636e90af2a309e4c8770885e"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 32,
+    "sha256": "5287249f472dfdd7f202e43ecc06553bff5c7d2a636e90af2a309e4c8770885e"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 36,
+    "sha256": "54508f5ff817c6f69be77dd3ed2b5b85151a68b239e4991665097785fcd73ca0"
+   }
+  },
+  "ret_narrow": {
+   "agbcc": {
+    "bytes": 36,
+    "sha256": "03cc5d926e73e275316fc281d8c40b95626aa4880ac431c22e55ce08efefefb6"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 36,
+    "sha256": "03cc5d926e73e275316fc281d8c40b95626aa4880ac431c22e55ce08efefefb6"
+   },
+   "agbcc without interwork": {
+    "bytes": 32,
+    "sha256": "4c8602bc984f86612dc375fbd1e3c301d52d31fd24cbca92c4cde1842d00f94f"
+   },
+   "old_agbcc": {
+    "bytes": 36,
+    "sha256": "03cc5d926e73e275316fc281d8c40b95626aa4880ac431c22e55ce08efefefb6"
+   },
+   "agbcc_arm": {
+    "bytes": 60,
+    "sha256": "9f4c1bb7f72153294dacbab023b7a1ef667d3aacdc76cf058197f0edda15cd16"
+   },
+   "GCC 2.96": {
+    "bytes": 32,
+    "sha256": "79e90ee47100066db4f1f81c5108881a84b2c9f3de35fb4917d46869dc1176da"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 32,
+    "sha256": "067c0cc8b95ed1443643ac1616b09406c14dca8c6aa5fc292ddbc1bf65408404"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 36,
+    "sha256": "03cc5d926e73e275316fc281d8c40b95626aa4880ac431c22e55ce08efefefb6"
+   }
+  },
+  "select": {
+   "agbcc": {
+    "bytes": 96,
+    "sha256": "09d733ff7eb276d89b7efdd4d91374147ddb82072644756f5ad57c40823adc21"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 96,
+    "sha256": "09d733ff7eb276d89b7efdd4d91374147ddb82072644756f5ad57c40823adc21"
+   },
+   "agbcc without interwork": {
+    "bytes": 92,
+    "sha256": "28b84e7ddefdf8c7449e5d8dc249e8c10a08ba70caa00e07ad0404d7f646559e"
+   },
+   "old_agbcc": {
+    "bytes": 96,
+    "sha256": "09d733ff7eb276d89b7efdd4d91374147ddb82072644756f5ad57c40823adc21"
+   },
+   "agbcc_arm": {
+    "bytes": 144,
+    "sha256": "6164ff6f1d44e528155481c6329862778516f47f77216fb29b4193e96957706b"
+   },
+   "GCC 2.96": {
+    "bytes": 96,
+    "sha256": "262700b8daa4db4a3d1bec56ddc8ae1e592d37bd582889240b874011c5029faf"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 96,
+    "sha256": "262700b8daa4db4a3d1bec56ddc8ae1e592d37bd582889240b874011c5029faf"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 96,
+    "sha256": "09d733ff7eb276d89b7efdd4d91374147ddb82072644756f5ad57c40823adc21"
+   }
+  },
+  "signed_byte": {
+   "agbcc": {
+    "bytes": 20,
+    "sha256": "903124e877039e4bad3337d10435491671d12ed1deca7b3cae55e1e0244b3999"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 16,
+    "sha256": "c91add78c734374ef86c44cc254489c637eba3bc7c3f3fa941688f61ccbe277d"
+   },
+   "agbcc without interwork": {
+    "bytes": 20,
+    "sha256": "4f3e7b9d575006b565ec58ddb9da102e59caf3a362d63d73fe016cd634ec82b4"
+   },
+   "old_agbcc": {
+    "bytes": 16,
+    "sha256": "c91add78c734374ef86c44cc254489c637eba3bc7c3f3fa941688f61ccbe277d"
+   },
+   "agbcc_arm": {
+    "bytes": 32,
+    "sha256": "2a97ef6d91f52e3230886f78c3bd70c1f7b2bcbde44aee0538953cad7ef0a2d9"
+   },
+   "GCC 2.96": {
+    "bytes": 16,
+    "sha256": "e04e19045699cf0a798dcd1b0c9930fbbc325a3a0a30df666a1c62ab9fa78614"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 16,
+    "sha256": "e04e19045699cf0a798dcd1b0c9930fbbc325a3a0a30df666a1c62ab9fa78614"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 16,
+    "sha256": "c91add78c734374ef86c44cc254489c637eba3bc7c3f3fa941688f61ccbe277d"
+   }
+  },
+  "subword_arg": {
+   "agbcc": {
+    "bytes": 44,
+    "sha256": "b6e340f16faf2d433bba4b5c4fddf9be3bd9f479bdb42d648e2e670f15fc67c8"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 44,
+    "sha256": "b6e340f16faf2d433bba4b5c4fddf9be3bd9f479bdb42d648e2e670f15fc67c8"
+   },
+   "agbcc without interwork": {
+    "bytes": 40,
+    "sha256": "dffde43f75c022add63ecf572bc76e00e7b343c79bd4581a3c058b4d8de22a03"
+   },
+   "old_agbcc": {
+    "bytes": 44,
+    "sha256": "b6e340f16faf2d433bba4b5c4fddf9be3bd9f479bdb42d648e2e670f15fc67c8"
+   },
+   "agbcc_arm": {
+    "bytes": 64,
+    "sha256": "f99d2d63e2f1ac26a81e4923f6fd80b49967b438e8c3a02dbc73e1a4f39c1e32"
+   },
+   "GCC 2.96": {
+    "bytes": 44,
+    "sha256": "e06bd4007d46cbf7f901720e520c043bcad90a2160216ec9ab60d5ad6d9832d4"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 44,
+    "sha256": "4ec37a5d09b5d3695d8b3898d7f66c5d08dd04f0cc78b3c95a2243b94bb462d8"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 44,
+    "sha256": "b6e340f16faf2d433bba4b5c4fddf9be3bd9f479bdb42d648e2e670f15fc67c8"
+   }
+  },
+  "sum_array": {
+   "agbcc": {
+    "bytes": 28,
+    "sha256": "5f430a79b984af10c35d30be5f38fcf967a1c3326521f40a4fccc88370f7228f"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 24,
+    "sha256": "417b5fbf932971c4bf1ae4177a9f73ed732980186b297a08e2d082365f351154"
+   },
+   "agbcc without interwork": {
+    "bytes": 24,
+    "sha256": "db0eb984d40f3c75e4b9b2dde2dd2d2cf4e38631c20aadcedfc033ca912dc861"
+   },
+   "old_agbcc": {
+    "bytes": 24,
+    "sha256": "417b5fbf932971c4bf1ae4177a9f73ed732980186b297a08e2d082365f351154"
+   },
+   "agbcc_arm": {
+    "bytes": 60,
+    "sha256": "0e3cb5edabdf063dc142579262e363bc1563485e01a1f8768ad230ab1a7ff9d1"
+   },
+   "GCC 2.96": {
+    "bytes": 24,
+    "sha256": "ee2b6b177a4c95d38c919bef0f541f5fa8ac6a169d5391c8be296a1d6e1ca2ab"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 24,
+    "sha256": "ee2b6b177a4c95d38c919bef0f541f5fa8ac6a169d5391c8be296a1d6e1ca2ab"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 24,
+    "sha256": "417b5fbf932971c4bf1ae4177a9f73ed732980186b297a08e2d082365f351154"
+   }
+  },
+  "void_ret": {
+   "agbcc": {
+    "bytes": 40,
+    "sha256": "8b3153706b375e767282ec35137e2c19f9314e4d504032c8e5cf66fff6730ecc"
+   },
+   "agbcc -fprologue-bugfix": {
+    "bytes": 40,
+    "sha256": "8b3153706b375e767282ec35137e2c19f9314e4d504032c8e5cf66fff6730ecc"
+   },
+   "agbcc without interwork": {
+    "bytes": 36,
+    "sha256": "ecce3e79f4ce122d18b5ff189ffc07aedf6e8a4939a69ea236ae739c523ec308"
+   },
+   "old_agbcc": {
+    "bytes": 40,
+    "sha256": "e95e531031fd998bed03bdd6b513062107ac805525792b6866649a3fc6ab034b"
+   },
+   "agbcc_arm": {
+    "bytes": 72,
+    "sha256": "f5e3ec96566f1cca1f83ee5df5cdd1dead30a80648c7f89a7a1739ae8ae49b16"
+   },
+   "GCC 2.96": {
+    "bytes": 40,
+    "sha256": "708cb4ab356b590d713801a07c093470343518d59867bdc92a173b1b3b8c6f9f"
+   },
+   "GCC 2.96 -fcall-used-r4": {
+    "bytes": 40,
+    "sha256": "d3092265c8a53332cf2f7b376f39dea3d7965ad8d47eba90cf5cda4892d1986f"
+   },
+   "Cygnus 2.9-arm-000512": {
+    "bytes": 40,
+    "sha256": "8b3153706b375e767282ec35137e2c19f9314e4d504032c8e5cf66fff6730ecc"
+   }
+  }
+ }
+}

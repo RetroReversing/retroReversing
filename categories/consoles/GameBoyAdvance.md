@@ -18,7 +18,7 @@ breadcrumbs:
     url: /gba
 tags:
  - gba
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-24'
 ---
 
 # Nintendo Game Boy Advance Reverse Engineering
@@ -49,6 +49,9 @@ That layout helps explain why a performance-sensitive ARM routine may be copied 
 
 ## Official SDK
 {% include_cached link-to-other-post.html post="/game-boy-advance-sdk" description="For more information on the Official GBA SDK check out this post." %}
+
+## Compilers
+{% include_cached link-to-other-post.html post="/gba-compilers" description="Compare the compilers used for GBA games and learn how to identify the right one for matching decompilation." %}
 
 ## Music Library (M4A)
 {% include_cached link-to-other-post.html post="/game-boy-advance-sdk-m4a" description="For more information on the GBA Music SDK check out this post." %}

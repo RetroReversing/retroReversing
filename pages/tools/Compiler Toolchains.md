@@ -18,7 +18,7 @@ recommend:
 - tools
 - sdk
 editlink: /tools/Compiler Toolchains.md
-updatedAt: '2026-11-13'
+updatedAt: '2026-12-24'
 ---
 
 When reverse engineering commercial console binaries built from **C/C++**, the first question is often *which* toolchain produced the code as it can make your job reverse engineering a game so much easier.
@@ -41,6 +41,7 @@ Platform | Primary official compilers (high-level) | Notes
 [Sega Saturn](/saturn) | **Hitachi SHC** and a bundled **GNU SH-2** (`GNUSH`) in PSY-Q | Teams used either; both target the same ABI.
 [Nintendo 64](/n64) | **SGI IDO 5.3/7.1**, **KMC exeGCC**, **SN64 GCC** and **CodeWarrior** | See the [dedicated N64 compiler reference](/n64-compilers) for versions, assembler pairings and game evidence.
 [Sega Dreamcast](/dreamcast) | **Hitachi SHC** via Katana; **Microsoft VC++** for the WinCE path | Sega also licensed CodeWarrior late-gen; all official, non-GCC.
+[Game Boy Advance](/gba) | **Cygnus GCC 2.9-arm-000512** and **ProDG GCC 2.95.2** | See the [dedicated GBA compiler reference](/gba-compilers) for agbcc, GCC 2.96 and game evidence.
 3DO | **ARM SDT / ARM C++ (proprietary)** | ARM toolchains predate GBA/DS era use.
 [PlayStation 2](/ps2) | **ee-gcc 2.95.2**, **iop-gcc 2.95.x** (Sony/SN builds) | GCC-based official cross tools for EE/IOP.
 [GameCube](/gamecube) | **Metrowerks CodeWarrior** | Official Nintendo SDK path.
@@ -80,7 +81,7 @@ Year | Version   | Notes (GCC forks / console SDKs)
 1999 | 2.95      | **PS2**: IOP toolchain (iop-gcc) based on GCC 2.95.x.
 2000 | 2.95.2    | **PS2**: EE toolchain (ee-gcc 2.95.2) in official SDKs.
 2001 | 3.0       | 
-2002 | 3.1       | Homebrew GBA toolchains (devkitadv) used GCC; official GBA dev favoured ARM tools.
+2002 | 3.1       | Homebrew GBA toolchains (devkitadv) used GCC. Nintendo's own GBA SDK also used GCC, from the earlier Cygnus 2.9 branch; see the [GBA compiler reference](/gba-compilers).
 2003 | 3.3       | Early DS homebrew starts settling on GCC; official tools still CodeWarrior.
 2004 | 3.4       | **DS/Nitro**: some SDK packages also exposed GCC via Cygwin.
 2005 | 4.0       | **PSP**: official SNC compiler (non-GCC); homebrew psptoolchain used GCC 4.x.
