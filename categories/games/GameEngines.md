@@ -111,6 +111,10 @@ Nintendo Wii U | [Wii U eShop Game Engines](/WiiUeShopEngines) <br /> [Unity Gam
 FMOD is audio middleware from Firelight Technologies, first released in 1995 and still widely used.
 {% include_cached link-to-other-post.html post="/fmod-middleware" description="For how FMOD shows up in retail games, and what to look for when reversing it, see this page." %}
 
+## GAX Sound Engine
+GAX is Shin'en Multimedia's audio middleware for the [Game Boy Advance](/gba), used for tracker-style music and sound effects.
+{% include_cached link-to-other-post.html post="/gax-sound-engine" description="For GAX version strings, data layout and decompilation projects, see this page." %}
+
 ## UDK Ultimate
 The Unreal Development Kit was a free Unreal Engine 3 release. UDK Ultimate is a later project that added homebrew [PlayStation 3](/ps3) and [Xbox 360](/xbox360) support.
 {% include_cached link-to-other-post.html post="/udk-ultimate" description="For the UDK Ultimate homebrew port and what it changes, see this page." %}

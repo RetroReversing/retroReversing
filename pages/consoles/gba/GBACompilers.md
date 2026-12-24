@@ -319,7 +319,7 @@ Pattern | Likely meaning
 `mov pc, lr` in Thumb code | Handwritten assembly; the tested compilers return with `bx` or `pop`
 A branch that relies on flags with no nearby comparison | Often handwritten; agbcc normally emits an explicit `cmp`
 Long division, multiplication or floating-point helpers | [libgcc](#glossary-libgcc), which contains both C and assembly
-Sound mixer code copied to internal RAM | Usually [M4A](/game-boy-advance-sdk-m4a) ARM assembly
+Sound mixer code copied to internal RAM | Usually [M4A](/game-boy-advance-sdk-m4a) ARM assembly, or a third-party engine such as [GAX](/gax-sound-engine)
 
 Treat each pattern as a clue. They come from compiler behavior and scans of particular games, so another compiler or an unusual source file may break the rule [^20].
 
