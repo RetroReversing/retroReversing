@@ -27,7 +27,7 @@ redirect_from:
   - /snsystem
   - /companies/snsystems/
 editlink: ../categories/companies/snsystems.md
-updatedAt: '2020-08-31'
+updatedAt: '2026-12-24'
 ---
 
 SN Systems is a company that specialised in creating development tools for game developers in the UK, it was founded in 1989 by **Martin Day** and **Andy Beveridge** [^1]. Martin Day has the nickname **Spiny Norman** which he used during the naming of their first development tool they wrote, an assembler called SNASM (Spiny Norman's Assembler) [^6].
@@ -104,7 +104,7 @@ SN Systems released their ProDG development kit for GameCube in 2001 and worked 
 {% include_cached link-to-other-post.html post="/gamecube-development-kit-hardware" description="For more information on the GameCube version of ProDG check out this post." %}
 
 ### ProDG for GBA
-There was also a version of ProDG available for the **Game Boy Advance** released in 2001 as an alternative to the official development kit from Nintendo.
+There was also a version of ProDG available for the **Game Boy Advance** released in 2001 as an alternative to the official development kit from Nintendo. Its GCC 2.95.2 compiler is compared with Nintendo's in the [GBA compiler guide](/gba-compilers#sn-systems-prodg-for-gba).
 
 {% include_cached link-to-other-post.html post="/game-boy-advance-development-kit" description="For more information on the GBA version of ProDG check out this post." %}
 

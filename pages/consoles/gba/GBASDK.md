@@ -21,7 +21,7 @@ recommend:
 - gba
 - sdk
 editlink: /consoles/gba/GBASDK.md
-updatedAt: '2021-05-09'
+updatedAt: '2026-12-24'
 ---
 
 # Introduction
@@ -1575,12 +1575,15 @@ If you are interested in going in depth into the source code for how these tools
 # GBA Compilers
 The compilers provided for the GBA were a modified version of GNU GCC distributed by **Cygnus Solutions** (Cygwin) for the ARM architecture. They provided an installed called **AGBSetup2.exe** on the AGB Developers ToolKit CD which installed the programs to **C:\Program files\cygnus**.
 
-The version of GCC shipped with the SDK is **2.95.1** which is handy to know when decompiling the games back to C source code, about **90%** of games were compiled with this version including the Pokemon series of games.
+The compiler identifies itself as **2.9-arm-000512**, a Cygnus ARM build closely related to GCC 2.95. The community rebuild of it, `agbcc`, is used to match many games including the Pokemon series. Other games need a different revision or compiler family, so check the ROM before assuming this version.
+
+The compiler guide explains the versions and how to tell them apart:
+{% include_cached link-to-other-post.html post="/gba-compilers" description="Compare the SDK's Cygnus GCC, agbcc, old_agbcc, ProDG and GCC 2.96, with measured output differences." %}
 
 There is a RAR file called **gba_compilers.rar** that is an archive that contains the following files inside it:
 * **armelf-000512.zip** - All the pre-compiled tools such as compilers and linkers
 * **thumb_patch03-OCT-03.zip** - contains an updated version of the THUMB C compilers (cc1.exe and cc1plus.exe)
-* **src_patch021206.zip** - Patch for arm-000512 from 2006
+* **src_patch021206.zip** - Source patch for arm-000512, dated 6 December 2002 by its file name
 * **GNUPro021206.zip** - Contains Setup.exe for installing the compiler toolchain
 
 In the leaked version there is also a **armelf-000512** folder which is not the contents of **armelf-000512.zip** but it looks like it is the GNU source code for the tools provided in that zip.

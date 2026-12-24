@@ -30,7 +30,7 @@ editlink: /consoles/gba/GBADevkitHardware.md
 redirect_from:
   - /official-gba-devkit/
   - /game-boy-advance-development-kit/
-updatedAt: '2020-01-23'
+updatedAt: '2026-12-24'
 ---
 
 # Official Development Kit Hardware
@@ -168,7 +168,7 @@ According to the official product sheet the development kit consists of the foll
 
 Although the GBA is listed as a development version it seems to just be a retail console with a slight modification of the power source [^10].
 
-ProDG connects to the developers PC running Visual Studio through a SCSI cable that connects to the custom cartridge.
+ProDG connects to the developers PC running Visual Studio through a SCSI cable that connects to the custom cartridge. The kit's compiler is covered in the [GBA compiler guide](/gba-compilers#sn-systems-prodg-for-gba).
 
 The photos on the left are by Nicholas Cottrill who has an excellent Flickr account full of cool development kit photographs [^9]!
 
