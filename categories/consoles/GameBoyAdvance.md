@@ -59,6 +59,10 @@ That layout helps explain why a performance-sensitive ARM routine may be copied 
 ## SDK Demos
 {% include_cached link-to-other-post.html post="/game-boy-advance-sdk-demos" description="For more information on the GBA SDK Demo games check out this post." %}
 
+## GAX Sound Engine
+Not every game used Nintendo's sound library. Shin'en's GAX engine came bundled with music the studio composed for a project, and it leaves a version string in the ROM that you can search for.
+{% include_cached link-to-other-post.html post="/gax-sound-engine" description="How Shin'en's GAX engine stores music, mixes it and can be identified in a ROM." %}
+
 ---
 # Homebrew porting case studies
 [abe's projects](https://www.youtube.com/watch?v=8aK1YYrkRfY) documents an attempt to port Super Auto Pets to the Game Boy Advance. The project is a modern example of adapting a game to the handheld's constraints.
