@@ -18,14 +18,14 @@ breadcrumbs:
     url: #
 tags:
   - ps3
-updatedAt: '2026-11-15'
+updatedAt: '2026-12-15'
 ---
 
 # Introduction
 Sony launched the PlayStation 3 in November 2006 with two processors that matter immediately to anyone reading its game code: the Cell Broadband Engine and the RSX graphics processor [^1].
 Cell moved PlayStation development away from the MIPS CPUs of the PS1 and PS2. Its PowerPC-based main processor and smaller SPU processors run different instruction sets, so even a single game can lead a reverse engineer down two quite different code paths [^2].
 
-The links below pair original hardware documentation with accounts of how studios used the machine, development equipment and emulation work. They give you several ways into a particular game or subsystem.
+The sources below connect that hardware to shipped games, development equipment and emulation work.
 
 ---
 # Hardware
@@ -44,7 +44,13 @@ An SPE includes an SPU, which executes instructions, and a Memory Flow Controlle
 
 The other major processor is RSX. Sony's 2005 system announcement identifies it as a graphics processor jointly developed with NVIDIA [^4].
 Sony's graphics-pipeline presentation lists Shader Model 3.0 capabilities, placing RSX roughly in the PC DirectX 9 era; it describes PSGL and a lower-level graphics API for the console itself [^9].
-The retail hardware is therefore more useful to picture as a PowerPC control processor, six usable parallel SPEs and a separate graphics processor than as a conventional CPU/GPU pair.
+For game code, picture a PowerPC control processor coordinating six usable SPEs and a separate graphics processor. Each has a different part in producing a frame.
+
+---
+## How Does the RSX Receive Drawing Commands?
+PS3 graphics APIs can write drawing and state changes into a command buffer for the RSX to consume. Sony's [graphics-pipeline presentation](https://download.swiborg.com/dev/pdf/graphics-pipeline-of-the-ps3.pdf) describes this as deferred access through a command FIFO, with synchronization between the processors [^9]. The [Newcastle University's Introduction to GCM tutorial](https://research.ncl.ac.uk/game/mastersdegree/workshops/ps3introductiontogcm/tutorial6.pdf) shows a concrete setup: `cellGcmInit` maps a command buffer in main memory that the RSX can read [^14].
+
+The presentation's particle example makes the hand-off visible. The PPU prepares an SPU job and issues RSX commands; the SPU writes particle vertices into a buffer and releases a semaphore so RSX can use the result [^9]. When tracing graphics code, a render call may therefore depend on both SPU-generated data and command-buffer ordering. [RPCS3's RSX FIFO implementation](https://github.com/RPCS3/rpcs3/blob/master/rpcs3/Emu/RSX/RSXFIFO.cpp) is a useful source-level companion for how an emulator decodes that stream [^15].
 
 ---
 ## Why Does SPU Code Need a Different Approach?
@@ -65,6 +71,7 @@ Building requires the user's own USA BLUS30784 version 01.00 disc files; game fi
 
 ---
 # Game Files and Executables
+The disc layout tells you where to start; the executable format tells you what you have found.
 ## Where is a PS3 game's main program?
 On a disc, the usual starting point is `PS3_GAME/USRDIR/EBOOT.BIN`. The neighbouring `PS3_GAME/PARAM.SFO` identifies the title and carries its display metadata. The [PS3 Developer Wiki's disc layout](https://www.psdevwiki.com/ps3/Bluray_disc#File_system_layout) maps those paths; its [installed-game layout](https://www.psdevwiki.com/ps3/Game_Files) places game data under `/dev_hdd0/game/` [^12]. That distinction matters when a folder contains an update or install data as well as the original game.
 
@@ -72,7 +79,7 @@ On a disc, the usual starting point is `PS3_GAME/USRDIR/EBOOT.BIN`. The neighbou
 
 ---
 # Game Development
-The hardware split becomes easier to understand through accounts of games that actually used it.
+Developer accounts show what studios chose to run on the machine's different processors.
 
 ## What Did Studios Run on the SPUs?
 In [Christian Gyrling's 2008 *Uncharted: Drake's Fortune* animation slides](https://media.gdcvault.com/gdc08/slides/S6169i1.pdf), Naughty Dog describes blending animation on the SPUs. One measured example uses nine clips and nine blends during normal combat in about 10 microseconds [^5].
@@ -89,7 +96,7 @@ The [compiler toolchains guide](/compilers) distinguishes the PS3's PPU and SPU 
 
 ---
 # Emulation
-An emulator has to reproduce the machine's behavior while translating its work to a very different host processor.
+Emulation must preserve the guest machine's behavior while mapping its instructions and timing onto a different host processor.
 
 ## How Was RPCS3 Optimized for ARM?
 In the video below, RPCS3 developer [Whatcookie](https://www.youtube.com/@MrWhatcookie) walks through six months of ARM optimization, including tests on an Odin 2. The useful thread for a PS3 reader is how guest SPU operations and timing behavior are mapped onto host instructions [^7].
@@ -131,3 +138,5 @@ The magazine index collects developer interviews tagged for this system across a
 [^11]: [WK2D, White Knight Chronicles II Recomp README](https://github.com/WK2D/White-Knight-Chronicles-2-Recomp), status, SPU execution model and build requirements, consulted 24 October 2026.
 [^12]: PS3 Developer Wiki, [Blu-ray disc file-system layout](https://www.psdevwiki.com/ps3/Bluray_disc#File_system_layout) and [Game Files](https://www.psdevwiki.com/ps3/Game_Files), disc and installed-title layouts.
 [^13]: [RPCS3, SELF parser structures](https://github.com/RPCS3/rpcs3/blob/master/rpcs3/Crypto/unself.h); see also [SELF and SPRX format notes](https://www.psdevwiki.com/ps3/SELF_-_SPRX).
+[^14]: [Newcastle University, Introduction to GCM, lesson 6](https://research.ncl.ac.uk/game/mastersdegree/workshops/ps3introductiontogcm/tutorial6.pdf), pp. 1 and 11, command-buffer setup.
+[^15]: [RPCS3, RSXFIFO.cpp](https://github.com/RPCS3/rpcs3/blob/master/rpcs3/Emu/RSX/RSXFIFO.cpp), command decoding and frame capture.
