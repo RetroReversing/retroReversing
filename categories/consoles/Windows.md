@@ -21,22 +21,18 @@ recommend:
   - pc
   - dos
   - msx
-updatedAt: '2026-10-16'
+updatedAt: '2026-12-17'
 ---
 
 # Introduction
-Welcome to our page dedicated to PC reverse engineering! PCs are some of the most versatile and widely-used computing platforms in the world, and there's no shortage of interesting and challenging reverse engineering topics to explore. If you're interested in learning more about the technical aspects of PCs and how they work, you've come to the right place. 
-
-On this page, we've compiled a list of links to other pages that cover various topics related to PC reverse engineering. Whether you're interested in understanding the hardware architecture of retro CPUs and GPUs, analyzing software at the binary level, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your keyboard and mouse, and get ready to dive into the exciting world of PC reverse engineering!
+Windows games span several executable formats, graphics APIs and hardware generations. A Windows 3.x title may have a 16-bit NE executable, while a later game may use PE files and load much of its engine from DLLs. The links below lead from those practical clues to tools, case studies and a large index of preserved Windows 3.x programs.
 
 ## DOS PC Game Reverse engineering
-Note that if you are interested in reversing DOS era PC games we have a separate post on that topic:
+For DOS-era PC games, start with the separate guide:
 {% include_cached link-to-other-post.html post="/dos" description="For more information on reversing DOS games check out this post." %}
 
 ## MSX PC
-Note that if you are interested in the MSX PC we have a separate post on that topic:
+MSX software has its own hardware and tooling guide:
 {% include_cached link-to-other-post.html post="/msx" description="For more information on the MSX check out this post." %}
 
 ---
@@ -44,8 +40,8 @@ Note that if you are interested in the MSX PC we have a separate post on that to
 
 ## Graphics Hardware
 
-### How does the industry make sure there is compatibility between different manufactures of Graphics hardware?
-This is where the The **Video Electronics Standards Association** (VESA) comes in, VESA's primary mission is to develop and promote open standards for the display industry, ensuring interoperability and enhancing the user experience across various devices. Without their standards your PC wouldn't even boot if it wasn't compatible with the motherboard.
+### Who standardises graphics-card slots and display connections?
+These are separate interfaces. [PCI-SIG](https://pcisig.com/specification-overview/pci-express-base) defines the PCI Express interconnect used for modern expansion cards [^8]. [VESA](https://vesa.org/standards-specifications/) develops display standards, including DisplayPort [^9]. Neither body alone guarantees that a particular game will work with a graphics driver or that a card will fit an older motherboard.
 
 ### What are the different Graphics/Video Card ports?
 Over the years there have been a few different standard ports for Video cards:
@@ -63,11 +59,7 @@ There were many motherboards that supported multiple different ports at once suc
 
 ---
 # Windows
-Windows has played a significant role in the world of PC gaming, offering a vast and diverse library of video games spanning various genres and styles. 
-
-In the past, many classic video games were developed for and played on DOS-based PCs. With the introduction of the Windows operating system, gaming transitioned to a more user-friendly and graphical environment, but many DOS games continued to run using compatibility features provided by Windows. 
-
-The Windows platform offers backward compatibility for DOS games, allowing enthusiasts to relive the nostalgia of classic titles from the DOS era. This compatibility, along with the vast library of modern Windows-based games, showcases the ongoing role of Windows as a versatile and enduring platform for gamers.
+The move from DOS to Windows was gradual: the game list below contains DOS, 16-bit Windows and 32-bit Windows executables from the same period. This distinction matters when choosing a disassembler or a way to run the game. Microsoft's [NTVDM documentation](https://learn.microsoft.com/en-us/windows/compatibility/ntvdm-and-16-bit-app-support) describes 16-bit support on 32-bit Windows; [64-bit Windows does not run 16-bit applications directly](https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/x64-windows-not-support-16-bit-programs) [^10].
 
 ## Windows Executable File Formats (NE,LE and PE)
 We have separated out the information on Windows executable (exe) file formats into its own post:
@@ -1745,9 +1737,7 @@ For arithmetic calls such as those highlighted in [decomp.wtf's x86 guide](https
 To execute custom code in a Windows game there are two primary methods for achieving this: DLL injection and DLL hijacking.
 
 DLL injection involves using an external tool to force a library into a running process, whereas DLL hijacking requires creating a replacement dll for a dll the game already uses, where you can either forward calls to the original dll or implement your own overrides. 
-For example by placing a custom-compiled d3d11.dll in the game's local directory, the game's executable loads this library instead of the system's version.  
-You then use a technique called function forwarding, by using LoadLibrary and GetProcAddress to pass legitimate graphics calls to the real system d3d11.dll. 
-This allows your code to initialize silently alongside the game, providing a stable environment to set up more advanced hooks.
+For example, a custom `d3d11.dll` beside a game's executable **may** be loaded when that game requests the DLL by name. This depends on Windows' [DLL search order](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order), loaded modules, known DLLs and any search-path changes made by the program [^11]. A proxy can forward exports to the real library while intercepting selected calls; check how that specific game loads the DLL before relying on this method.
 
 
 ## DRM
@@ -1781,3 +1771,7 @@ The magazine index collects developer interviews tagged for this system across a
 [^5]: [Juan Linietsky](https://x.com/reduzio/status/1832339488611107221)
 [^6]: [Microsoft - Argument passing and naming conventions](https://learn.microsoft.com/en-us/cpp/cpp/argument-passing-and-naming-conventions?view=msvc-170).
 [^7]: [Microsoft - __thiscall and variadic member functions](https://learn.microsoft.com/en-us/cpp/cpp/thiscall?view=msvc-170).
+[^8]: [PCI-SIG, PCI Express Base specification overview](https://pcisig.com/specification-overview/pci-express-base).
+[^9]: [VESA, Standards & Specifications](https://vesa.org/standards-specifications/).
+[^10]: [Microsoft, NTVDM and 16-bit app support](https://learn.microsoft.com/en-us/windows/compatibility/ntvdm-and-16-bit-app-support); [64-bit Windows and 16-bit programs](https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/x64-windows-not-support-16-bit-programs).
+[^11]: [Microsoft, Dynamic-link library search order](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order).
