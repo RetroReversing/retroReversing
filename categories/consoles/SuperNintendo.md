@@ -18,15 +18,11 @@ redirect_from:
   - /supernintendo
 tags:
   - snes
-updatedAt: '2025-12-07'
+updatedAt: '2026-12-11'
 ---
 
 # Introduction
-Welcome to our page dedicated to Super Nintendo reverse engineering! The Super Nintendo Entertainment System, or SNES, was a popular gaming console released by Nintendo in 1990. If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. 
-
-On this page, we've compiled a list of links to other pages that cover various topics related to Super Nintendo reverse engineering. Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your SNES controller, and get ready to dive into the exciting world of Super Nintendo reverse engineering!
+SNES code has to account for more than the 65C816 CPU. A cartridge's mapping determines where its ROM appears; graphics data reaches the PPU through I/O ports, often by DMA during the short vertical blank. Those details matter when tracing a game routine, editing a ROM or writing a new one. This page brings the hardware references together with developer accounts, surviving tools and game projects.
 
 ---
 # SNES Game Development Process
@@ -111,25 +107,29 @@ However looking closely at the keyboard and the PC we can see its a **Sony NEWS*
 
 ---
 ## ROM and RAM Mapping on the SNES
-The Super Nintendo (SNES) features a **24-bit address space** split into 256 banks of **64KB** each.  
-However, only select banks are addressable via the SNES's CPU at any given time, necessitating careful mapping of ROM, RAM, and I/O registers.  
+The CPU has a **24-bit address space**: 256 banks of 64KB. Cartridge hardware decides which parts of ROM and save RAM appear in that space; system WRAM and I/O registers also occupy defined ranges.[^12]
 
 ### What is LoROM and HiROM?
-The **LoROM** and **HiROM** define how cartridges interface with this segmented memory model.
-* In **LoROM**, ROM data is mapped in 32KB chunks to the lower half of each bank (0x8000–0xFFFF), starting from bank 0x00. This allows for faster access and compatibility with 8-bit address registers but limits addressable space per bank.  
-* **HiROM** maps 64KB ROM blocks starting from bank 0xC0 at address 0x0000, offering contiguous addressing at the cost of more complex bank switching.  
+**LoROM** and **HiROM** describe common cartridge mapping schemes. They tell you how a CPU address corresponds to an offset in a ROM dump.
+* In **LoROM**, successive 32KB ROM chunks commonly appear at `$00:8000–FFFF`, `$01:8000–FFFF` and so on: the **upper** half of each bank. Some banks also mirror ROM into their lower halves.[^12]
+* In **HiROM**, 64KB ROM chunks appear across the full address range of banks `$40–7D` and `$C0–FF`, with upper-half mirrors in other banks. The exact mapping depends on the cartridge board.[^12]
 
 **FastROM** variants allow for **3.58MHz** access speeds over specific regions, compared to the standard 2.68 MHz, enhancing performance under HiROM configurations.  
 
 ### What is WRAM?
-Internal Work RAM (WRAM) occupies **128KB**, mirrored throughout banks 0x7E–0x7F.  
+The SNES has **128KB of WRAM** at `$7E:0000–$7F:FFFF`. Only its first 8KB is also mirrored at `$0000–$1FFF` in banks `$00–$3F` and `$80–$BF`. Seeing a low address in a disassembly does not necessarily mean cartridge RAM.[^12]
 
 For more information The [SNESdev Wiki Memory Map](https://snes.nesdev.org/wiki/Memory_map) provides the most authoritative breakdown of the SNES memory architecture.  
 
 ### What is MMIO? (0x2100–0x21FF)
-Memory-mapped I/O (**MMIO**) registers control graphics (PPU), audio (APU), and DMA are primarily located in bank 0x00 and 0x80 from **0x2100** to **0x21FF**.  
+Memory-mapped I/O (**MMIO**) lets CPU reads and writes operate hardware registers. The `$2100–$21FF` range includes PPU ports, the APU communication ports at `$2140–$2143`, and the WRAM access port at `$2180`. DMA channel settings are elsewhere, at `$4300–$437F`; `$420B` starts a general DMA transfer and `$420C` enables HDMA.[^13]
 
 The [Tale of LoROM and MMIO Emudev article](https://emudev.de/q00-snes/memory-mapping-the-tale-of-lorom-and-mmio) dives into the specifics of LoROM mapping and memory-mapped I/O access.
+
+### How does a game move graphics into VRAM?
+VRAM is not directly mapped into the CPU address space. To upload tile data, a game sets the VRAM address through `$2116/$2117`, then writes bytes through `$2118/$2119`. For larger uploads, a DMA channel can read a block from ROM or WRAM and write it to those PPU ports. Channel 0, for example, uses `$4302–$4304` for the source address, `$4305/$4306` for its length, `$4301` for the destination port and `$4300` for the transfer mode; writing bit 0 to `$420B` starts it. VRAM writes normally belong in vertical blank or forced blank, when the PPU is not drawing the picture.[^13][^14]
+
+For a worked tile-upload routine, see [Grog's Guide to DMA and HDMA on the SNES](https://wiki.superfamicom.org/grog%27s-guide-to-dma-and-hdma-on-the-snes). It shows the channel registers alongside the actual `$2118/$2119` transfer.[^14]
 
 ### What is the ROM Header? (0xFFC0–0xFFDF)
 The ROM header is used to convey metadata about the cartridge, including its memory mapping configuration, it is essential for proper ROM emulation but ignored on the SNES hardware itself. 
@@ -168,9 +168,7 @@ For anyone interested in how Sound works on the SNES you should watch **SNES Aud
 
 ---
 # Hardware
-If you're interested in reverse engineering software for the Super Nintendo gaming console, it's important to have a thorough understanding of the hardware that powers it. By comprehending the inner workings of the Super Nintendo hardware, you can better understand how the software interacts with the hardware and how you can potentially modify or enhance it.
-
-This segment of our guide will provide you with detailed information and resources on the hardware of the Super Nintendo, including retail, prototype, and development hardware.
+The cartridge board, CPU, PPU and audio subsystem each shape what a game can do. The development-kit material below shows how programmers worked with them; the retail-hardware analysis explains what the shipped machine actually executes.
 
 ## Development Kit Hardware
 We have a post all about the hardware that was used to develop for the Super Nintendo:
@@ -346,3 +344,6 @@ The magazine index collects developer interviews tagged for this system across a
 [^9]: [1994 Game Developers – Interview Collection - shmuplations.com](https://shmuplations.com/1994gamedevs/)
 [^10]: [Footage Inside 1990 Nintendo Headquarters in Kyoto - YouTube](https://www.youtube.com/watch?v=FlOAd81a1aI)
 [^11]: [SNESdev Wiki - ROM Header](https://snes.nesdev.org/wiki/ROM_header) 
+[^12]: [nocash, fullsnes: SNES memory map and cartridge mapping](https://problemkaputt.de/fullsnes.htm)
+[^13]: [Super Famicom Development Wiki: hardware registers](https://wiki.superfamicom.org/registers)
+[^14]: [Grog's Guide to DMA and HDMA on the SNES](https://wiki.superfamicom.org/grog%27s-guide-to-dma-and-hdma-on-the-snes)
