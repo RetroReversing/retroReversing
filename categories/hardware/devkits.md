@@ -19,7 +19,7 @@ redirect_from:
   - /hardware/devkits/
 editlink: ../categories/hardware/devkits.md
 recommend: devkit
-updatedAt: '2026-10-23'
+updatedAt: '2026-12-22'
 tags:
   - devkit
   - hardware
@@ -32,14 +32,17 @@ tags:
  <div markdown="1">
 A development kit lets a game run on hardware close to its target console while a programmer works from a separate computer. That mattered especially when a contemporary PC could not reliably emulate a new machine. The kit might be a modified console, a board on a desk, or a tower connected to a host workstation. It might load a build into memory, expose a debugger, emulate a cartridge or disc, or provide a way to test a nearly finished release.
 
-The hardware below shows how different those arrangements could be. Some kits arrived while the retail design was still changing; others were built for testers or artists as well as programmers. Console makers, specialist suppliers, and individual studios all contributed equipment, so a single platform can have several quite different development setups.
+Some kits arrived while the retail design was still changing; others were built for testers or artists as well as programmers. Console makers, specialist suppliers, and individual studios all contributed equipment. The links below show how much the setup could vary even within one platform.
  </div>
 </section>
 
 ## What did the kit add to the development loop?
 Sony's [1997 Net Yaroze Start Up Guide](https://psx.arthus.net/sdk/NetYaroze/Net%20Yaroze%20Official%20-%20Startup%20Book.pdf) describes a compact example: compile C on a PC, connect it to the PlayStation by serial cable, then use SIOCONS to download and run the executable. The boot disc and access card prepare the console to receive it [^1].
 
-Nintendo's [Introduction to the Nintendo 64](https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Intro_to_the_N64.pdf) describes Partner-N64 units for debugging on either PCs or SGI workstations; the network model links an Indy or O2 to a modified N64 and debugger body [^2]. Sega's [Dreamcast getting-started guide](https://github.com/Kochise/dreamcast-docs/blob/master/SDK/EXES/INSTALL%20KATANA%20SDK/INPUT/R10.1_000518/GetStart.txt) shows another arrangement: a Set 5 dev station with a debug adapter and GD-ROM emulator. GD Workshop could lay out a disc image on the development system's hard drive before a GD-R was burned [^3]. These manuals help explain why a surviving "dev kit" may be more than the console-shaped box in a photograph.
+Nintendo's [Introduction to the Nintendo 64](https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Intro_to_the_N64.pdf) describes Partner-N64 units for debugging on either PCs or SGI workstations; the network model links an Indy or O2 to a modified N64 and debugger body [^2]. Sega's [Dreamcast getting-started guide](https://github.com/Kochise/dreamcast-docs/blob/master/SDK/EXES/INSTALL%20KATANA%20SDK/INPUT/R10.1_000518/GetStart.txt) shows another arrangement: a Set 5 dev station with a debug adapter and GD-ROM emulator. GD Workshop could lay out a disc image on the development system's hard drive before a GD-R was burned [^3]. The host workstation, adapters and media tools could be as important as the console-shaped box in a photograph.
+
+## What does a kit's host connection actually provide?
+The cable or network port is only part of the answer: the software running on the target determines what the host can do. Sony's Net Yaroze setup above downloads a program over serial [^1]. On an original Xbox development kit, the [Xbox Debug Monitor (XBDM) protocol reference](https://xboxdevwiki.net/Xbox_Debug_Monitor) documents network discovery, file transfer, memory reads, thread inspection and remote control over port 731 [^4]. It also distinguishes XBDM from kernel debugging. When identifying an unfamiliar kit, look for its monitor or debugger software as well as the connector; two machines with similar ports may support very different workflows.
 
 ---
 # Nintendo Console Development Kit Hardware
@@ -192,3 +195,4 @@ The full devkit-tagged index continues beyond the console families highlighted a
 [^1]: [Sony Computer Entertainment, Net Yaroze Start Up Guide (February 1997)](https://psx.arthus.net/sdk/NetYaroze/Net%20Yaroze%20Official%20-%20Startup%20Book.pdf)
 [^2]: [Nintendo, Introduction to the Nintendo 64, chapters 6-7](https://ultra64.ca/files/documentation/nintendo/Nintendo_64_Intro_to_the_N64.pdf)
 [^3]: [Sega, Getting Started with Dreamcast Release 10](https://github.com/Kochise/dreamcast-docs/blob/master/SDK/EXES/INSTALL%20KATANA%20SDK/INPUT/R10.1_000518/GetStart.txt)
+[^4]: [XboxDev Wiki, Xbox Debug Monitor](https://xboxdevwiki.net/Xbox_Debug_Monitor), introduction and command reference.
