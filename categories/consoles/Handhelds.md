@@ -26,7 +26,7 @@ recommend:
 - wonderswan
 recommendTitle: All Handheld Posts
 editlink: ../categories/consoles/Handhelds.md
-updatedAt_: '2024-05-05'
+updatedAt: '2026-12-09'
 tags:
   - 3ds
   - ds
@@ -42,9 +42,7 @@ tags:
 ---
 
 # Introduction
-Handheld consoles have been a significant part of the gaming industry for decades, offering portable gaming experiences that allow players to enjoy their favorite games on the go. These devices have evolved considerably over time, from simple LCD-based systems to sophisticated multimedia platforms.
-
-This page collects the RetroReversing handheld console hubs, then highlights some of the more obscure commercial handhelds that are easy to miss.
+Handhelds put very different constraints on game code: a Game Boy cartridge has banking to contend with, while later ARM-based systems bring larger operating systems and media formats. This page links the console-specific hubs and gives the less familiar machines a place alongside them.
 
 ---
 # Nintendo
@@ -95,32 +93,28 @@ The PlayStation Vita continued Sony's handheld line with ARM-based hardware, ded
 Tiger Electronics released the Game.com as a touchscreen handheld in the late 1990s, making it an unusual target compared with the more common Nintendo and Sega handhelds.
 
 ## Game.com
-The Game.com (pronounced "game com") was a handheld game console released by Tiger Electronics in 1997. It was designed to compete with other handheld gaming devices of its time, such as the Nintendo Game Boy and the Sega Game Gear. However, despite some innovative features, the Game.com ultimately struggled to gain traction in the market.
+Tiger's 1997 Game.com (pronounced "game com") paired cartridges with a touchscreen and built-in organizer functions. Its hardware and development history make a useful comparison with the more familiar Game Boy and Game Gear.
 
 {% include_cached link-to-other-post.html post="/gamecom" description="For more information about the Game.com check out this post." %}
 
 ---
-# Game Park Holdings
-Game Park Holdings produced open handheld systems that became popular with homebrew developers and emulator users, especially because they were less locked down than most commercial handhelds.
+# Game Park and Game Park Holdings
+Game Park made the GP32; former employees formed Game Park Holdings, which released the GP2X in 2005 [^gamepark-history]. Both attracted homebrew developers, though their software and hardware differ.
 
 ## GP32
-The GP32 is a handheld gaming console developed by the South Korean company Game Park Holdings. 
-It was released in November 2001. 
-One of the notable features of the GP32 was its open architecture, which allowed independent developers to create and distribute their own games and applications for the platform without the need for official licensing or approval.
-
-The GP32 was powered by a 133 MHz ARM 920T (32-bit RISC) processor and featured a 320x240 pixel LCD screen. 
-It utilized SmartMedia cards for game storage, allowing users to easily swap out games and applications. The device also had built-in support for MP3 playback and electronic books, expanding its functionality beyond gaming.
-
-Although the GP32 did not achieve the same level of commercial success as some of its competitors, such as the Nintendo Game Boy Advance, it gained a dedicated following among enthusiasts and indie developers due to its open nature and potential for homebrew development.
+The South Korean GP32 arrived in November 2001 with an ARM920T processor, a 320 by 240 screen and SmartMedia storage. It could also play MP3s and display electronic books. A community-built SDK opened the way for homebrew before Game Park released its own SDK in 2005 [^gamepark-history].
 
 ## GP32 Games
 There were 28 commercial games released for the GP32, Wikipedia has a page listing them all:
 [List of commercial GP32 games - Wikipedia](https://en.wikipedia.org/wiki/List_of_commercial_GP32_games)
 
 ## GP2X
-The GP2X is a handheld gaming console developed by the South Korean company GamePark Holdings. It was released in 2005 as the successor to the GP32. The GP2X was notable for its open architecture and support for homebrew software, much like its predecessor.
+Game Park Holdings followed the GP32 with the Linux-based GP2X in 2005. Its MagicEyes MP2520F system-on-chip combines an ARM920T host with an ARM940T secondary processor. The [GP2X user manual](https://dl.openhandhelds.org/gp2x/uploads/Home/Misc%20Stuff/GP2X-Bedienungsanleitung_1.0.pdf) documents the two 200 MHz cores, 64 MB of RAM, 64 MB of NAND flash and SD storage [^gp2x-manual]. Those details explain why a GP32 binary is not simply a GP2X program, despite the related names.
 
-The GP2X ran on a Linux-based operating system, which provided a stable and customizable platform for developers
+### Where can GP2X hardware and development material be found?
+[Orkie's GP2X developer archive](https://www.gp2x.dev/) gathers board photographs, the MMSP2 databook and early minimal libraries. Its linked [Orcus source repository](https://github.com/devkitPro/orcus) is a raw-hardware development environment built with devkitARM; the [Open2x bootloader](https://github.com/orkie/open2x-bootloader) shows another route into the system below its usual Linux interface [^gp2x-dev]. The [MAME GP2X driver](https://github.com/mamedev/mame/blob/master/src/mame/gamepark/gp2x.cpp) maps the system-on-chip devices, but is explicitly a skeleton, so use the databook when checking register behaviour [^gp2x-mame].
+
+A [2007 Linux.conf.au hardware talk](https://mirror.linux.org.au/pub/linux.conf.au/2007/video/thursday/thursday_1600_lightning_nintendo.pdf) records the contemporary development setup: Linux ran on the ARM920T, the ARM940T was programmable, and the expansion connector exposed serial and JTAG signals [^gp2x-talk]. It is a useful period account of what developers could actually reach, alongside the later hardware documentation.
 
 ---
 # Bandai
@@ -146,3 +140,11 @@ SEGA's handheld hardware sits close to the Master System family, which makes it 
 The Game Gear was a handheld gaming console that was released by SEGA in 1990, and was notable for its full-color backlit screen and library of classic SEGA games.
 
 {% include_cached link-to-other-post.html post="/gamegear" description="For more information about the Sega Game Gear check out this post." %}
+
+---
+# References
+[^gamepark-history]: Zaggl et al., ["The Dynamics of Openness and the Role of User Communities: A Case Study in the Ecosystem of Open Source Gaming Handhelds"](https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf), timeline and GP32 case study.
+[^gp2x-manual]: [GP2X user manual](https://dl.openhandhelds.org/gp2x/uploads/Home/Misc%20Stuff/GP2X-Bedienungsanleitung_1.0.pdf), general specifications.
+[^gp2x-dev]: [Orkie's GP2X developer resources](https://www.gp2x.dev/), including the linked Orcus and Open2x projects.
+[^gp2x-mame]: MAME, [GP2X driver source](https://github.com/mamedev/mame/blob/master/src/mame/gamepark/gp2x.cpp), marked as a skeleton driver.
+[^gp2x-talk]: [Linux.conf.au 2007 handheld hardware talk](https://mirror.linux.org.au/pub/linux.conf.au/2007/video/thursday/thursday_1600_lightning_nintendo.pdf), GP2X hardware and Linux slides.
