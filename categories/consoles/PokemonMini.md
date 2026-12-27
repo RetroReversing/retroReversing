@@ -16,20 +16,18 @@ breadcrumbs:
     url: /handhelds
   - name: Pokemon Mini
     url: #
-updatedAt: '2026-05-25'
+updatedAt: '2026-12-10'
 tags:
   - pokemonmini
 ---
 
 # Introduction to the Pokemon Mini
 ![PokemonMiniConsole](../../public/images/PokemonMini/PokemonMiniConsole.webp)
-The Pokemon Mini was a low profile handheld games console developed by Nintendo's System Development Division (SDD) in partnership with 
-**Jupiter Corporation**.
-It was first unveiled in September 2001 at a Nintendo event called the Nintendo Show, held at Westminster Hall in London, England [^6] and released in Japan on December 14th 2001.
+The Pokemon Mini was a small cartridge handheld developed by Nintendo's System Development Division (SDD) with Jupiter Corporation. It was shown at the Nintendo Show in London in September 2001 [^6] and released in Japan on 14 December that year.
 
 Nintendo had previously worked with the **Jupiter Corporation** on hardware such as the **Pocket Pikachu** which created the foundation for the Pokemon Mini project.
 
-The Japanese company **Denyusha** was also contracted to create games for the Pokemon Mini and would become one of only 3 developers for the system (SDD, Jupiter and Denyusha).
+Denyusha also made games for the system, alongside Nintendo SDD and Jupiter.
 
 Despite its innovations and later being emulated on the GameCube, the system struggled to find a market, leading to a small library of games and a dedicated homebrew scene.
 
@@ -102,9 +100,12 @@ Employees at Denyusha responsible for Pokemon Mini programming:
 
 ---
 # Hardware
-Unlike previously thought, Nintendo SDD did not actually create custom hardware for the Pokemon Mini, as it would have been far too expensive for such a low profile device. Instead they used somewhat off the shelf parts as it was recently found out that the CPU is actually a standard `Seiko Epson` model that was previously used to power similar devices with small LCDs.
+The CPU has been described as an off-the-shelf Seiko Epson S1C88, but [community hardware documentation](https://www.pokemon-mini.net/documentation/) describes the Pokemon Mini's processor as a custom design using that instruction set [^9]. The precise relationship to Epson's standard chips is less clear than the old "standard model" description suggested. Its LCD, rumble motor and infrared link give a cartridge program more hardware to coordinate than the console's size suggests.
 
-The hardware for the Pokemon Mini was provided by `Seiko EPSON` which included a 8-bit CPU called the `S1C88` , it was a cpu that was commonly sold for small portable devices such as watches or pedometers.
+## Where are the BIOS, RAM and cartridge mapped?
+The community's [Pokemon Mini memory map](https://github.com/pokemon-mini/pm-dev-docs/blob/master/PM_Memory.md) places the 4 KiB BIOS at `$000000-$000FFF`, 4 KiB of RAM at `$001000-$001FFF`, hardware registers at `$002000-$0020FF`, and cartridge memory from `$002100` upward [^7]. A write near `$2000` may therefore configure hardware rather than change ordinary game state. Start with this map when a disassembly appears to read code and data from unrelated addresses.
+
+The S1C88 uses bank registers to reach beyond a 16-bit address. In [Shonumi's account of implementing the GBE+ core](https://shonumi.github.io/articles/art25.html), code and data banks are handled separately; an emulator must combine the selected bank with the instruction's address before accessing memory [^8]. That distinction also matters when annotating a ROM: a 16-bit operand alone may not identify the cartridge byte being read.
 
 ---
 # Game Development
@@ -113,7 +114,7 @@ The hardware for the Pokemon Mini was provided by `Seiko EPSON` which included a
 {% include_cached link-to-other-post.html post="/official-pokemon-mini-sdk" description="For an introduction to the official SDK used to create Pokemon Mini games check out this post." %}
 
 ## Homebrew SDK
-The Pokémon Mini homebrew scene is just starting to take off, with some very talented developers making tools that make it easier than ever to start programming your own games or applications!
+Homebrew developers have built assemblers, disassemblers, emulators and flash cartridges for writing and testing new programs. The [community development documentation](https://github.com/pokemon-mini/pm-dev-docs) is a useful companion to the official SDK article above.
 
 ### Flash Cartridge
 It is now possible to flash your games onto a development cartridge thanks to the creation of the `Ditto Mini`.
@@ -130,7 +131,7 @@ It covers the emulator work needed for the memory map, S1C88 CPU, interrupt hand
 {% include link-to-other-site.html url="https://shonumi.github.io/articles/art25.html" description="A detailed emulator-development article on implementing Pokemon Mini support in GBE+, including the S1C88 CPU, memory banking, LCD rendering, interrupts, and hardware features such as infrared and rumble." title="Edge of Emulation: Pokemon Mini" %}
 
 ## Browser-based Emulator
-The developer `Scylus` has created a brand new browser-based (javascript) Pokemon Mini emulator which wile not yet as stable as PokeMini emulator it supports the official S1C88 assembly language. It even contains basic debugging support but there are a few known bugs which cause inaccuracies in the emulation.
+Scylus's browser-based Minimon emulator includes an S1C88 disassembler and basic debugging tools. Its behaviour may differ from PokeMini or original hardware, so check surprising results against another implementation.
 
 {% include link-to-other-site.html url="https://minimon.scyl.us/" description="An excellent browser-based emulator and debugger for Pokemon Mini games, the first one to support the official S1C88 assembly language" title="Minimon.js by Scylus" %}
 
@@ -184,3 +185,6 @@ The magazine index collects developer interviews tagged for this system across a
 [^4]: [Daisuke Tsujimura](https://nintendo.fandom.com/wiki/Daisuke_Tsujimura)
 [^5]: [denyu-sha.co.jp - Wayback Machine](https://web.archive.org/web/20021002220556/https://denyu-sha.co.jp/)
 [^6]: [Pokemon Mini: Further Details - News - Nintendo World Report](https://www.nintendoworldreport.com/news/6413/pokemon-mini-further-details)
+[^7]: Pokemon Mini community, [PM_Memory.md](https://github.com/pokemon-mini/pm-dev-docs/blob/master/PM_Memory.md).
+[^8]: Shonumi, ["Edge of Emulation: Pokemon Mini"](https://shonumi.github.io/articles/art25.html), memory management and S1C88 banking.
+[^9]: [Pokemon-Mini.net hardware documentation](https://www.pokemon-mini.net/documentation/), reprinting the community's hardware notes.
