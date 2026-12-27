@@ -16,53 +16,43 @@ tags:
  - disassemblers
  - tools
  - software
-updatedAt: '2026-10-16'
+updatedAt: '2026-12-13'
 ---
 
 # Understanding How Disassemblers Work: A Deep Dive
-In the world of retro gaming, reverse engineering, and software development, disassemblers are essential tools. 
-
-They provide a bridge between binary code and human-readable assembly language, allowing developers and enthusiasts to analyze and understand software at a fundamental level. 
-
-This post delves into how disassemblers work, their significance, and why they're indispensable for anyone interested in reverse engineering or low-level programming.
+A ROM contains bytes, not labels telling you which ones are instructions. A disassembler turns candidate bytes into assembly, then uses entry points, branches, memory maps and human corrections to decide where the code really is. That distinction matters especially on consoles whose cartridges mix program code with graphics, sound and lookup tables.
 
 ## What is a Disassembler?
-A disassembler is a tool that converts machine code-binary instructions executed by a CPU-back into assembly language. 
+A disassembler decodes machine instructions into assembly language for a specified CPU. Decoding a byte sequence is only the first step; the tool must also decide where instructions begin.
 
 ## What is Assembly Language?
-Assembly language is a low-level programming language that is closely related to machine code but is easier for humans to read and understand. 
+Assembly gives names to CPU instructions, registers and operands that are encoded as numbers in machine code.
 
 Each CPU architecture (e.g., x86, ARM, MIPS) has its own set of instructions and corresponding assembly language.
 
 ## Why use a Disassembler?
-Disassemblers are used primarily in reverse engineering, debugging, and analyzing how a program operates internally. 
-
-They provide insights into the logic and flow of a program without requiring access to the original source code.
+Use a disassembler to follow a program's control flow, identify hardware register writes or compare a ROM with a later revision. Original source code is not required, though symbols and debug information make the result easier to read.
 
 ---
 # Challenges in Disassembly
-While disassemblers are powerful tools, they face several challenges:
+The same bytes can mean different things depending on their location and the CPU's state:
 
 ## Obfuscation and Anti-Reverse Engineering Techniques
 Many programs use obfuscation techniques to make disassembly difficult. 
 This can include instruction reordering, encrypted code sections, and junk code insertion, all of which confuse linear disassembly methods.
 
 ## Instruction Ambiguity
-In some cases, it's challenging to distinguish between code and data, especially when a binary intermixes the two. 
-This can lead to incorrect disassembly if the wrong bytes are interpreted as instructions.
+Code and data often share a ROM bank. A table byte can decode as a valid opcode, causing a convincing-looking but false instruction stream. Some CPUs also change how they decode operands when status flags change.
 
 ## Lack of Symbols and Debugging Information
-When binaries are stripped of symbols and debugging information, the disassembler must rely on pattern recognition and heuristics to name functions and variables. 
-This can result in less meaningful disassembly output, making analysis more difficult.
+Without symbols, a tool may label a routine only by its address. Recognising a library signature or a hardware register can suggest a name, but the analyst still has to check it against callers and data flow.
 
 ---
 # Static Disassembly - Step-by-Step
 To understand how disassemblers work, it's essential to break down the disassembly process into key steps:
 
 ## Step 1 - Loading the Binary
-The first step in disassembly is loading the binary file into the disassembler.
-This binary file is typically an executable or a compiled program that contains the machine code.
-The disassembler reads this file byte by byte, interpreting each byte as part of an instruction.
+Load the binary with the right CPU and memory map. For a console ROM, a file offset may not equal the address seen by the CPU; a cartridge mapper can also change which ROM bank appears at that address. The tool should begin decoding at known vectors or other credible entry points rather than treating every byte as code.
 
 ## Step 2 - Identifying Instruction Boundaries
 CPUs execute instructions in sequence, with each instruction typically consisting of an operation code (opcode) and operands. 
@@ -72,15 +62,15 @@ However, machine code is just a stream of bytes, so the disassembler must identi
 This can be challenging because instruction lengths can vary depending on the CPU architecture.
 
 Disassemblers use several techniques to identify instruction boundaries:
-   * **Linear Sweep** - The disassembler starts at the entry point of the program and reads instructions sequentially. 
+   * **Linear Sweep** - The disassembler decodes sequential bytes from a chosen starting address.
    * **Recursive Descent** - Starting at the entry point, the disassembler follows control flow instructions (like jumps and calls) to identify the next instructions to decode. 
 
 ### Linear Sweep
-The disassembler starts at the entry point of the program and reads instructions sequentially. 
+The disassembler decodes sequentially from a chosen address.
 
 This method assumes that all instructions are valid and contiguous, which is not always the case, especially with data interleaved in the code or with obfuscation techniques.
 
-A Javascript example of Linear sweep for a Z80 disassembler is shown below, it only has a few opcodes to show the main ideas:
+A small JavaScript example shows the sequential approach. It handles only a few opcodes; a real Z80 decoder also has to recognise prefixed instruction families such as `CB`, `DD`, `ED` and `FD`. [Zilog's Z80 CPU User Manual](https://www.shop-tes.com/content/Reference/Z80%20CPU%20User%20Manual%20%28UM008011-0816%29.pdf) documents their encodings [^4].
 ```js
 // Z80 opcode map (simplified)
 const z80Instructions = {
@@ -134,7 +124,7 @@ Instead of just reading the binary sequentially, it follows the flow of executio
 
 This approach allows it to handle non-linear code paths better and avoid disassembling data that might be interleaved with code.
 
-This method is more accurate for complex binaries with non-linear control flow but requires more computational effort.
+It avoids some embedded data, but indirect jumps and calls can hide reachable code until their targets are resolved.
 
 
 Here's a simple JavaScript example demonstrating Recursive Descent disassembly for a Z80 CPU.
@@ -207,7 +197,13 @@ Each opcode corresponds to a specific operation (like `MOV`, `ADD`, or `JMP`), a
 
 The disassembler uses a CPU-specific instruction set to interpret the opcodes and operands. 
 
-For example, the x86 architecture has a different set of opcodes compared to ARM, and the disassembler must know the specific architecture to decode the instructions correctly.
+For example, x86 bytes need an x86 decoder; the same bytes fed to a Z80 decoder would produce unrelated instructions. Some CPUs also need more than an architecture name: instruction length can depend on processor state.
+
+---
+### When CPU state changes instruction length
+On the SNES's 65C816, the **M** and **X** status flags select 8-bit or 16-bit accumulator and index operations. They also affect the length of certain immediate instructions. For `LDA #...`, an unset M flag means the immediate operand has two bytes; a set M flag means it has one. If the disassembler assumes the wrong M value, it consumes the wrong number of bytes and can misread every instruction that follows [^2].
+
+The processor can change those flags with `REP` and `SEP`, and emulation mode forces both to the 8-bit setting. A disassembler therefore needs to track the state along each path or let the analyst set it where the path is ambiguous. [Western Design Center's W65C816S datasheet](https://www.westerndesigncenter.com/wdc/documentation/w65c816s.pdf) gives the instruction-length rule; [Ghidra's SLEIGH context documentation](https://ghidra.re/ghidra_docs/languages/html/sleigh_context.html) explains how a decoder can represent state-dependent instruction meanings [^2][^3].
 
 ---
 ## Step 4 - Mapping Addresses to Symbols
@@ -258,7 +254,7 @@ The epilogue is the sequence of instructions at the end of a function that clean
 * **Verifying Function Boundaries**: By detecting epilogues, the disassembler can more accurately delineate where one function ends and another begins. This reduces the risk of incorrectly interpreting code sequences as part of the same function.
 * **Control Flow Graph (CFG) Construction**: Identifying epilogues helps in constructing accurate control flow graphs, as it allows the disassembler to correctly map out all the possible paths through a function, including all return points.
 * **Function Signature Matching**: Once a disassembler identifies function prologues and epilogues, it can match these functions against a database of known functions (e.g., from standard libraries). This is helpful in reverse engineering to recognize standard library functions or well-known algorithms.
-* - **Manual Disassembly and Correction**: In interactive disassemblers, users can manually adjust function boundaries if the disassembler's automatic analysis fails, using their knowledge of prologue and epilogue patterns.
+* **Manual correction**: In an interactive disassembler, the analyst can adjust a function boundary when automatic analysis follows the wrong path.
 
 #### Challenges with using Function Prologue and Epilogue
 * **Custom Calling Conventions**: In some cases, especially in hand-written assembly or highly optimized code, functions may not follow standard prologue/epilogue patterns. Disassemblers must use more sophisticated analysis, such as analyzing control flow or function call patterns, to identify these functions.
@@ -306,7 +302,7 @@ Certain data structures have known memory layouts (e.g., a struct with specific 
 * **Annotations and Comments**: Users can add comments and annotations that help guide the disassembler in future analysis. For example, if a user recognizes a specific data structure, they can annotate it, and the disassembler may use this information to identify similar structures elsewhere in the binary.
 
 ### Pattern Recognition with AI
-Some cutting-edge disassemblers are beginning to use machine learning models to recognize patterns in binaries. These models can be trained on large datasets of known binaries to improve their ability to recognize data structures and code patterns, even in obfuscated or packed executables.
+Model-assisted pattern recognition can suggest code or data boundaries. Check those suggestions against references, execution traces and the CPU manual, as with other heuristics.
 
 
 ---
@@ -351,9 +347,9 @@ See the [GameCube runtime example](/gamecube#runtime-thunks-and-register-inputs)
 
 ---
 # Dynamic Disassemblers
-A dynamic disassembler is a type of disassembler that analyzes the machine code of a program during its execution. Unlike static disassemblers, which analyze code without executing it, dynamic disassemblers observe the actual runtime behavior of the program, providing a real-time view of how instructions are executed, which code paths are taken, and how data is manipulated.
+A runtime trace records instructions that actually execute, along with the registers and memory values needed to interpret them. It can settle a question left open by static analysis, such as whether a suspected jump target is ever reached.
 
-This approach allows the disassembler to handle dynamic code and provides insights into runtime behavior, like changes in control flow and data. 
+The trace covers only the paths exercised during the run. A title screen trace tells little about code used later in a game.
  
 However, it requires running the program, which might be risky if the program is malicious.
 
@@ -367,7 +363,7 @@ Dynamic disassemblers function by instrumenting the program as it runs. This can
 ---
 ## Advantages of Dynamic Disassemblers
 Dynamic Disassemblers have the following advantages:
-* **Accurate Code Coverage**: Dynamic disassemblers provide a precise view of which parts of the code are actually executed. This is particularly useful for identifying which parts of a binary are dead code (never executed) and which are critical paths.
+* **Observed code coverage**: A trace shows which instructions ran for the tested inputs. Untouched code may simply require another game state or input; a trace alone cannot prove it is dead.
 * **Handling Obfuscated Code**: Dynamic disassembly is especially effective against obfuscated binaries, where code might be encrypted or packed (compressed) and only revealed at runtime. Since the disassembler observes the code as it executes, it can bypass many obfuscation techniques that would stump a static analysis.
 * **Real-Time Data**: By observing the program in action, dynamic disassemblers can provide insights into how data flows through the program, what inputs lead to specific outputs, and how memory is allocated and accessed. This real-time analysis is invaluable for understanding complex behaviors like dynamic code generation or self-modifying code.
 * **Bypassing Anti-Analysis Techniques**: Some binaries include anti-analysis techniques such as anti-debugging or anti-disassembly measures. Dynamic disassemblers can sometimes bypass these defenses by observing the program after these protections have been deactivated or circumvented at runtime.
@@ -390,12 +386,10 @@ Several tools offer dynamic disassembly capabilities, often integrating these fe
 
 ---
 # Interactive Disassemblers
-Interactive disassemblers are tools that allow users to engage directly with the disassembly process, offering a blend of automatic disassembly with extensive user control and customization. 
-
-Tools like Ghidra and IDA Pro fall into this category. They combine static and dynamic disassembly features, allowing users to interactively explore the code, modify the disassembly, and even execute the code in a controlled environment.
+Interactive disassemblers let an analyst correct automatic decisions: mark bytes as data, create a function at a verified entry point, rename a register-mapped address and follow its cross-references. Ghidra and IDA are examples; their debugging features are separate from the core static listing.
 
 ## What is an Interactive Disassembler?
-An interactive disassembler is a software tool that converts machine code (binary) into human-readable assembly code and allows the user to interact with and manipulate the disassembly. Unlike purely static disassemblers that automatically generate an assembly listing without much user intervention, interactive disassemblers provide users with the ability to:
+These tools let the reader:
 * **Correct** disassembly errors.
 * **Annotate** and comment on the disassembled code.
 * **Explore** different execution paths and data flows.
@@ -462,3 +456,6 @@ For the next step up from disassembly, see:
 ---
 # References
 [^1]: [decomp.wtf - Handwritten-code classification tests](https://github.com/i12bp8/decomp.wtf/blob/main/tests/test_handwritten.py).
+[^2]: [Western Design Center, W65C816S datasheet](https://www.westerndesigncenter.com/wdc/documentation/w65c816s.pdf).
+[^3]: [Ghidra, SLEIGH context documentation](https://ghidra.re/ghidra_docs/languages/html/sleigh_context.html).
+[^4]: [Zilog, Z80 CPU User Manual](https://www.shop-tes.com/content/Reference/Z80%20CPU%20User%20Manual%20%28UM008011-0816%29.pdf).
