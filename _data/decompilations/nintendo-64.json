@@ -1,6 +1,254 @@
 {
   "schema_version": 1,
   "projects": {
+    "rampage2-retroreversing": {
+      "name": "Rampage 2: Universal Tour (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/rampage2-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "lego-racers-retroreversing": {
+      "name": "Lego Racers (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/lego-racers-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "965190474172a15c53eb04f89f25d388ab49db1a"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "gt64-retroreversing": {
+      "name": "GT 64: Championship Edition (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/gt64-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "b941246af78748f4e081f496dac0a9e2056d3d8d"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "rainbow-six-retroreversing": {
+      "name": "Tom Clancy's Rainbow Six (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/rainbow-six-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "f785674c670c01e31c77b3034525d43fd6703b9a"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "hexen-retroreversing": {
+      "name": "Hexen (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/hexen-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "a602839132f6cca71f175fb72039897705ba4661"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "mission-impossible-retroreversing": {
+      "name": "Mission: Impossible (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/mission-impossible-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "7546d5df1fc93fed8205a066f1333fd7dd50c1e1"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "multi-racing-retroreversing": {
+      "name": "MRC: Multi-Racing Championship (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/multi-racing-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "8bea68833d63b2f17daad4477a572c274a9468be"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "bust-a-move-99-retroreversing": {
+      "name": "Bust-A-Move '99 (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/bust-a-move-99-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "8d874677cfbfa88c5e52bc13327d518be3b756ba"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "cal-speed-retroreversing": {
+      "name": "California Speed (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/cal-speed-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "bd4c070a71ef58499587cb811fb7490b88dd7c0b"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "bust-a-move-2-retroreversing": {
+      "name": "Bust-A-Move 2: Arcade Edition (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/bust-a-move-2-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "8f1aad51e733958d1a9a7a0cb7516fc7a293ca7b"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "hydro-thunder-retroreversing": {
+      "name": "Hydro Thunder (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/hydro-thunder-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "f5d5054f97da0d68857f9824130147ec38ee7a76"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "forsaken-retroreversing": {
+      "name": "Forsaken 64 (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/forsaken-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "7c670b224acfa960df902c866febb679806cb3fb"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "n64-rs-decomp-fzurita": {
+      "name": "Star Wars: Rogue Squadron (fzurita)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/fzurita/n64-rs-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "make"
+      ]
+    },
+    "n64-bfn-decomp-fzurita": {
+      "name": "Star Wars Episode I: Battle for Naboo (fzurita)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/fzurita/n64-bfn-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "make"
+      ]
+    },
     "the-new-tetris-retroreversing": {
       "name": "The New Tetris (RetroReversing)",
       "platforms": [
@@ -12410,7 +12658,337 @@
           }
         ],
         "game": "The New Tetris"
-      }
+      },
+        {
+          "project": "rampage2-retroreversing",
+          "name_markdown": "[Rampage 2: Universal Tour (RetroReversing)](https://github.com/RetroReversing/rampage2-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Rampage%202%20-%20Universal%20Tour%20%28USA%29.png",
+              "alt": "Rampage 2: Universal Tour Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/rampage2-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/rampage2-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/rampage2-n64-decomp"
+            }
+          ],
+          "game": "Rampage 2: Universal Tour"
+        },
+        {
+          "project": "lego-racers-retroreversing",
+          "name_markdown": "[Lego Racers (RetroReversing)](https://github.com/RetroReversing/lego-racers-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/LEGO%20Racers%20%28USA%29%20%28En%2CFr%2CDe%2CEs%2CIt%2CNl%2CSv%2CNo%2CDa%2CFi%29.png",
+              "alt": "Lego Racers Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/lego-racers-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/lego-racers-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/lego-racers-n64-decomp"
+            }
+          ],
+          "game": "Lego Racers"
+        },
+        {
+          "project": "gt64-retroreversing",
+          "name_markdown": "[GT 64: Championship Edition (RetroReversing)](https://github.com/RetroReversing/gt64-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/GT%2064%20-%20Championship%20Edition%20%28USA%29.png",
+              "alt": "GT 64: Championship Edition Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/gt64-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/gt64-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/gt64-n64-decomp"
+            }
+          ],
+          "game": "GT 64: Championship Edition"
+        },
+        {
+          "project": "rainbow-six-retroreversing",
+          "name_markdown": "[Tom Clancy's Rainbow Six (RetroReversing)](https://github.com/RetroReversing/rainbow-six-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Tom%20Clancy%27s%20Rainbow%20Six%20%28USA%29.png",
+              "alt": "Tom Clancy's Rainbow Six Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/rainbow-six-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/rainbow-six-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/rainbow-six-n64-decomp"
+            }
+          ],
+          "game": "Tom Clancy's Rainbow Six"
+        },
+        {
+          "project": "hexen-retroreversing",
+          "name_markdown": "[Hexen (RetroReversing)](https://github.com/RetroReversing/hexen-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Hexen%20%28USA%29.png",
+              "alt": "Hexen Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/hexen-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/hexen-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/hexen-n64-decomp"
+            }
+          ],
+          "game": "Hexen"
+        },
+        {
+          "project": "mission-impossible-retroreversing",
+          "name_markdown": "[Mission: Impossible (RetroReversing)](https://github.com/RetroReversing/mission-impossible-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mission%20-%20Impossible%20%28USA%29.png",
+              "alt": "Mission: Impossible Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/mission-impossible-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/mission-impossible-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/mission-impossible-n64-decomp"
+            }
+          ],
+          "game": "Mission: Impossible"
+        },
+        {
+          "project": "multi-racing-retroreversing",
+          "name_markdown": "[MRC: Multi-Racing Championship (RetroReversing)](https://github.com/RetroReversing/multi-racing-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/MRC%20-%20Multi-Racing%20Championship%20%28USA%29.png",
+              "alt": "MRC: Multi-Racing Championship Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/multi-racing-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/multi-racing-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/multi-racing-n64-decomp"
+            }
+          ],
+          "game": "MRC: Multi-Racing Championship"
+        },
+        {
+          "project": "bust-a-move-99-retroreversing",
+          "name_markdown": "[Bust-A-Move '99 (RetroReversing)](https://github.com/RetroReversing/bust-a-move-99-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Bust-A-Move%20%2799%20%28USA%29.png",
+              "alt": "Bust-A-Move '99 Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/bust-a-move-99-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/bust-a-move-99-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/bust-a-move-99-n64-decomp"
+            }
+          ],
+          "game": "Bust-A-Move '99"
+        },
+        {
+          "project": "cal-speed-retroreversing",
+          "name_markdown": "[California Speed (RetroReversing)](https://github.com/RetroReversing/cal-speed-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/California%20Speed%20%28USA%29.png",
+              "alt": "California Speed Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/cal-speed-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/cal-speed-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/cal-speed-n64-decomp"
+            }
+          ],
+          "game": "California Speed"
+        },
+        {
+          "project": "bust-a-move-2-retroreversing",
+          "name_markdown": "[Bust-A-Move 2: Arcade Edition (RetroReversing)](https://github.com/RetroReversing/bust-a-move-2-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Bust-A-Move%202%20-%20Arcade%20Edition%20%28USA%29.png",
+              "alt": "Bust-A-Move 2: Arcade Edition Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/bust-a-move-2-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/bust-a-move-2-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/bust-a-move-2-n64-decomp"
+            }
+          ],
+          "game": "Bust-A-Move 2: Arcade Edition"
+        },
+        {
+          "project": "hydro-thunder-retroreversing",
+          "name_markdown": "[Hydro Thunder (RetroReversing)](https://github.com/RetroReversing/hydro-thunder-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Hydro%20Thunder%20%28USA%29.png",
+              "alt": "Hydro Thunder Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/hydro-thunder-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/hydro-thunder-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/hydro-thunder-n64-decomp"
+            }
+          ],
+          "game": "Hydro Thunder"
+        },
+        {
+          "project": "forsaken-retroreversing",
+          "name_markdown": "[Forsaken 64 (RetroReversing)](https://github.com/RetroReversing/forsaken-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Forsaken%2064%20%28USA%29.png",
+              "alt": "Forsaken 64 Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/forsaken-n64-decomp#readme) and [build configuration](https://github.com/RetroReversing/forsaken-n64-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/forsaken-n64-decomp"
+            }
+          ],
+          "game": "Forsaken 64"
+        },
+        {
+          "project": "n64-rs-decomp-fzurita",
+          "name_markdown": "[Star Wars: Rogue Squadron (fzurita)](https://github.com/fzurita/n64-rs-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Wars%20-%20Rogue%20Squadron%20%28USA%29.png",
+              "alt": "Star Wars: Rogue Squadron Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "The project describes a matching source reconstruction and a source-level PC port for the USA Rev A Nintendo 64 ROM. Linux and Windows builds require a user-supplied ROM. The matching and port claims are from the [project documentation](https://github.com/fzurita/n64-rs-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/fzurita/n64-rs-decomp"
+            },
+            {
+              "name": "Native port",
+              "url": "https://github.com/fzurita/n64-rs-decomp"
+            }
+          ],
+          "game": "Star Wars: Rogue Squadron"
+        },
+        {
+          "project": "n64-bfn-decomp-fzurita",
+          "name_markdown": "[Star Wars Episode I: Battle for Naboo (fzurita)](https://github.com/fzurita/n64-bfn-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Wars%20Episode%20I%20-%20Battle%20for%20Naboo%20%28USA%29.png",
+              "alt": "Star Wars Episode I: Battle for Naboo Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "The project describes a matching source reconstruction and a source-level PC port for the USA Nintendo 64 ROM. Linux and Windows builds require a user-supplied ROM. The matching and port claims are from the [project documentation](https://github.com/fzurita/n64-bfn-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/fzurita/n64-bfn-decomp"
+            },
+            {
+              "name": "Native port",
+              "url": "https://github.com/fzurita/n64-bfn-decomp"
+            }
+          ],
+          "game": "Star Wars Episode I: Battle for Naboo"
+        }
       ]
     }
   }
