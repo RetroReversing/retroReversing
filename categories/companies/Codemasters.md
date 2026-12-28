@@ -19,19 +19,19 @@ breadcrumbs:
 redirect_from:
   - /codemasters
 editlink: ../categories/companies/Codemasters.md
-updatedAt: '2026-10-16'
+updatedAt: '2026-12-25'
 ---
 
 # History of Codemasters
 Richard and David Darling founded Codemasters in 1986 [^1].
 Alongside its games, the company developed hardware for working with consoles: development boards, cartridge interfaces and the Game Genie.
-These tools make Codemasters a useful subject for studying how developers investigated machines without the console manufacturer's documentation [^2].
+Their hardware shows how a studio worked around unfamiliar console interfaces while building both games and accessories [^2].
 
 The [Oliver Twins' history](https://www.olivertwins.com/our-story) follows the company's home-computer era through their Dizzy and Simulator games, then describes their move into NES development after visiting CES in January 1990 [^6].
 
 ---
 # Hardware
-The Game Genie and Codemasters' development boards served different purposes: one changed selected values while a game ran; the other let programmers download and investigate their own code.
+The Game Genie changed selected values while a game ran. Development boards let programmers download and inspect their own code. The Aladdin Deck Enhancer took a third approach, moving reusable cartridge electronics into an adapter.
 
 ## Game Genie
 The Game Genie sat between a console and its game cartridge.
@@ -81,6 +81,12 @@ When [Time Extension asked David Darling about it](https://www.timeextension.com
 After checking with former colleagues, he said they did not think a prototype or product had been developed and suggested that Camerica had announced it prematurely [^1].
 
 ---
+## Why do Aladdin games use a separate adapter?
+The [Aladdin Deck Enhancer manual](https://www.gamingalexandria.com/highquality/NES/Aladdin%20Deck%20Enhancer/Aladdin%20Deck%20Enhancer%20-%20Manual.pdf) explains the design: a Compact Cartridge carries the game ROM, while the adapter supplies circuitry shared by the games. Camerica marketed the smaller cartridges as cheaper to produce [^8].
+
+The division matters when analysing a dump or a surviving board. The [NESdev connector pinout](https://www.nesdev.org/wiki/Aladdin_deck_enhancer_pinout) shows bank-select signals crossing into the Compact Cartridge and notes that the connector has no mirroring-control line; documented Aladdin games use vertical mirroring [^9]. A ROM image alone cannot show which signals the adapter provides. Check the adapter revision and cartridge wiring before assuming that a conventional Codemasters board behaves identically.
+
+---
 # Reversing Codemasters NES cartridges
 A cartridge's **mapper** is the hardware that selects which ROM banks the CPU can see.
 Before importing a Codemasters game into a disassembler, identify its board variant and account for bank switching.
@@ -98,6 +104,7 @@ Treating that window as the last bank of the entire cartridge would produce misl
 When tracing a bank change, record the CPU address and selected ROM bank together [^5].
 
 These are emulator implementations, so use cartridge observations and execution traces to check assumptions about a particular board.
+
 
 ---
 # Software (Games)
@@ -124,3 +131,5 @@ That is a reason to check credits before attributing a port's implementation to 
 [^5]: Mesen 2, [BF909x](https://github.com/SourMesen/Mesen2/blob/b9fa69ddc6d0a331fb103fdb5eef6904305703c2/Core/NES/Mappers/Codemasters/BF909x.h) and [BF9096](https://github.com/SourMesen/Mesen2/blob/b9fa69ddc6d0a331fb103fdb5eef6904305703c2/Core/NES/Mappers/Codemasters/BF9096.h) mapper implementations, pinned to revision `b9fa69ddc6d0a331fb103fdb5eef6904305703c2`.
 [^6]: [Our Story - The Oliver Twins](https://www.olivertwins.com/our-story), particularly "From Computers to Consoles" and "Interactive Studios".
 [^7]: [Pre-2020 News - The Oliver Twins](https://www.olivertwins.com/copy-of-news), "Wonderland Dizzy - NES: Rediscovered", October 2015.
+[^8]: [Camerica, *Aladdin Deck Enhancer* manual](https://www.gamingalexandria.com/highquality/NES/Aladdin%20Deck%20Enhancer/Aladdin%20Deck%20Enhancer%20-%20Manual.pdf), "The Aladdin System—How does it work?" (1993).
+[^9]: [NESdev, Aladdin Deck Enhancer connector pinout](https://www.nesdev.org/wiki/Aladdin_deck_enhancer_pinout).
