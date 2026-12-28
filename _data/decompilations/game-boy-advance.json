@@ -1,6 +1,25 @@
 {
   "schema_version": 1,
   "projects": {
+    "jackie-chan-retroreversing": {
+      "name": "Jackie Chan Adventures: Legend of the Dark Hand (RetroReversing)",
+      "platforms": [
+        "Game Boy Advance"
+      ],
+      "repository_url": "https://github.com/RetroReversing/jackie-chan-gba-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+      ],
+      "project_builders": [
+        "decompdecomp",
+        "agbcc"
+      ]
+    },
     "castlevania-circle-of-the-moon-nikitaluger": {
       "name": "Castlevania: Circle of the Moon (nikitaluger)",
       "platforms": [
@@ -4558,7 +4577,30 @@
           }
         ],
         "game": "Castlevania: Circle of the Moon"
-      }
+      },
+        {
+          "project": "jackie-chan-retroreversing",
+          "name_markdown": "[Jackie Chan Adventures: Legend of the Dark Hand (RetroReversing)](https://github.com/RetroReversing/jackie-chan-gba-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Jackie%20Chan%20Adventures%20-%20Legend%20of%20the%20Dark%20Hand%20%28USA%2C%20Europe%29.png",
+              "alt": "Jackie Chan Adventures: Legend of the Dark Hand Game Boy Advance box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM. The repository describes remaining assembly and a native build in progress. See the [project README](https://github.com/RetroReversing/jackie-chan-gba-decomp#readme) and [build configuration](https://github.com/RetroReversing/jackie-chan-gba-decomp/blob/main/build.json).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/jackie-chan-gba-decomp"
+            }
+          ],
+          "game": "Jackie Chan Adventures: Legend of the Dark Hand"
+        }
       ]
     }
   }
