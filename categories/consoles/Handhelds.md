@@ -26,7 +26,7 @@ recommend:
 - wonderswan
 recommendTitle: All Handheld Posts
 editlink: ../categories/consoles/Handhelds.md
-updatedAt_: '2024-05-05'
+updatedAt: '2026-12-27'
 tags:
   - 3ds
   - ds
@@ -41,10 +41,7 @@ tags:
   - wonderswan
 ---
 
-# Introduction
-Handheld consoles have been a significant part of the gaming industry for decades, offering portable gaming experiences that allow players to enjoy their favorite games on the go. These devices have evolved considerably over time, from simple LCD-based systems to sophisticated multimedia platforms.
-
-This page collects the RetroReversing handheld console hubs, then highlights some of the more obscure commercial handhelds that are easy to miss.
+Cartridge mappers, display hardware, SDKs, and security checks give each handheld its own trail to follow through a game. This hub links the detailed console guides, then picks up a few less documented machines, including the GP32 and Atari Lynx.
 
 ---
 # Nintendo
@@ -100,27 +97,18 @@ The Game.com (pronounced "game com") was a handheld game console released by Tig
 {% include_cached link-to-other-post.html post="/gamecom" description="For more information about the Game.com check out this post." %}
 
 ---
-# Game Park Holdings
-Game Park Holdings produced open handheld systems that became popular with homebrew developers and emulator users, especially because they were less locked down than most commercial handhelds.
+# Game Park and GamePark Holdings
+The GP32 homebrew community formed around Game Park's handheld. Former Game Park employees later founded GamePark Holdings, which made the GP2X.[^gp-history]
 
 ## GP32
-The GP32 is a handheld gaming console developed by the South Korean company Game Park Holdings. 
-It was released in November 2001. 
-One of the notable features of the GP32 was its open architecture, which allowed independent developers to create and distribute their own games and applications for the platform without the need for official licensing or approval.
-
-The GP32 was powered by a 133 MHz ARM 920T (32-bit RISC) processor and featured a 320x240 pixel LCD screen. 
-It utilized SmartMedia cards for game storage, allowing users to easily swap out games and applications. The device also had built-in support for MP3 playback and electronic books, expanding its functionality beyond gaming.
-
-Although the GP32 did not achieve the same level of commercial success as some of its competitors, such as the Nintendo Game Boy Advance, it gained a dedicated following among enthusiasts and indie developers due to its open nature and potential for homebrew development.
+Game Park released the GP32 in 2001. Its homebrew scene did not begin with an official toolkit: community developers produced their own SDK around June 2002, while Game Park released an official SDK in 2005. That sequence makes the early community tools and software useful evidence for anyone tracing how developers learned the hardware.[^gp-history]
 
 ## GP32 Games
 There were 28 commercial games released for the GP32, Wikipedia has a page listing them all:
 [List of commercial GP32 games - Wikipedia](https://en.wikipedia.org/wiki/List_of_commercial_GP32_games)
 
 ## GP2X
-The GP2X is a handheld gaming console developed by the South Korean company GamePark Holdings. It was released in 2005 as the successor to the GP32. The GP2X was notable for its open architecture and support for homebrew software, much like its predecessor.
-
-The GP2X ran on a Linux-based operating system, which provided a stable and customizable platform for developers
+GamePark Holdings brought out the Linux-based GP2X in 2005, carrying the community-focused handheld line forward. The [Centre for Computing History's GP2X exhibit](https://www.computinghistory.org.uk/det/49543/GP2X-First-Edition/) records its paired ARM920T and ARM940T processors, 64 MB of memory, and two-AA-cell power supply. The system invited homebrew work, though its firmware and development process were not uniformly open.[^gp-history][^gp2x-museum]
 
 ---
 # Bandai
@@ -136,7 +124,7 @@ The Wonderswan is a classic video game console that was only ever released in Ja
 Atari entered the handheld market early with color LCD hardware, giving the Lynx a different technical profile from the monochrome Game Boy era.
 
 ## Lynx
-The Atari Lynx is a handheld gaming console released by Atari Corporation in September 1989. One of the most significant features of the Atari Lynx was its color LCD screen compared to the Game Boy's monochrome screen.
+The Atari Lynx arrived in 1989 with a colour LCD. For a practical entry into its hardware, Bjoern Spruck's [Lynx programming course](https://www.retroisle.com/atari/lynx/Technical/Programming/lynxprgdumm.php) walks through C and assembly examples built with the community BLL toolkit. Its memory map places Suzy's graphics registers at `$FC00–$FCFF` and Mikey's at `$FD00–$FDFF`; those addresses help identify display and sprite setup in a disassembly.[^lynx-course]
 
 ---
 # SEGA
@@ -146,3 +134,9 @@ SEGA's handheld hardware sits close to the Master System family, which makes it 
 The Game Gear was a handheld gaming console that was released by SEGA in 1990, and was notable for its full-color backlit screen and library of classic SEGA games.
 
 {% include_cached link-to-other-post.html post="/gamegear" description="For more information about the Sega Game Gear check out this post." %}
+
+## References
+
+[^gp-history]: Michael A. Zaggl, Tim G. Schweisfurth, and Cornelius Herstatt, ["The Dynamics of Openness and the Role of User Communities: A Case Study in the Ecosystem of Open Source Gaming Handhelds"](https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf), *IEEE Transactions on Engineering Management* 67, no. 3 (2020), 712–723.
+[^gp2x-museum]: Centre for Computing History, ["GP2X First Edition"](https://www.computinghistory.org.uk/det/49543/GP2X-First-Edition/).
+[^lynx-course]: Bjoern Spruck, ["Demo & game programming on the Atari Lynx"](https://www.retroisle.com/atari/lynx/Technical/Programming/lynxprgdumm.php), mirrored by Retro Isle.
