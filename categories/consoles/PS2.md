@@ -21,15 +21,11 @@ recommend:
  - ps2
  - ps1
  - introduction
-updatedAt: '2026-10-24'
+updatedAt: '2026-12-28'
 ---
 
 # Introduction
-Welcome to our page dedicated to PS2 reverse engineering! The PlayStation 2 was a gaming console released by Sony in 2000, and has since become a beloved classic of the gaming world. If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. 
-
-On this page, we've compiled a list of links to other pages that cover various topics related to PS2 reverse engineering. Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your DualShock controller, and get ready to dive into the exciting world of PS2 reverse engineering!
+Sony released the PlayStation 2 in 2000. Its Emotion Engine, separate I/O processor and loadable IOP modules give a reverse engineer several kinds of code to identify before tracing a game. This hub connects hardware notes, surviving development material, symbol-bearing releases and current reconstruction projects.
 
 ---
 # Game Software Development for the Sony Playstation 2
@@ -55,6 +51,9 @@ The main components of the PS2 hardware were:
 * **Graphics Synthesiser (GS)** - 4MB with features such as Z-buffer, trilinear texturing and Gourard shading [^1]
 * **Sound Processor (SPU2)** - 48-Channel sound chip
 * **Image processing Unit (IPU)** - Decodes MPEG2 streams
+
+### What do the two vector units do?
+VU0 can execute as the Emotion Engine core's coprocessor or run its own microprogram. VU1 runs microprograms independently and has a path through the Graphics Interface to the Graphics Synthesiser. The [PlayStation 2 VU instruction manual](https://www.ps2dev.com/files/vu-instruction-manual.pdf) describes both modes and their paired upper and lower instructions [^11]. This distinction matters when identifying whether a game's vector operations are CPU instructions or code uploaded to a VU.
 
 ---
 ## Console security
@@ -85,10 +84,10 @@ Max Game Specs Per frame:
 ### Emotion Engine
 The Emotion Engine was used for Game Logic and had the following:
 * 32MB RAM
-* MIPS 59k CPU
+* MIPS R5900 CPU
 
 ### Graphic Synthesiser (GS)
-Used for rendering and vertex transformation:
+The GS draws primitives sent by the Emotion Engine and vector units; geometry transformations happen before they reach it:
 * 4MB RAM
 * 2.4 GPixel/sec
 * Support for Mip-mapping and alpha blending
@@ -132,11 +131,10 @@ Review from PSi2 magazine issue 18:
 
 ---
 # Games
-What would the Sony Playstation 2 be without its excellent line-up of games? It was huge line up of third party games that attracted many people away from the Nintendo Gamecube and Microsoft Xbox.
+Retail discs can preserve more than executable code. Debug symbols, map files and SDK version strings sometimes identify functions or reveal the tools used to build a game.
 
 ## Playstation 2 Games with Debug Symbols
-An excellent way to start reverse engineering is to find games where the developers accidentally left the Debug symbols in the retail release of the game. This was surprisingly common in early PS2 games as the SDK didn't remove them when building the final executables. 
-These gives you access to all the original function and variables names that were used in the retail source code so are very valuable for reversers!
+Games with retained debug symbols give function and variable names a reverser would otherwise have to reconstruct. The list below gathers retail PS2 releases with this material; some demo discs also preserve symbols or map files.
 
 {% include_cached link-to-other-post.html post="/ps2-unstripped" description="For a full list of PS2 games that have debug symbols check out this post." %}
 
@@ -201,6 +199,11 @@ Similar to how the PS1 had Net Yaroze for consumers to develop small games for t
 ---
 ## Homebrew PS2 Software Development Kits
 
+### PS2DEV and PS2SDK
+The community [PS2SDK source tree](https://github.com/ps2dev/ps2sdk) is separate from Sony's official SDK. It divides libraries and headers between the Emotion Engine and I/O processor, includes IOP loadable modules, and supplies samples and host-side tools [^12]. Its history traces the combined SDK to earlier projects including ps2lib, ps2drv and ps2ip, useful names when reading older homebrew source [^12].
+
+[An Introduction to PS2DEV](https://www.ps2dev.com/playstation-2-programming/an-introduction-to-ps2dev/) explains the practical development loop: PS2Link uses the network adapter to send programs from a host PC, access host files and print diagnostics without burning a disc for each test. It also contrasts PS2DEV's direct hardware access with programs built for the separate PlayStation 2 Linux environment [^13].
+
 ### Athena - Javascript on the PS2
 Athena is an environment that acts as a native PS2 program (written in C) which embeds a modified version of the QuickJS engine to interpret and run JavaScript code on the console.
 
@@ -224,7 +227,7 @@ In issue 20 of PSi2 magazine there is an interview with **Mark Edwards** from Ru
 
 ---
 # Game Engines for the PS2
-Before **Unity** and the modern **Unreal Engine** dominated the scene it was common for developers to create their own **in-house** game engine, or license a third party engine such as Renderware.
+PS2 studios used both in-house engines and licensed middleware such as RenderWare. Developer interviews and surviving game files offer different kinds of evidence for identifying which engine a project used.
 
 ## Brainstorm by BeyondGames (in-house)
 In issue 20 of PSi2 an interview with **Clark Stacey** revealed that they have an in-house game engine called **Brainstorm** which was used for racing games such as **Motor Mayhem** and **Hot Wheels** [^3]. 
@@ -289,3 +292,6 @@ The magazine index collects developer interviews tagged for this system across a
 [^8]: [moesuito, GT4Recomp README](https://github.com/moesuito/gt4-staticrecomp), implementation, performance, known issues and requirements, consulted 24 October 2026.
 [^9]: [Megami-Decomps, Digital Devil Saga 1 and 2 README](https://github.com/Megami-Decomps/dds-decomp), matching-build scope and assembly fallbacks, consulted 24 October 2026.
 [^10]: [TheMoonPeople, ChronicleTwo README](https://github.com/TheMoonPeople/ChronicleTwo), PAL build, objdiff and native-port targets, consulted 24 October 2026.
+[^11]: [PlayStation 2 VU instruction manual](https://www.ps2dev.com/files/vu-instruction-manual.pdf), sections on VU0 and VU1 operating modes.
+[^12]: [PS2DEV, PS2SDK README](https://github.com/ps2dev/ps2sdk), source layout and project history.
+[^13]: [An Introduction to PS2DEV](https://www.ps2dev.com/playstation-2-programming/an-introduction-to-ps2dev/), PS2Link and PlayStation 2 Linux sections.
