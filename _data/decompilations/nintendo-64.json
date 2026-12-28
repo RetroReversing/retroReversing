@@ -1,6 +1,22 @@
 {
   "schema_version": 1,
   "projects": {
+    "indiana-jones-infernal-machine-fzurita": {
+      "name": "Indiana Jones and the Infernal Machine (fzurita)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/fzurita/n64-ijim-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [],
+      "project_builders": [
+        "make"
+      ]
+    },
     "rampage2-retroreversing": {
       "name": "Rampage 2: Universal Tour (RetroReversing)",
       "platforms": [
@@ -12988,6 +13004,37 @@
             }
           ],
           "game": "Star Wars Episode I: Battle for Naboo"
+        },
+        {
+          "project": "indiana-jones-infernal-machine-fzurita",
+          "name_markdown": "[Indiana Jones and the Infernal Machine (fzurita)](https://github.com/fzurita/n64-ijim-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Indiana%20Jones%20and%20the%20Infernal%20Machine%20%28USA%29.png",
+              "alt": "Indiana Jones and the Infernal Machine Nintendo 64 USA box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Ziggurat64 includes a matching source reconstruction, a source-level PC port and a static recompilation runtime. The project documents Linux and Windows builds and requires the user-supplied USA ROM; see the [project README](https://github.com/fzurita/n64-ijim-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/fzurita/n64-ijim-decomp"
+            },
+            {
+              "name": "Native port",
+              "url": "https://github.com/fzurita/n64-ijim-decomp"
+            },
+            {
+              "name": "Static recompilation",
+              "url": "https://github.com/fzurita/n64-ijim-decomp"
+            }
+          ],
+          "game": "Indiana Jones and the Infernal Machine"
         }
       ]
     }
