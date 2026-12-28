@@ -1,6 +1,25 @@
 {
   "schema_version": 1,
   "projects": {
+    "codebreaker-gba-retroreversing": {
+      "name": "CodeBreaker (RetroReversing)",
+      "platforms": [
+        "Game Boy Advance"
+      ],
+      "repository_url": "https://github.com/RetroReversing/codebreaker-gba-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "1751d631c9955184a2cb55514e94d276c951231b"
+      ],
+      "project_builders": [
+        "decompdecomp",
+        "agbcc"
+      ]
+    },
     "action-replay-max-gba-retroreversing": {
       "name": "Action Replay MAX (RetroReversing)",
       "platforms": [
@@ -4642,6 +4661,29 @@
             }
           ],
           "game": "Action Replay MAX"
+        },
+        {
+          "project": "codebreaker-gba-retroreversing",
+          "name_markdown": "[CodeBreaker (RetroReversing)](https://github.com/RetroReversing/codebreaker-gba-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/CodeBreaker%20%28USA%29%20%28Unl%29.png",
+              "alt": "CodeBreaker for Game Boy Advance product packaging",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching decompilation of the USA Game Boy Advance cheat utility, started with decompdecomp. Requires a user-supplied ROM; remaining assembly is described in the [project README](https://github.com/RetroReversing/codebreaker-gba-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/codebreaker-gba-decomp"
+            }
+          ],
+          "game": "CodeBreaker"
         }
       ]
     }
