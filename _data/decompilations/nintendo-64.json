@@ -1,6 +1,97 @@
 {
   "schema_version": 1,
   "projects": {
+    "chef-retroreversing-decomp": {
+      "name": "South Park: Chef's Luv Shack (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/south-park-chefs-love-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "0344b569e8410a860cd54165bc33130e80760896"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "tarzan-retroreversing-decomp": {
+      "name": "Tarzan (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/tarzan-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "44c63a89e1e8f9eeee0aa4b45442822feb3cc579"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "space-retroreversing-decomp": {
+      "name": "Space Invaders (RetroReversing)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/RetroReversing/space-invaders-n64-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "6850205eace572ae1aa31100320ad8df1b8db37e"
+      ],
+      "project_builders": [
+        "decompdecomp"
+      ]
+    },
+    "dragon-kristophertadlock-decomp": {
+      "name": "Flying Dragon (KristopherTadlock)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/KristopherTadlock/flying-dragon-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "5472fe1dcaaacaecba8d1bed8eab4a2146e58665"
+      ],
+      "project_builders": [
+        "splat",
+        "make"
+      ]
+    },
+    "re2-fzurita-decomp": {
+      "name": "Resident Evil 2 (fzurita)",
+      "platforms": [
+        "Nintendo 64"
+      ],
+      "repository_url": "https://github.com/fzurita/n64-re2-decomp",
+      "project_type": "Matching decompilation",
+      "completion_status": null,
+      "legacy_status": null,
+      "activity": {},
+      "ai_used": null,
+      "supported_rom_sha1": [
+        "62ec19bead748c12d38f6c5a7ab0831edbd3d44b"
+      ],
+      "project_builders": [
+        "make"
+      ]
+    },
     "offroad-banshee64-github-search": {
       "name": "Off Road Challenge (Banshee64)",
       "platforms": [
@@ -13528,6 +13619,121 @@
             }
           ],
           "game": "BattleTanx"
+        },
+        {
+          "project": "chef-retroreversing-decomp",
+          "name_markdown": "[South Park: Chef's Luv Shack (RetroReversing)](https://github.com/RetroReversing/south-park-chefs-love-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/South%20Park%20-%20Chef%27s%20Luv%20Shack%20%28USA%29.png",
+              "alt": "South Park: Chef's Luv Shack Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied cartridge and retains assembly. See the [project README](https://github.com/RetroReversing/south-park-chefs-love-n64-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/south-park-chefs-love-n64-decomp"
+            }
+          ],
+          "game": "South Park: Chef's Luv Shack"
+        },
+        {
+          "project": "tarzan-retroreversing-decomp",
+          "name_markdown": "[Tarzan (RetroReversing)](https://github.com/RetroReversing/tarzan-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Tarzan%20%28USA%29.png",
+              "alt": "Tarzan Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM and retains assembly. See the [project README](https://github.com/RetroReversing/tarzan-n64-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/tarzan-n64-decomp"
+            }
+          ],
+          "game": "Tarzan"
+        },
+        {
+          "project": "space-retroreversing-decomp",
+          "name_markdown": "[Space Invaders (RetroReversing)](https://github.com/RetroReversing/space-invaders-n64-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Space%20Invaders%20%28USA%29.png",
+              "alt": "Space Invaders Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction started with decompdecomp; requires a user-supplied ROM and retains assembly. See the [project README](https://github.com/RetroReversing/space-invaders-n64-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/RetroReversing/space-invaders-n64-decomp"
+            }
+          ],
+          "game": "Space Invaders"
+        },
+        {
+          "project": "dragon-kristophertadlock-decomp",
+          "name_markdown": "[Flying Dragon (KristopherTadlock)](https://github.com/KristopherTadlock/flying-dragon-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Flying%20Dragon%20%28USA%29.png",
+              "alt": "Flying Dragon Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction for the USA cartridge. Some functions and assets remain under active reconstruction; a user-supplied ROM is required. See the [project README](https://github.com/KristopherTadlock/flying-dragon-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/KristopherTadlock/flying-dragon-decomp"
+            }
+          ],
+          "game": "Flying Dragon"
+        },
+        {
+          "project": "re2-fzurita-decomp",
+          "name_markdown": "[Resident Evil 2 (fzurita)](https://github.com/fzurita/n64-re2-decomp)",
+          "images": [
+            {
+              "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Resident%20Evil%202%20%28USA%29.png",
+              "alt": "Resident Evil 2 Nintendo 64 box art",
+              "width": 100
+            }
+          ],
+          "notes_markdown": "Matching source reconstruction for the USA Rev A cartridge; extracts assets and handwritten assembly from a user-supplied ROM. See the [project README](https://github.com/fzurita/n64-re2-decomp#readme).",
+          "completion_percent": null,
+          "completion_qualifier": "",
+          "completion_metric": "completion",
+          "ports": [],
+          "project_types": [
+            {
+              "name": "Matching decompilation",
+              "url": "https://github.com/fzurita/n64-re2-decomp"
+            }
+          ],
+          "game": "Resident Evil 2"
         }
       ]
     }
