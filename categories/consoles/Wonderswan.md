@@ -17,13 +17,13 @@ recommend:
 - wonderswan
 recommendTitle: All Wonderswan Posts
 editlink: ../categories/consoles/Wonderswan.md
-updatedAt: '2026-12-05'
+updatedAt: '2026-12-30'
 tags:
   - wonderswan
 ---
 
 # Introduction
-Bandai released the WonderSwan in Japan on 4 March 1999. Its NEC V30MZ CPU is compatible with the 80186 instruction family, so a disassembly looks familiar to an x86 reader, but cartridge banking and the handheld's shared video memory still need platform-specific treatment [^1]. This hub collects practical routes into that hardware, homebrew tools and games.
+Bandai released the WonderSwan in Japan on 4 March 1999. Its NEC V30MZ understands 80186-family instructions, but cartridge banking and shared display memory give a disassembly problems that ordinary PC x86 code does not have [^1]. The resources below connect those hardware details with homebrew tools and games.
 
 ---
 # Homebrew development
@@ -42,9 +42,14 @@ The V30MZ forms a 20-bit physical address from a segment and offset, giving it a
 
 The [Wonderful toolchain's WonderSwan guide](https://wonderful.asie.pl/doc/general/target-wonderswan/) explains the distinction between near pointers, limited to one 64 KB segment, and far pointers that carry a segment as well as an offset. Its small and medium memory models make those choices explicit in homebrew code [^1].
 
+## Where do graphics and sound data live?
+The CPU, display and sound hardware share internal RAM: 16 KB on the monochrome WonderSwan and 64 KB on the Color model. Tile maps, tile data and audio waveforms occupy parts of that space rather than separate video and sound memories. The [Wonderful toolchain's platform overview](https://wonderful.asie.pl/wiki/doku.php?id=wswan:platform_overview) lays out the memory and graphics constraints [^4]. When tracking a graphics upload, a write to RAM may be changing tile data the display will read directly.
+
+Both models have four wavetable sound channels. Channel 2 can instead play 8-bit PCM, channel 3 adds sweep, and channel 4 can generate noise. The Color model also adds Sound DMA and Hyper Voice, a separate stereo PCM path to headphones [^4]. Those modes are useful clues when identifying a game's audio driver rather than treating every sample buffer as a wavetable.
+
 ---
 # Games
-The monochrome and Color libraries overlap, and the Color and SwanCrystal models can run monochrome cartridges. The list below is a personal starting point for games that can be enjoyed without much Japanese; it is not a technical compatibility table.
+The monochrome and Color libraries overlap, and the Color and SwanCrystal models can run monochrome cartridges. The game picks below are a personal starting point for titles that need little Japanese; they are not a technical compatibility table.
 
 ## Visual Novels
 
@@ -58,7 +63,7 @@ The three *Terrors* games lean heavily on Japanese text. Tara A. Devlin's Englis
 <iframe width="560" height="315" src="https://www.youtube.com/embed/57_TobJFzEE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## B&W Games enjoyable without reading Japanese
-This is a list of the games you can enjoy without being able to read any Japanese:
+These games rely less on reading Japanese, though *Densha de Go!* still benefits from some familiarity with the language:
 * Buffers Evolution - Platformer Racing game
 * Crazy Climber
 * D's Garage 21 Koubo Game Tane o Maku Tori - Puzzle game
@@ -108,3 +113,4 @@ The magazine index collects developer interviews tagged for this system across a
 [^1]: [Wonderful Toolchain, WonderSwan target guide](https://wonderful.asie.pl/doc/general/target-wonderswan/).
 [^2]: [NEC, *V30MZ 16-Bit Microprocessor Core Hardware Preliminary User's Manual*, chapter 3](https://www.ardent-tool.com/CPU/docs/NEC/V20-V30/v30mz.pdf).
 [^3]: WSdev Wiki, [WonderSwan memory map](https://ws.nesdev.org/wiki/Memory_map) and [mapper port reference](https://ws.nesdev.org/wiki/Mapper).
+[^4]: [Wonderful Toolchain, WonderSwan platform overview](https://wonderful.asie.pl/wiki/doku.php?id=wswan:platform_overview), memory, graphics and sound sections.
