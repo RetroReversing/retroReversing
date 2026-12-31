@@ -254,6 +254,8 @@ If it's a link, ensure it's a valid Markdown link so it's clickable:
 ```
 
 ### External links vs citations
+External HTTP and HTTPS links open in a new tab automatically across the site, including links in prose, captions, footnotes and dynamically loaded content. Write ordinary Markdown links; the shared link handler adds `target="_blank"` and `rel="noopener noreferrer"`. Internal navigation and in-page anchors retain their existing behavior.
+
 Footnotes are for sources backing up claims (dates, attribution, technical assertions, quotes, etc). Not every link on a page needs to be a footnote, especially when the link is there as "further reading" that you want the reader to click.
 
 If you include an external link inline as part of a sentence, keep it as a normal Markdown link and only add a footnote if the link is acting as evidence for a specific claim.

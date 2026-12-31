@@ -39,6 +39,12 @@ Since Datel have produced many chat cartidges and other custom unlicensed consol
 <iframe width="560" height="315" src="https://www.youtube.com/embed/NJZ3keMXKH4" title="Game Boy Cheat Devices - History &amp; Use" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%;height:auto;aspect-ratio:16/9;"></iframe>
 
 ---
+## Game Boy Advance cheat cartridges
+On the GBA, a cheat adapter can substitute cartridge reads and redirect execution into a handler that applies memory patches. The platform guide distinguishes the main device families and explains what a cheat address can reveal about game logic.
+
+{% include_cached link-to-other-post.html post="/gba-cheat-cartridges" description="GBA Action Replay, GameShark and CodeBreaker hardware, master codes, save handling and reverse-engineering techniques." %}
+
+---
 ## GameShark history
 [Wrestling With Gaming](https://www.youtube.com/watch?v=h4vs4X66nas) traces the history of GameShark. The video provides context for the cheat-device families discussed alongside [Datel](/companies/datel) and Action Replay hardware.
 
