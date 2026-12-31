@@ -15,7 +15,7 @@ _image: /public/images/Android.jpg
 _twitterimage: https://www.retroreversing.com/public/images/Android.jpg
 tags:
   - android
-updatedAt: '2026-11-18'
+updatedAt: '2026-12-31'
 ---
 
 # Reverse Engineering Android Games
@@ -26,6 +26,9 @@ An Android game's APK is a ZIP archive, but its code and data are not all in one
 The [Android APK structure guide](https://developer.android.com/topic/performance/reduce-apk-size#understand_the_apk_structure) maps `classes.dex`, `lib/`, `assets/`, `resources.arsc` and the binary `AndroidManifest.xml` [^1]. `classes.dex` is the right starting point for Java or Kotlin code compiled to DEX. Native game code can instead be in `lib/<abi>/lib<name>.so`; the [Android NDK ABI guide](https://developer.android.com/ndk/guides/abis) explains why an APK can contain several builds of the same library [^2]. A Java decompiler will not reveal the instructions in those `.so` files.
 
 For older large games distributed through Google Play, the APK may be only part of the release. Google's [APK expansion-file guide](https://developer.android.com/google/play/expansion-files) describes `main` and `patch` OBB files stored under `Android/obb/<package-name>/`; an OBB can contain data in a format chosen by the developer [^3]. Check for these files before concluding that art, audio or levels are absent from an APK. This is a legacy APK distribution scheme; [app bundles](https://developer.android.com/guide/app-bundle/app-bundle-format) can instead deliver split APKs and separate asset packs [^4].
+
+### Why can repacking an APK stop it installing?
+An APK's ZIP layout is only part of the format: Android also checks its signature. For APK Signature Scheme v2, the signing block sits immediately before the ZIP Central Directory, rather than appearing as an ordinary file in the archive. The [Android Open Source Project's v2 format guide](https://source.android.com/docs/security/features/apksigning/v2) shows the block layout and which parts of the APK its digest covers [^9]. Editing an asset or native library changes those protected bytes, so an edited package needs a valid new signature before installation. The scheme arrived with Android 7.0; older Android versions use the earlier JAR-signing scheme [^9].
 
 ---
 ## Tools for inspecting code and packages
@@ -64,3 +67,4 @@ The magazine index collects developer interviews tagged for this system across a
 [^6]: [0rShemesh, jadx-magic-strings](https://github.com/0rShemesh/jadx-magic-strings), extracted string clues.
 [^7]: [Android Developers, apkanalyzer](https://developer.android.com/tools/apkanalyzer), APK inspection commands.
 [^8]: [delvinru, apk-info](https://github.com/delvinru/apk-info), parser capabilities and signing-scheme list.
+[^9]: [Android Open Source Project, APK signature scheme v2](https://source.android.com/docs/security/features/apksigning/v2), signing-block placement, covered sections and version support.
