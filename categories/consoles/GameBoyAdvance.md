@@ -20,6 +20,7 @@ tags:
  - gba
 updatedAt: '2026-12-24'
 ---
+<!-- cspell:words TDMI -->
 
 # Nintendo Game Boy Advance Reverse Engineering
 <img width="721" height="414" alt="Game Boy Advance Playing Mario Kart" src="https://github.com/user-attachments/assets/29660934-30bc-49ed-ab66-2ef802e34eeb" />
@@ -39,6 +40,12 @@ The ARM7TDMI is the CPU core; **AGS-CPU-11** names a particular Game Boy Advance
 Nintendo's [*AGB Programming Manual*](https://archive.org/download/NintendoGbaManualV1.1/Nintendo%20Gba%20Manual%20V1.1.pdf) maps 256 KB of external work RAM at `0x02000000` and 32 KB of internal work RAM at `0x03000000`. The external region uses a 16-bit bus with wait states; internal RAM has a 32-bit bus [^7]. Cartridge ROM begins at `0x08000000` and appears again in two further regions with separately configurable wait states [^7].
 
 That layout helps explain why a performance-sensitive ARM routine may be copied from ROM into internal RAM at startup. Arm's [GBA toolchain talk](https://www.llvm.org/devmtg/2023-10/slides/techtalks/Stuij-GBA-toolchain-talk.pdf) shows the linker and startup steps: define the memory regions, copy initialized data or code from ROM to RAM, clear uninitialized data, then enter the program [^8]. When tracing a retail ROM, compare an internal-RAM function's bytes with the cartridge image before treating it as code that was generated at runtime.
+
+---
+# Cheat Cartridges
+GBA cheat devices combine cartridge interception with memory patches. The dedicated guide covers Action Replay, GameShark and CodeBreaker families, master codes, and using cheat addresses as leads for reverse engineering.
+
+{% include_cached link-to-other-post.html post="/gba-cheat-cartridges" description="How GBA cheat cartridges work, with prototype hardware, original documentation and a memory-tracing exercise." %}
 
 ---
 # Development Kits (Hardware)
