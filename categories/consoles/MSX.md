@@ -19,14 +19,11 @@ breadcrumbs:
 tags:
   - msx
   - pc
+updatedAt: '2027-01-01'
 ---
 
 # Introduction
-Welcome to our page dedicated to MSX reverse engineering!
-
-On this page, we've compiled a list of links to other pages that cover various topics related to MSX reverse engineering. Whether you're interested in understanding the hardware architecture of retro CPUs, analyzing software at the binary level, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your keyboard and mouse, and get ready to dive into the exciting world of MSX reverse engineering!
+MSX was a shared home-computer standard, so a game could run on machines from Sony, Panasonic or Philips. For reverse engineering, the interesting question is often which cartridge slot a Z80 address currently exposes. The hardware and programming resources below give that question some context.
 
 ---
 # MSX
@@ -34,11 +31,18 @@ The MSX was a standard introduced by **Microsoft Japan** to make sure no matter 
 
 The MSX has a version of BASIC built in which was an extended version of Microsoft Basic, hence the **MSX** name [^1].
 
-There were three different revisions of the MSX:
+The major generations discussed here are:
 * **MSX** (October 21st 1983[^3])
 * **MSX2** (1985)
 * **MSX2+** (1988)
 * **MSX Turbo R** (1990)
+
+## Why can the same address contain different code?
+The Z80 sees 64 KB, divided on MSX into four 16 KB pages. Each page can expose a different primary slot, and some primary slots are expanded into secondary slots. The [MSX Resource Center's slot guide](https://www.msx.org/wiki/Slots) explains how port `$A8` selects primary slots and how the secondary-slot register at `$FFFF` works [^4]. A disassembler's address alone may therefore be insufficient to identify the ROM bank that supplied an instruction.
+
+For a cartridge that starts automatically, the machine searches for a 16-byte ROM header at `$4000` or `$8000`. Its first two bytes are `AB`; the next word names the `INIT` routine. The [cartridge ROM programming guide](https://www.msx.org/wiki/Develop_a_program_in_cartridge_ROM) describes the boot search and header fields [^5]. These bytes give a concrete starting point when examining an unfamiliar dump.
+
+The [1985 *MSX Red Book*](https://github.com/gseidler/The-MSX-Red-Book) is a contemporary machine-code reference, available in a modern transcription. Its editor notes that internal BIOS routine addresses can differ on later MSX models; fixed BIOS entry points are safer when identifying cross-model calls [^6].
 
 ## Introduction to the technology of the MSX
 The best video I have found on the MSX is by the Youtuber **Displaced Gamers** where he goes through all the variations of the MSX (MSX2 etc) and explains the hardware limitations and the impressive feats developers managed to accomplish on the systems:
@@ -72,3 +76,6 @@ The magazine index collects developer interviews tagged for this system across a
 [^1]: PSi2 Issue 19
 [^2]: [All Sony hardware that they developed - Generation MSX](https://www.generation-msx.nl/company/sony/14/hardware/)
 [^3]: [Release date of MSX](https://www.osnews.com/story/137650/a-quick-look-back-at-the-msx-pc-platform-including-microsofts-role-on-its-40th-birthday/)
+[^4]: [MSX Resource Center, Slots](https://www.msx.org/wiki/Slots), primary and secondary slot selection.
+[^5]: [MSX Resource Center, Develop a program in cartridge ROM](https://www.msx.org/wiki/Develop_a_program_in_cartridge_ROM), ROM header and boot search.
+[^6]: Avalon Software, [*The MSX Red Book*](https://github.com/gseidler/The-MSX-Red-Book), 1985; modern transcription and editor's notes.
