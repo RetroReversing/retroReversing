@@ -9,7 +9,7 @@ recommend:
 recommendTitle: All Sega Saturn Posts
 editlink: ../categories/consoles/Saturn.md
 excerpt: Awesome list of SEGA Saturn Game Development and Reverse Engineering information
-updatedAt: '2026-10-17'
+updatedAt: '2027-01-02'
 breadcrumbs:
   - name: Home
     url: /
@@ -27,11 +27,7 @@ tags:
 ---
 
 # Introduction to Hacking/Modding/Reversing the Sega Saturn
-Welcome to our page dedicated to Sega Saturn reverse engineering! The Sega Saturn was a gaming console released by Sega in 1994, and it introduced several innovative features to the gaming world, such as the ability to play games on both CDs and cartridges. If you're interested in learning more about the technical aspects of this console and how it works, you've come to the right place. 
-
-On this page, we've compiled a list of links to other pages that cover various topics related to Sega Saturn reverse engineering. Whether you're interested in understanding the hardware architecture of the console, analyzing game code, or exploring the many mods and hacks that have been created by enthusiasts over the years, you'll find a wealth of resources and information on the pages we've linked to. 
-
-So grab your Sega Saturn controller, and get ready to dive into the exciting world of Sega Saturn reverse engineering!
+Sega released the Saturn in Japan in 1994. Its two SH-2 CPUs, separate VDP1 and VDP2 graphics chips, and CD-based games leave several distinct trails for a reverser: executable code, drawing command tables, and files loaded from disc. This hub links the hardware manuals, development material and game-specific investigations.
 
 {% include_cached link-to-other-post.html post="/saturn-reversing" description="For an introduction on reverse engineering Sega Saturn games check out this post." %}
 
@@ -73,12 +69,10 @@ This makes it slightly easier to do some basic modding of Saturn assets compared
 
 ---
 # Sega Saturn Hardware
-If you're interested in reverse engineering software for the Sega Saturn gaming console, it's crucial to have a solid understanding of the hardware that powers it. By comprehending the inner workings of the Saturn hardware, you can better understand how the software interacts with the hardware and how you can potentially modify or enhance it.
-
-This section of our guide will provide you with comprehensive information and resources on the hardware of the Sega Saturn, including retail, prototype, and development hardware.
+The Saturn's graphics and CPU work are divided among several chips. The retail architecture guide and development hardware pages below show which part of the machine each tool or game routine addresses.
 
 ## Retail Sega Saturn hardware
-When the Saturn was launched it brought incredible processing power into the home with two SH-2 Hitachi processors. The hardware was state of the art but also very complex and hard to program but exploring how it was developed is a fascinating topic.
+Two Hitachi SH-2 processors share the main CPU work. Graphics take a separate route through VDP1 and VDP2, described in the architecture guide:
 
 {% include_cached link-to-other-post.html post="/saturn-architecture" description="For more information on the Saturn hardware architecture check out this post." %}
 
@@ -131,7 +125,10 @@ One of the best ways to get started understanding how games were made using the 
 
 ---
 # Sega Saturn Graphics
-There are some myths around the Sega Saturn's graphical abilities, such as the lack of transparency support, that can be proven false with some clever programming techniques.
+The Saturn has several ways to combine colours, but the result depends on where in the graphics pipeline the operation occurs.
+
+## How do VDP1 and VDP2 divide the drawing work?
+Sega's [VDP1 User's Manual](https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf) describes command tables in VRAM for sprites, distorted sprites, untextured quadrangles and lines. VDP1 draws them into a frame buffer that VDP2 then combines with its scroll screens [^1]. The [VDP2 User's Manual](https://segaretro.org/images/c/c1/ST-058-R2-060194.pdf) documents colour calculation between screen layers, with 32 ratio steps for a pair of layers and up to eight selectable ratios for sprites [^2]. These are useful starting points when a disassembly writes drawing commands or colour calculation registers.
 
 ## Sega Saturn Alpha Transparency Effects
 The Sega Saturn's unique way of drawing 3D vertices made life very difficult for developers to implement Alpha Transparency techniques such as objects fading into view.
@@ -168,3 +165,8 @@ As a piece of the track approaches the camera, it smoothly fades into existence 
 The magazine index collects developer interviews tagged for this system across all indexed magazines.
 
 {% include interview-table.html platforms="Saturn|Sega Saturn" %}
+
+---
+# References
+[^1]: Sega, [*VDP1 User's Manual*](https://antime.kapsi.fi/sega/files/ST-013-R3-061694.pdf), ST-013-R3, system configuration and command tables.
+[^2]: Sega, [*VDP2 User's Manual*](https://segaretro.org/images/c/c1/ST-058-R2-060194.pdf), ST-058-R2, priority and colour calculation functions.
